@@ -234,7 +234,7 @@ BRIDGE = [(53, "M"), (55, "M"), (52, "m"), (57, "m")]
 
 # Aマイナーのコード進行（ルートのMIDI番号, 構成音）
 PROGRESSIONS = [
-    [(57, "m"), (53, "M"), (48, "M"), (55, "M")],   # Am F C G
+    [(57, "m"), (50, "m"), (53, "M"), (52, "m")],   # Am Dm F Em（Faded と同じ Am F C G は使わない）
     [(57, "m"), (53, "M"), (50, "m"), (52, "M")],   # Am F Dm E
     [(57, "m"), (55, "M"), (53, "M"), (52, "M")],   # Am G F E
 ]
@@ -432,7 +432,7 @@ def compose(out_path: Path, seed: int = 7, bpm: float | None = None, title: str 
     bpm = bpm or DEFAULT_BPM[style]
     if edm:
         sections = SECTIONS_EDM_LONG if length == "long" else SECTIONS_EDM_SHORT
-        progs = [PROGRESSIONS[0], BRIDGE]  # i - VI - III - VII（Am F C G）
+        progs = [[(57, "m"), (52, "m"), (53, "M"), (55, "M")], BRIDGE]  # i - v - VI - VII（Am Em F G）
         if melody_seed is None:
             melody_seed = seed + 100
     else:

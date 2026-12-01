@@ -29,34 +29,53 @@ if piano_samples.available():  # 本物のピアノの録音があればそれ�
 
 # A マイナー基準（あとで key で移調）
 Am, F, C, G = (57, "m"), (53, "M"), (48, "M"), (55, "M")
-PROG = [Am, F, C, G]
+Em, Dm = (52, "m"), (50, "m")
+# Faded と同じ i-VI-III-VII（Am F C G）は使わない。オリジナルの進行：
+VERSE_PROG = [Am, Em, F, C]    # i - v - VI - III
+CHORUS_PROG = [Dm, G, C, Am]   # iv - VII - III - i（5度ずつ下がっていく進行）
+PROG = VERSE_PROG
 TRI = {"m": [0, 3, 7], "M": [0, 4, 7]}
 A3, B3, C4, D4, E4, F4, G4, A4, B4, C5, D5, E5 = 57, 59, 60, 62, 64, 65, 67, 69, 71, 72, 74, 76
 
 # 歌詞（オリジナル）とメロディ：(単語, [(拍位置, 長さ, 音)])。8小節 = 32拍
-VERSE1 = [
+VERSE1 = [  # コード: Am Em F C（くり返し）
     ("cold", [(0.5, .5, E4)]), ("lights", [(1, .5, E4)]), ("on", [(1.5, .5, D4)]), ("the", [(2, .5, C4)]),
-    ("frozen", [(2.5, .5, D4), (3, .5, E4)]), ("sea", [(3.5, 2.5, C4)]),
-    ("I", [(8.5, .5, E4)]), ("can", [(9, .5, E4)]), ("hear", [(9.5, 1, G4)]), ("you", [(10.5, .5, E4)]),
-    ("calling", [(11, .5, D4), (11.5, .5, C4)]), ("me", [(12, 2.5, D4)]),
-    ("through", [(16.5, .5, A4)]), ("the", [(17, .5, G4)]), ("dark", [(17.5, 1, E4)]), ("and", [(18.5, .5, D4)]),
-    ("through", [(19, .5, C4)]), ("the", [(19.5, .5, D4)]), ("snow", [(20, 2.5, E4)]),
-    ("every", [(24.5, .5, C4), (25, .5, D4)]), ("road", [(25.5, 1, E4)]), ("will", [(26.5, .5, D4)]),
-    ("lead", [(27, .5, C4)]), ("me", [(27.5, .5, D4)]), ("home", [(28, 3, B3)]),
+    ("frozen", [(2.5, .5, D4), (3, .5, E4)]), ("sea", [(3.5, 2.5, B3)]),
+    ("I", [(8.5, .5, C4)]), ("can", [(9, .5, C4)]), ("hear", [(9.5, 1, F4)]), ("you", [(10.5, .5, E4)]),
+    ("calling", [(11, .5, C4), (11.5, .5, D4)]), ("me", [(12, 2.5, E4)]),
+    ("through", [(16.5, .5, B4)]), ("the", [(17, .5, A4)]), ("dark", [(17.5, 1, E4)]), ("and", [(18.5, .5, D4)]),
+    ("through", [(19, .5, C4)]), ("the", [(19.5, .5, E4)]), ("snow", [(20, 2.5, G4)]),
+    ("every", [(24.5, .5, C4), (25, .5, F4)]), ("road", [(25.5, 1, A4)]), ("will", [(26.5, .5, G4)]),
+    ("lead", [(27, .5, F4)]), ("me", [(27.5, .5, D4)]), ("home", [(28, 3, E4)]),
 ]
 VERSE2_WORDS = [("stars", 1), ("burn", 1), ("out", 1), ("across", 2), ("the", 1), ("sky", 1),
                 ("still", 1), ("I'm", 1), ("running", 2), ("through", 1), ("the", 1), ("night", 1),
                 ("hold", 1), ("the", 1), ("echo", 2), ("of", 1), ("your", 1), ("voice", 1),
                 ("every", 2), ("heartbeat", 2), ("is", 1), ("a", 1), ("choice", 1)]
-CHORUS = [
-    ("stay", [(0, 1.5, C5)]), ("with", [(1.5, .5, B4)]), ("me", [(2, 1, A4)]), ("tonight", [(3, 1, G4), (4, 3, A4)]),
-    ("under", [(8, .5, C5), (8.5, .5, B4)]), ("the", [(9, .5, A4)]), ("falling", [(9.5, 1, G4), (10.5, .5, E4)]),
-    ("light", [(11, 3, G4)]),
-    ("if", [(16, .5, C5)]), ("the", [(16.5, .5, D5)]), ("stars", [(17, 1.5, E5)]), ("go", [(18.5, .5, D5)]),
-    ("out", [(19, 3, C5)]),
-    ("I", [(24, .5, G4)]), ("will", [(24.5, .5, A4)]), ("find", [(25, 1, C5)]), ("you", [(26, .5, B4)]),
-    ("somehow", [(26.5, .5, A4), (27, 4, G4)]),
+CHORUS = [  # コード: Dm G C Am（くり返し）
+    ("stay", [(0, 1.5, F4)]), ("with", [(1.5, .5, G4)]), ("me", [(2, 1, A4)]), ("tonight", [(3, 1, D5), (4, 3, B4)]),
+    ("under", [(8, .5, E5), (8.5, .5, D5)]), ("the", [(9, .5, C5)]), ("falling", [(9.5, 1, G4), (10.5, .5, A4)]),
+    ("light", [(11, 3, C5)]),
+    ("if", [(16, .5, A4)]), ("the", [(16.5, .5, C5)]), ("stars", [(17, 1.5, D5)]), ("go", [(18.5, .5, E5)]),
+    ("out", [(19, 3, D5)]),
+    ("I", [(24, .5, E5)]), ("will", [(24.5, .5, D5)]), ("find", [(25, 1, C5)]), ("you", [(26, .5, G4)]),
+    ("somehow", [(26.5, .5, B4), (27, 4, C5)]),
 ]
+def _check_fit():
+    """強い拍と長い音が、その小節のコードの音になっているか確かめる"""
+    for lines, prog in ((VERSE1, VERSE_PROG), (CHORUS, CHORUS_PROG)):
+        for w, ns in lines:
+            for p, ln, m in ns:
+                at = p + ln / 2 if ln >= 1 else p  # 長い音は、いちばん長く重なる小節のコードで判断
+                r_, q_ = prog[int(at // 4) % len(prog)]
+                if (p % 1 == 0 or ln >= 1) and m % 12 not in {(r_ + i) % 12 for i in TRI[q_]}:
+                    raise ValueError(f"コードに合わない音: {w} {p} {m}")
+                if m % 12 not in (0, 2, 4, 5, 7, 9, 11):
+                    raise ValueError(f"キーの外の音: {w} {m}")
+
+
+_check_fit()
+
 SCALE_PCS = [0, 2, 4, 5, 7, 9, 11]  # C メジャー＝A ナチュラルマイナー
 
 
@@ -246,7 +265,8 @@ def compose_walker(out_path: Path, seed: int = 7, bpm: float | None = None, titl
         if kind == "kick" and v > 0.3:
             duck(at, 0.7 if v > 0.6 else 0.4)
 
-    prog = [(r + key, q) for r, q in PROG]
+    prog = [(r + key, q) for r, q in VERSE_PROG]
+    cprog = [(r + key, q) for r, q in CHORUS_PROG]
     tr = lambda notes: [(p, l, m + key) for p, l, m in notes]  # noqa: E731
 
     timeline = []
@@ -261,7 +281,8 @@ def compose_walker(out_path: Path, seed: int = 7, bpm: float | None = None, titl
             vocal_parts.append((sec_t, CHORUS, name))
         for b in range(nb):
             t0 = bar_i * bar
-            root, q = prog[b % 4]
+            sprog = cprog if name in ("chorus", "chorus2", "drop", "drop2") else prog
+            root, q = sprog[b % 4]
             tones = [root + i for i in TRI[q]]
             p_sec = b / nb
 
@@ -291,7 +312,7 @@ def compose_walker(out_path: Path, seed: int = 7, bpm: float | None = None, titl
                 bright = {"chorus": 2200, "chorus2": 2600, "drop": 3000, "drop2": 3400}.get(name, 1100)
                 s = future_chord([tones[0] + 12, tones[1] + 12, tones[2] + 12, tones[0] + 24], bar * 1.05, rng,
                                  bend=False, bright=bright)
-                g = {"drop": 0.2, "drop2": 0.22, "chorus": 0.12, "chorus2": 0.13, "verse": 0.3, "verse2": 0.3}.get(name, 0.16)
+                g = {"drop": 0.2, "drop2": 0.22, "chorus": 0.22, "chorus2": 0.24, "verse": 0.3, "verse2": 0.3}.get(name, 0.16)
                 put("pad", s, t0, g, send=0.4)
 
             # ドラムとベース
@@ -319,7 +340,7 @@ def compose_walker(out_path: Path, seed: int = 7, bpm: float | None = None, titl
                 steps = [4, 8, 16, 16][b]
                 for k in range(steps):
                     p = (b + k / steps) / nb
-                    put("drums", SN, t0 + k * bar / steps, 0.06 + 0.26 * p, send=0.3)
+                    put("drums", SN, t0 + k * bar / steps, 0.05 + 0.2 * p, send=0.3)
                 for qd in range(4):
                     put("drums", K, t0 + qd * beat, 0.12 + 0.25 * p_sec)
                 if b == nb - 2:
@@ -424,7 +445,7 @@ def compose_walker(out_path: Path, seed: int = 7, bpm: float | None = None, titl
                     vput("stack", lowpass(seg, 5000), st + t, g * 0.22, send=0.3)
                 # 後ろで「オー」のコーラスがコードを支える
                 for b in range(8):
-                    r, q = prog[b % 4]
+                    r, q = cprog[b % 4]
                     tones = sorted(((r + i - 57) % 12) + 57 for i in TRI[q])  # A3〜G#4 あたりの和音
                     for vi, m in enumerate(tones):
                         for t, seg in render_lyrics([("oh", [(b * 4, 3.8, m - key)])], beat, voice=others[vi % 2],
