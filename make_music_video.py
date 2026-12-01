@@ -116,14 +116,23 @@ def main() -> int:
         make_thumbnails(audio, args.title, args.out / f"{slug}{suffix}", genre=genre, bpm=bpm, seed=vseed, hue=args.hue,
                         scene=kind)
 
+    # 使った素材のクレジット（説明文の最後に入れる）
+    from musicvideo import piano_samples
+    credits = []
+    side = Path(audio).with_suffix(".sections.json")
+    ours = side.exists() and json.loads(side.read_text(encoding="utf-8")).get("style") in ("walker", "future")
+    if ours and piano_samples.available():
+        credits.append(piano_samples.CREDIT)
     meta = {
         "title": f"{args.title} | {genre if args.style in ('edm', 'future', 'walker') else genre.title()} Original Track",
         "description": (
             f"{args.title} — プログラムで自動作曲したオリジナルの{genre if args.style in ('edm', 'future', 'walker') else genre.title()}曲と、"
             "音に合わせて動くネオンのイラスト。\n\n#synthwave #darksynth #retrowave"
             + ("" if args.landscape else " #shorts")
+            + ("\n\n" + "\n".join(credits) if credits else "")
         ),
         "tags": ["synthwave", "retrowave", "music visualizer", "original music", "neon"],
+        "credits": credits,
         "video": str(video),
         "audio": str(audio),
         "thumbnail": str(thumb),

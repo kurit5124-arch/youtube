@@ -17,8 +17,15 @@ from pathlib import Path
 import numpy as np
 
 from .compose import SR, adsr, crash, hat, highpass, impact, lowpass, mtof, piano, riser, snare
-from .future import _master, bell, big_clap, future_chord, kick_clean, pluck, reverse_swell, saw_var, shaker
+from .compose import tom
+from .groove import Groove
+from .future import _master, snap, bell, big_clap, future_chord, kick_clean, pluck, reverse_swell, saw_var, shaker
 from .vocals import _phrases, render_lyrics
+from . import piano_samples
+
+if piano_samples.available():  # 本物のピアノの録音があればそれを使う
+    def piano(m, dur, vel=0.75):  # noqa: F811
+        return piano_samples.piano_real(m, dur, vel)
 
 # A マイナー基準（あとで key で移調）
 Am, F, C, G = (57, "m"), (53, "M"), (48, "M"), (55, "M")
@@ -150,6 +157,25 @@ def _duck_curve(env, depth=0.7):
     return np.interp(np.arange(len(env)), np.arange(nb) * hop, g)
 
 
+def _compress(x, ratio=3.0, pct=60, attack=0.6, release=0.04):
+    """強すぎる音だけをおさえるコンプレッサー（5ミリ秒ごと。すばやく下げて、ゆっくり戻す）"""
+    n = x.shape[0]
+    h = int(SR * 0.005)
+    nbk = n // h
+    if nbk == 0:
+        return x
+    e = np.sqrt(np.mean((x[:nbk * h] ** 2).mean(axis=1).reshape(nbk, h), axis=1)) + 1e-7
+    act = e[e > e.max() * 0.03]
+    thr = np.percentile(act, pct) if len(act) else 1.0
+    target = np.where(e > thr, (e / thr) ** (1 / ratio - 1), 1.0)
+    g = np.ones(nbk)
+    v = 1.0
+    for i in range(nbk):
+        v += (target[i] - v) * (attack if target[i] < v else release)
+        g[i] = v
+    return x * np.interp(np.arange(n), np.arange(nbk) * h + h / 2, g)[:, None]
+
+
 def _pingpong(x, d, fb=0.45):
     """左右に跳ねるこだま（だんだん暗く小さく）"""
     out = np.zeros_like(x)
@@ -205,6 +231,21 @@ def compose_walker(out_path: Path, seed: int = 7, bpm: float | None = None, titl
     OH = hat(rng, True)
     SH = [shaker(rng) for _ in range(3)]
 
+    # ドラムキットと、毎回ちがうビートを作る仕組み
+    kit = dict(kick=K, clap=CL, snare=SN, hats=HH, open=OH, perc=SH + [snap(rng)],
+               toms=[tom(rng, f) for f in (200, 160, 125, 95)])
+    gv = Groove(seed)
+    PAN = {"hat": 0.2, "open": -0.2, "perc": -0.3, "fill": 0.1}
+
+    def play(smp, t0, pos, v, kind):
+        if v <= 0:
+            return
+        at = t0 + pos * beat + (rng.normal(0, 0.003) if kind not in ("kick",) else 0)  # わずかな揺れ
+        v = v * rng.uniform(0.9, 1.05)
+        put("drums", smp, at, v, pan=PAN.get(kind, 0.0), send=0.4 if kind in ("clap", "fill") else 0.0)
+        if kind == "kick" and v > 0.3:
+            duck(at, 0.7 if v > 0.6 else 0.4)
+
     prog = [(r + key, q) for r, q in PROG]
     tr = lambda notes: [(p, l, m + key) for p, l, m in notes]  # noqa: E731
 
@@ -232,7 +273,7 @@ def compose_walker(out_path: Path, seed: int = 7, bpm: float | None = None, titl
             if name in ("intro", "verse", "verse2", "outro", "build", "build2"):
                 # ペダルを踏んだまま弾くイメージ：音は小節の終わりまで響かせ、強弱はフレーズに合わせて山なりに
                 swell = 0.55 + 0.25 * np.sin(np.pi * ((b % 4) + 0.5) / 4)
-                kg = 1.5 if name in ("verse", "verse2") else 1.0  # 歌の合間でも音が痩せないように
+                kg = 2.4 if name in ("verse", "verse2") else 1.0  # 歌の合間でも音が痩せないように
                 put("keys", piano(root - 12, bar + 0.3, 0.6), t0, 0.3 * kg, send=0.45)
                 put("keys", piano(root - 24, bar + 0.3, 0.45), t0 + 0.012, 0.18 * kg, send=0.3)
                 arp = [tones[0] + 12, tones[1] + 12, tones[2] + 12, tones[0] + 24]
@@ -250,40 +291,28 @@ def compose_walker(out_path: Path, seed: int = 7, bpm: float | None = None, titl
                 bright = {"chorus": 2200, "chorus2": 2600, "drop": 3000, "drop2": 3400}.get(name, 1100)
                 s = future_chord([tones[0] + 12, tones[1] + 12, tones[2] + 12, tones[0] + 24], bar * 1.05, rng,
                                  bend=False, bright=bright)
-                g = {"drop": 0.2, "drop2": 0.22, "chorus": 0.12, "chorus2": 0.13, "verse": 0.24, "verse2": 0.24}.get(name, 0.16)
+                g = {"drop": 0.2, "drop2": 0.22, "chorus": 0.12, "chorus2": 0.13, "verse": 0.3, "verse2": 0.3}.get(name, 0.16)
                 put("pad", s, t0, g, send=0.4)
 
             # ドラムとベース
             if name in ("chorus", "chorus2", "drop", "drop2"):
                 full = name.startswith("drop")
-                for qd in range(4):
-                    put("drums", K, t0 + qd * beat, 0.95 if full else 0.7)
-                    duck(t0 + qd * beat, 0.75 if full else 0.55)
-                for qd in (1, 3):
-                    put("drums", CL, t0 + qd * beat + rng.normal(0, 0.002), 0.75 if full else 0.55, send=0.45)
-                for qd in range(4):
-                    put("drums", OH, t0 + qd * beat + beat / 2, 0.45 if full else 0.3, pan=0.2)
-                for k in range(16):
-                    put("drums", SH[k % 3], t0 + k * beat / 4 + rng.normal(0, 0.003),
-                        (0.8 if k % 2 else 0.45) * rng.uniform(0.8, 1.1), pan=-0.25)
+                part = name if name in ("drop", "drop2") else "chorus"
+                lvl = 0.95 if full else 0.75
+                gv.bar(part, b, nb, lambda smp, pos, v, kind, t0=t0: play(smp, t0, pos, v, kind), kit, lvl)
                 # ベース：根音を伸ばす（ポンピングで揺れる）
                 n = int(bar * SR)
                 tt = np.arange(n) / SR
                 sub = np.sin(2 * np.pi * mtof(root - 24) * tt)
                 sw = lowpass(saw_var(np.full(n, mtof(root - 12))) + saw_var(np.full(n, mtof(root - 12) * 1.005), 0.5), 400)
                 put("bass", (sub * 0.7 + sw * 0.25) * adsr(n, 0.01, 0.1, 0.95, 0.05), t0, 0.55 if full else 0.4)
-                if b % 4 == 3:  # 4小節ごとのフィル
-                    for k in range(4):
-                        put("drums", SN, t0 + 3 * beat + k * beat / 4, 0.25 + 0.15 * k, send=0.3)
                 if b == 0:
                     put("fx", crash(rng), t0, 0.7, send=0.3)
                     if full:
                         put("fx", impact(rng), t0, 0.7)
             elif name in ("verse", "verse2") and b >= 4:
-                put("drums", K, t0, 0.16)
-                put("drums", K, t0 + 2.5 * beat, 0.12)
-                for k in range(8):
-                    put("drums", SH[k % 3], t0 + k * beat / 2 + rng.normal(0, 0.003), 0.5 * rng.uniform(0.8, 1.1), pan=-0.3)
+                # Aメロの後半は軽いビート（静かなパートなので小さく）
+                gv.bar("verse", b, nb, lambda smp, pos, v, kind, t0=t0: play(smp, t0, pos, v, kind), kit, 0.14)
 
             # ビルド
             if name in ("build", "build2"):
@@ -487,6 +516,9 @@ def compose_walker(out_path: Path, seed: int = 7, bpm: float | None = None, titl
             m_wet[:, ch] = np.fft.irfft(np.fft.rfft(bus["lead"][:, ch], nfft2) * np.fft.rfft(ir, nfft2), nfft2)[:N]
         m_dly = _pingpong(bus["lead"], int(beat * SR), fb=0.5)
         bus["lead"] = bus["lead"] + (m_wet * 0.5 + m_dly * 0.6) * mduck[:, None]
+
+    # ピアノ（本物の録音は弾いた瞬間が鋭い）を、強すぎる所だけおさえて、少し前に
+    bus["keys"] = _compress(bus["keys"], ratio=3.0, pct=55) * 1.4
 
     # ディレイ（付点8分、左右交互）
     d = int(beat * 0.75 * SR)
