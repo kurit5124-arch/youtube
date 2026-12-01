@@ -22,6 +22,7 @@ from musicvideo.analyze import analyze
 from musicvideo.compose import compose
 from musicvideo.future import compose_future
 from musicvideo.walker import compose_walker
+from musicvideo.rave import compose_rave
 from musicvideo import scenes
 from musicvideo.render import render_video
 from musicvideo.thumbnail import make_thumbnails
@@ -29,8 +30,8 @@ from musicvideo.thumbnail import make_thumbnails
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--style", choices=["walker", "future", "hard", "edm", "synthwave"], default="future",
-                    help="曲の雰囲気 future=明るくエモいフューチャーベース（既定） / walker=切ないメロディックEDM＋女性ボーカル / hard=激しいダークシンセ / edm=フェス系EDM / synthwave=ゆったりめ")
+    ap.add_argument("--style", choices=["rave", "walker", "future", "hard", "edm", "synthwave"], default="rave",
+                    help="曲の雰囲気 rave=今どきのフューチャーレイブ（既定） / future=明るくエモいフューチャーベース / walker=切ないメロディックEDM＋女性ボーカル / hard=激しいダークシンセ / edm=フェス系EDM / synthwave=ゆったりめ")
     ap.add_argument("--title", help="画面に出す曲名（既定: hard=OVERDRIVE, edm=SKYLINE, synthwave=NEON DRIVE）")
     ap.add_argument("--subtitle", help="曲名の下の小さい文字")
     ap.add_argument("--seed", type=int, default=7, help="作曲と景色のパターン（数字を変えると別の曲に）")
@@ -56,9 +57,9 @@ def main() -> int:
     ap.add_argument("--workers", type=int, help="並列数（既定: CPU 数）")
     ap.add_argument("--out", type=Path, default=Path("output"), help="出力フォルダ")
     args = ap.parse_args()
-    genre = {"walker": "MELODIC EDM", "future": "FUTURE BASS", "hard": "DARKSYNTH", "edm": "EDM",
+    genre = {"rave": "FUTURE RAVE", "walker": "MELODIC EDM", "future": "FUTURE BASS", "hard": "DARKSYNTH", "edm": "EDM",
              "synthwave": "SYNTHWAVE"}[args.style]
-    args.title = args.title or {"walker": "SNOWLIGHT", "future": "AFTERGLOW", "hard": "OVERDRIVE", "edm": "SKYLINE",
+    args.title = args.title or {"rave": "AFTERIMAGE", "walker": "SNOWLIGHT", "future": "AFTERGLOW", "hard": "OVERDRIVE", "edm": "SKYLINE",
                                 "synthwave": "NEON DRIVE"}[args.style]
 
     args.subtitle = args.subtitle or f"{genre}  ·  ORIGINAL TRACK"
@@ -75,7 +76,10 @@ def main() -> int:
         audio = args.out / f"{slug}{'_landscape' if args.landscape else ''}.mp3"
         length = args.length or ("long" if args.landscape else "short")
         print(f"[1/3] 作曲中…（{args.style}, seed={args.seed}, {length}）")
-        if args.style == "walker":
+        if args.style == "rave":
+            compose_rave(audio, seed=args.seed, bpm=args.bpm, title=args.title, length=length,
+                         key=-4 if args.key is None else args.key)
+        elif args.style == "walker":
             compose_walker(audio, seed=args.seed, bpm=args.bpm, title=args.title, length=length,
                            key=-6 if args.key is None else args.key, voice=args.voice,
                            vocals=args.vocals)
@@ -112,7 +116,7 @@ def main() -> int:
 
     if not args.image:
         print("[+] サムネイルを作成中…（a/b/c の3種類）")
-        bpm = f"{args.bpm or {'hard': 140, 'future': 140, 'walker': 90}.get(args.style, 128):g}"
+        bpm = f"{args.bpm or {'hard': 140, 'future': 140, 'walker': 90, 'rave': 128}.get(args.style, 128):g}"
         make_thumbnails(audio, args.title, args.out / f"{slug}{suffix}", genre=genre, bpm=bpm, seed=vseed, hue=args.hue,
                         scene=kind)
 
@@ -120,13 +124,13 @@ def main() -> int:
     from musicvideo import piano_samples
     credits = []
     side = Path(audio).with_suffix(".sections.json")
-    ours = side.exists() and json.loads(side.read_text(encoding="utf-8")).get("style") in ("walker", "future")
+    ours = side.exists() and json.loads(side.read_text(encoding="utf-8")).get("style") in ("walker", "future", "rave")
     if ours and piano_samples.available():
         credits.append(piano_samples.CREDIT)
     meta = {
-        "title": f"{args.title} | {genre if args.style in ('edm', 'future', 'walker') else genre.title()} Original Track",
+        "title": f"{args.title} | {genre if args.style in ('edm', 'future', 'walker', 'rave') else genre.title()} Original Track",
         "description": (
-            f"{args.title} — プログラムで自動作曲したオリジナルの{genre if args.style in ('edm', 'future', 'walker') else genre.title()}曲と、"
+            f"{args.title} — プログラムで自動作曲したオリジナルの{genre if args.style in ('edm', 'future', 'walker', 'rave') else genre.title()}曲と、"
             "音に合わせて動くネオンのイラスト。\n\n#synthwave #darksynth #retrowave"
             + ("" if args.landscape else " #shorts")
             + ("\n\n" + "\n".join(credits) if credits else "")

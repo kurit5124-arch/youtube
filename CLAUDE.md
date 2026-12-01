@@ -36,10 +36,16 @@
   非商用ライセンスの AI モデルや素材は使わない。
 - 私（Claude）は音を直接聴けないので、音量の流れ・音程の測定などで確かめ、その旨を正直に伝える。
 
+- **「他のAI動画と同じ」と言われた。今どきの EDM を目指す**：既定は `--style rave`（フューチャーレイブ、`musicvideo/rave.py`）。
+  音作りは `musicvideo/dsp.py`（1サンプルずつ動くフィルター、何本も重ねたノコギリ波、歪み、音域ごとの圧縮、
+  先読みリミッター）。仕上がりの目安：音圧 約 -9〜-10 LUFS、再生時の山（トゥルーピーク）-1dB 以下、
+  ドロップの音域バランスで高音（3kHz〜）が弱すぎない。ffmpeg の ebur128 で測る。
+
 ## よく使うコマンド
 
 ```bash
-python make_music_video.py --landscape --style walker   # 切ないメロディック EDM＋女性ボーカル（90 BPM）
+python make_music_video.py --landscape                  # 今どきのフューチャーレイブ（128 BPM、既定）
+python make_music_video.py --landscape --style walker   # 切ないメロディック EDM（90 BPM）
 python make_music_video.py --landscape --style future   # 明るくエモいフューチャーベース
 python make_music_video.py --landscape --style hard     # 激しいダークシンセ
 python make_music_video.py --landscape --audio 曲.mp3 --title 曲名   # 曲はそのまま、映像だけ作り直す
