@@ -1,9 +1,9 @@
 """コードで描くイラスト（背景と、表情のある人物）。
 
 画像生成サービスを使わずに、Pillow だけで描く。
-- 背景: school（校庭）/ street（街の道路）/ courtroom（法廷）/ hospital（病室）/ net（ネットの声）/ home（部屋）
+- 背景: railway（駅と線路）/ school（校庭）/ street（街の道路）/ courtroom（法廷）/ hospital（病室）/ net（ネットの声）/ home（部屋）
 - 人物: child / woman / mother / elder_woman / elder_man / man / man2 / judge
-- 表情: neutral / happy / angry / sad / shock / worried / serious（talking=True で口が開く）
+- 表情: neutral / happy / angry / sad / shock / worried / serious / sleep（talking=True で口が開く）
 """
 from __future__ import annotations
 
@@ -155,7 +155,29 @@ def _school(rng) -> tuple[Image.Image, Image.Image | None]:
     return img, None
 
 
-BACKGROUNDS = {"school": _school, "street": _street, "courtroom": _courtroom, "hospital": _hospital, "net": _net, "home": _home}
+def _railway(rng) -> tuple[Image.Image, Image.Image | None]:
+    img = _grad((160, 200, 235), (230, 240, 250))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 560, W, 640], fill=(90, 95, 105), outline=INK, width=6)  # 駅の屋根
+    for x in range(80, W, 320):
+        d.rectangle([x, 640, x + 26, 1250], fill=(120, 125, 135), outline=INK, width=4)  # 柱
+    d.rounded_rectangle([640, 700, 980, 800], radius=14, fill=(30, 90, 160), outline=INK, width=5)  # 駅名板
+    d.rectangle([665, 725, 955, 775], fill=(255, 255, 255))
+    d.rectangle([0, 1250, W, 1360], fill=(190, 190, 195), outline=INK, width=6)  # ホーム
+    d.line([(0, 1270), (W, 1270)], fill=(250, 210, 60), width=14)  # 点字ブロック
+    d.rectangle([0, 1360, W, H], fill=(140, 120, 100))  # 線路の砂利
+    for x in range(-20, W, 70):  # 枕木
+        d.rectangle([x, 1470, x + 40, 1760], fill=(110, 80, 55))
+    for y in (1520, 1700):  # レール
+        d.rectangle([0, y, W, y + 16], fill=(170, 170, 178), outline=INK, width=3)
+    d.rounded_rectangle([-260, 860, 300, 1480], radius=60, fill=(250, 250, 250), outline=INK, width=7)  # 電車
+    d.rectangle([-260, 1150, 300, 1210], fill=(240, 120, 40))
+    d.rounded_rectangle([30, 930, 250, 1100], radius=20, fill=(60, 80, 110), outline=INK, width=5)
+    d.ellipse([200, 1300, 260, 1360], fill=(255, 240, 150), outline=INK, width=5)
+    return img, None
+
+
+BACKGROUNDS = {"railway": _railway, "school": _school, "street": _street, "courtroom": _courtroom, "hospital": _hospital, "net": _net, "home": _home}
 
 
 @lru_cache(maxsize=16)
@@ -215,7 +237,10 @@ def _face(d, expr: str, talking: bool, blink: bool):
     for a, b in brows:
         d.line([a, b], fill=INK, width=9)
     # 目
-    if blink and expr not in ("shock",):
+    if expr == "sleep":
+        for x in (lx, rx):
+            d.arc([x - 22, ey - 14, x + 22, ey + 10], 20, 160, fill=INK, width=7)
+    elif blink and expr not in ("shock",):
         for x in (lx, rx):
             d.line([(x - 20, ey), (x + 20, ey)], fill=INK, width=7)
     elif expr == "happy":
@@ -255,6 +280,8 @@ def _face(d, expr: str, talking: bool, blink: bool):
         d.arc([mx - 35, my, mx + 35, my + 40], 200, 340, fill=INK, width=8)
     elif expr == "shock":
         d.ellipse([mx - 24, my - 20, mx + 24, my + 34], fill=(120, 30, 40), outline=INK, width=6)
+    elif expr == "sleep":
+        d.ellipse([mx - 12, my - 6, mx + 12, my + 14], fill=(150, 40, 50), outline=INK, width=4)
     elif expr == "worried":
         d.line([(mx - 34, my + 8), (mx - 12, my - 4), (mx + 12, my + 8), (mx + 34, my - 4)], fill=INK, width=7)
     else:

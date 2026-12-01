@@ -366,7 +366,7 @@ class SceneAnimator:
             k = 0.85 + 0.15 * _ease_out(t / 0.3) if self.idx == 0 else _ease_out((t - 0.25) / 0.25)
             if k > 0:
                 f = self.f(170)
-                while f.getlength(big) > 900 and f.size > 80:
+                while f.getlength(big) > 820 and f.size > 80:
                     f = self.f(f.size - 10)
                 layer = Image.new("RGBA", (W, 320), (0, 0, 0, 0))
                 _outlined(ImageDraw.Draw(layer), (W // 2, 160), big, f, fill=tuple(self.art.get("big_color", (255, 70, 70))),

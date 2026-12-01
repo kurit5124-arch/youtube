@@ -218,3 +218,98 @@
     ※当事者の方への誹謗中傷はおやめください。
 
     #納得できない判決 #実話 #裁判 #最高裁 #shorts
+
+- title: 認知症の男性の鉄道事故で家族に賠償請求…最高裁で逆転
+  header: 納得できない判決
+  subheader: "実話ファイル #3"
+  youtube_title: 【実話】認知症の父が電車事故…鉄道会社が家族に720万円請求、最高裁で逆転 #shorts
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+    - label: 実話
+      narration: 認知症の父が電車事故で死亡。鉄道会社は家族に720万円を請求。でも最後に、まさかの逆転。
+      art:
+        bg: railway
+        big: 家族に720万円！？
+        big_y: 1010
+        cast:
+          - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: "❗"}
+          - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: "💦"}
+    - label: 2007年 愛知県大府市
+      narration: 2007年、愛知県大府市。認知症の91歳の男性が、介護する妻がうとうとしたすきに、家を出ました。
+      art:
+        bg: home
+        cast:
+          - {who: elder_woman, expr: sleep, x: 0.3, fx: "💤"}
+          - {who: elder_man, expr: neutral, x: 0.78, flip: true}
+    - label: 事故
+      narration: 男性は駅の線路に入り、電車にはねられて亡くなりました。
+      art:
+        bg: railway
+        shake: true
+        cast:
+          - {who: man2, expr: shock, x: 0.72, y: 1360, scale: 0.6, fx: "❗"}
+    - label: 1審・2審
+      narration: 1審は家族に全額の約720万円、2審は妻に約360万円の支払いを命じました。
+      art:
+        bg: courtroom
+        speaker: 0
+        cast:
+          - {who: judge, expr: serious, x: 0.5}
+    - label: 「納得できない」という声
+      narration: 介護する家族が、24時間見張るなんて無理だ、という声が広がりました。
+      art:
+        bg: net
+        speaker: 0
+        cast:
+          - {who: woman, expr: angry, x: 0.32, fx: "💢"}
+          - {who: elder_woman, expr: sad, x: 0.72, flip: true}
+    - label: 鉄道会社の立場では
+      narration: 一方、鉄道会社にも実際の損害があり、誰が負担するのか、という問題もあります。
+      art:
+        bg: net
+        speaker: 0
+        cast:
+          - {who: man2, expr: serious, x: 0.32}
+          - {who: man, expr: worried, x: 0.72, flip: true, fx: "💦"}
+    - label: 2016年 最高裁
+      narration: そして2016年、最高裁は、家族に責任はないとして、逆転で鉄道会社の訴えを退けました。
+      art:
+        bg: courtroom
+        speaker: 0
+        big: 逆転判決
+        big_y: 1580
+        big_color: [255, 200, 40]
+        cast:
+          - {who: judge, expr: serious, x: 0.5}
+    - label: あなたはどう思う？
+      text: この逆転判決、納得できる？
+      choices: [納得できる, 納得できない]
+      narration: この逆転判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+    - label: 次回
+      narration: 次回も、納得できない判決を紹介します。チャンネル登録と高評価、よろしくお願いします！
+      art:
+        bg: home
+        speaker: 0
+        cta: true
+        cast:
+          - {who: elder_woman, expr: happy, x: 0.28, scale: 0.85, y: 1850}
+          - {who: man, expr: happy, x: 0.72, scale: 0.85, y: 1850, flip: true}
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 逆転判決, 認知症, 介護, shorts]
+  description: |
+    認知症の男性が電車にはねられ死亡。鉄道会社が家族に約720万円を請求し、1審・2審は家族に支払いを命じました。ところが最高裁で逆転…。あなたはこの判決、納得できますか？
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+    ■ 事故（2007年・愛知県大府市）
+    認知症の91歳の男性が、介護していた妻が少しうとうとしたすきに家を出て、駅の線路に入り電車にはねられて亡くなりました。
+
+    ■ 1審・2審
+    鉄道会社が家族に約720万円を請求。1審は全額、2審は妻に約360万円の支払いを命じました。
+
+    ■ 最高裁（2016年）
+    家族は賠償の責任を負わないとして、鉄道会社の訴えを退けました。
+
+    ※報道をもとに要約しています。イラストはイメージです。
+    ※当事者の方への誹謗中傷はおやめください。
+
+    #納得できない判決 #実話 #裁判 #最高裁 #認知症 #介護 #shorts
