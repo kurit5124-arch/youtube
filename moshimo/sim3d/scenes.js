@@ -7,6 +7,7 @@
 //           params: start_hour, hours, nod（居眠りでカクッとなる）, face（normal/tired）
 //   brain : 脳。mode: clean（老廃物が流れ出る）/ dirty（たまっていく）
 import * as THREE from './three.module.min.js';
+import { makeCharacter } from './character.js';
 
 const NOISE = /* glsl */`
 vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
@@ -115,10 +116,11 @@ function earth(p) {
       const h = start + hours * (t / dur);
       spin.rotation.y = (h / 24) * Math.PI * 2;
       clouds.rotation.y = spin.rotation.y * 1.08 + 0.3;
-      const a = -0.5 + 0.25 * (t / dur);
-      const dist = (p.dist ?? 5.6) - 0.4 * (t / dur);
-      camera.position.set(Math.sin(a) * dist, 0.35, Math.cos(a) * dist);
-      camera.lookAt(0, 0.28, 0);
+      const k = smooth(t / dur);
+      const a = -1.3 + 1.7 * k;
+      const dist = (p.dist ?? 5.6) + 5.5 * (1 - k);
+      camera.position.set(Math.sin(a) * dist, 0.25 + 1.6 * (1 - k), Math.cos(a) * dist);
+      camera.lookAt(0, 0.28 * k, 0);
     },
   };
 }
@@ -134,90 +136,186 @@ function skyColor(h) {
   return new THREE.Color(0x0b1026);
 }
 
+// カメラの動き：始まり→終わりへ、なめらかに（少しだけ手持ちのゆれ）
+const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (x * 6 - 15) + 10));
+function camMove(camera, t, dur, from, to, lookFrom, lookTo, shake = 0.01) {
+  const k = smooth(t / dur);
+  const v = (A, B) => A.map((x, i) => x + (B[i] - x) * k);
+  const P = v(from, to), L = v(lookFrom, lookTo || lookFrom);
+  camera.position.set(P[0] + Math.sin(t * 1.7) * shake, P[1] + Math.sin(t * 2.3 + 1) * shake, P[2]);
+  camera.lookAt(L[0], L[1], L[2]);
+}
+
+const ROOM_CAMS = {
+  push:  { from: [0, 2.2, 5.6], to: [0.15, 1.9, 2.0], look: [0, 1.35, -0.6], lookTo: [0, 1.55, -0.6] },
+  face:  { from: [0.8, 1.74, 1.0], to: [0.42, 1.68, 0.42], look: [0, 1.56, -0.6] },
+  orbit: { orbit: [-0.95, 0.85], r: 4.4, y: 2.2, look: [0, 1.3, -0.6] },
+  wide:  { from: [-2.8, 3.3, 4.8], to: [2.2, 2.4, 4.2], look: [-0.2, 1.3, -0.8] },
+  pull:  { from: [0.45, 1.85, 0.6], to: [0, 2.4, 5.4], look: [0, 1.6, -0.6], lookTo: [0, 1.3, -0.6] },
+  bed:   { from: [0.4, 2.8, 2.6], to: [-1.6, 1.9, 0.6], look: [-2.8, 0.9, -0.9], lookTo: [-2.95, 1.0, -1.5] },
+};
+
 function room(p) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0d0f1a);
-  const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 100);
   const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, ...o });
-  const box = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; scene.add(b); return b; };
+  const box = (w, h, d, m, x, y, z, parent = scene) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; parent.add(b); return b; };
 
-  // 床・壁
-  box(10, 0.1, 8, std(0xc9a27a), 0, -0.05, 0);
+  // 部屋（奥の壁に窓と時計。手前がカメラ）
+  box(10, 0.1, 9, std(0xc9a27a), 0, -0.05, 1);
   const wallM = std(0xe8e1d6);
-  box(10, 5, 0.1, wallM, 0, 2.5, -3);
-  box(0.1, 5, 8, std(0xdcd4c7), -4, 2.5, 0);
-  // 窓（外の空）
+  box(10, 5, 0.1, wallM, 0, 2.5, -2.3).castShadow = false;
+  const sideM = std(0xdcd4c7);
+  box(0.1, 5, 9, sideM, -4.2, 2.5, 1);
+  box(0.1, 5, 9, sideM, 4.2, 2.5, 1);
   const skyM = new THREE.MeshBasicMaterial({ color: 0x8ec5ff });
-  const sky = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.6), skyM); sky.position.set(1.6, 2.7, -2.94); scene.add(sky);
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.5), skyM); sky.position.set(1.4, 2.45, -2.24); scene.add(sky);
   const frameM = std(0xffffff);
-  box(2.4, 0.1, 0.12, frameM, 1.6, 3.55, -2.9); box(2.4, 0.1, 0.12, frameM, 1.6, 1.85, -2.9);
-  box(0.1, 1.8, 0.12, frameM, 0.45, 2.7, -2.9); box(0.1, 1.8, 0.12, frameM, 2.75, 2.7, -2.9); box(0.06, 1.7, 0.1, frameM, 1.6, 2.7, -2.9);
-  // 太陽・月
-  const orb = new THREE.Mesh(new THREE.CircleGeometry(0.16, 32), new THREE.MeshBasicMaterial({ color: 0xfff3c4 }));
-  scene.add(orb);
-  // 机・ノートパソコン
-  const wood = std(0x8a5a3b);
-  box(2.4, 0.08, 1.1, wood, -0.6, 1.15, -1.9);
-  for (const [x, z] of [[-1.7, -2.35], [0.5, -2.35], [-1.7, -1.45], [0.5, -1.45]]) box(0.08, 1.15, 0.08, wood, x, 0.575, z);
-  box(0.9, 0.04, 0.6, std(0x3a3f4b), -0.6, 1.21, -1.85);
-  const screenM = new THREE.MeshStandardMaterial({ color: 0x1b2230, emissive: 0x7fb4ff, emissiveIntensity: 1.0 });
-  const scr = box(0.9, 0.58, 0.03, screenM, -0.6, 1.52, -2.15); scr.rotation.x = -0.18;
-  const screenLight = new THREE.PointLight(0x9cc4ff, 1.5, 4, 2); screenLight.position.set(-0.6, 1.55, -1.7); scene.add(screenLight);
-  // ベッド（使われないまま）
-  box(2.2, 0.45, 3.0, std(0x6b4a36), -2.75, 0.25, 0.9);
-  box(2.1, 0.22, 2.9, std(0xf5f5f5), -2.75, 0.58, 0.9);
-  box(2.1, 0.12, 1.9, std(0x5b7bd5), -2.75, 0.73, 1.35);
-  box(0.9, 0.18, 0.5, std(0xffffff), -2.75, 0.78, -0.3);
+  box(2.2, 0.1, 0.12, frameM, 1.4, 3.25, -2.2); box(2.2, 0.1, 0.12, frameM, 1.4, 1.65, -2.2);
+  box(0.1, 1.7, 0.12, frameM, 0.35, 2.45, -2.2); box(0.1, 1.7, 0.12, frameM, 2.45, 2.45, -2.2); box(0.06, 1.6, 0.1, frameM, 1.4, 2.45, -2.2);
+  const orb = new THREE.Mesh(new THREE.CircleGeometry(0.15, 32), new THREE.MeshBasicMaterial({ color: 0xfff3c4 })); scene.add(orb);
   // 時計
-  const clockFace = new THREE.Mesh(new THREE.CircleGeometry(0.38, 48), std(0xffffff)); clockFace.position.set(-0.6, 2.55, -2.94); scene.add(clockFace);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.035, 12, 48), std(0x333344)); ring.position.copy(clockFace.position); scene.add(ring);
-  const hand = (len, w, c) => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(w, len, 0.02), new THREE.MeshBasicMaterial({ color: c })); m.position.y = len / 2; g.add(m); g.position.set(-0.6, 2.55, -2.92); scene.add(g); return g; };
-  const hourH = hand(0.2, 0.05, 0x222233), minH = hand(0.31, 0.03, 0x222233);
-  // 椅子と人
-  box(0.7, 0.08, 0.7, std(0x444a5a), -0.6, 0.75, -1.0); box(0.7, 0.8, 0.08, std(0x444a5a), -0.6, 1.15, -0.65);
-  const person = new THREE.Group(); person.position.set(-0.6, 0.79, -1.05); scene.add(person);
-  const skin = std(0xffd6aa), shirt = std(0x58a6ff), hair = std(0x2d2337);
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.45, 8, 16), shirt); body.position.y = 0.5; body.castShadow = true; person.add(body);
-  const neck = new THREE.Group(); neck.position.y = 0.92; person.add(neck);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 32, 24), skin); head.position.y = 0.2; head.castShadow = true; neck.add(head);
-  const hairM = new THREE.Mesh(new THREE.SphereGeometry(0.25, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.5), hair); hairM.position.y = 0.22; hairM.rotation.x = 0.25; neck.add(hairM);
-  for (const s of [-1, 1]) {
-    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.45, 6, 10), shirt);
-    arm.position.set(s * 0.3, 0.55, -0.22); arm.rotation.x = 1.2; person.add(arm);
-  }
+  const clockFace = new THREE.Mesh(new THREE.CircleGeometry(0.34, 48), std(0xffffff)); clockFace.position.set(-1.1, 2.75, -2.24); scene.add(clockFace);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.03, 12, 48), std(0x333344)); ring.position.copy(clockFace.position); scene.add(ring);
+  const hand = (len, w) => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(w, len, 0.02), new THREE.MeshBasicMaterial({ color: 0x222233 })); m.position.y = len / 2; g.add(m); g.position.set(-1.1, 2.75, -2.22); scene.add(g); return g; };
+  const hourH = hand(0.18, 0.045), minH = hand(0.28, 0.028);
+  // 机・ノートパソコン・カップ
+  const wood = std(0x8a5a3b);
+  box(1.9, 0.07, 0.95, wood, 0, 1.02, 0.05);
+  for (const [x, z] of [[-0.88, -0.36], [0.88, -0.36], [-0.88, 0.46], [0.88, 0.46]]) box(0.07, 1.02, 0.07, wood, x, 0.51, z);
+  box(0.85, 0.035, 0.55, std(0x3a3f4b), 0, 1.075, -0.05);
+  const lap = new THREE.Group(); lap.position.set(0, 1.09, 0.18); lap.rotation.x = 0.5; scene.add(lap);
+  box(0.8, 0.44, 0.03, std(0xb8bcc8, { metalness: 0.6, roughness: 0.35 }), 0, 0.22, 0, lap);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.74, 0.4), new THREE.MeshBasicMaterial({ color: 0x9cc8ff })); scr.position.set(0, 0.22, -0.017); scr.rotation.y = Math.PI; lap.add(scr);
+  const screenLight = new THREE.PointLight(0xa8c8ff, 1.0, 2.5, 2); screenLight.position.set(0, 1.45, -0.05); scene.add(screenLight);
+  const mug = new THREE.Group(); scene.add(mug);
+  const mb = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.055, 0.13, 20), std(0xffffff)); mb.castShadow = true; mug.add(mb);
+  const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.052, 20), std(0x4a2c1a)); coffee.rotation.x = -Math.PI / 2; coffee.position.y = 0.06; mug.add(coffee);
+  mug.userData.home = new THREE.Vector3(0.62, 1.12, 0.08); mug.position.copy(mug.userData.home);
+  // いす
+  box(0.62, 0.07, 0.6, std(0x444a5a), 0, 0.58, -0.62);
+  box(0.62, 0.8, 0.07, std(0x444a5a), 0, 1.0, -0.95);
+  box(0.06, 0.58, 0.06, std(0x333333), 0, 0.29, -0.62);
+  // ベッド（左）
+  box(1.9, 0.42, 2.8, std(0x6b4a36), -2.95, 0.22, -0.7);
+  box(1.8, 0.2, 2.7, std(0xf5f5f5), -2.95, 0.53, -0.7);
+  const blanket = box(1.82, 0.16, 1.8, std(0x5b7bd5), -2.95, 0.7, -0.2);
+  box(0.8, 0.16, 0.45, std(0xffffff), -2.95, 0.72, -1.8);
+  // 床置きのライト（右）
+  box(0.05, 2.0, 0.05, std(0x333333), 2.9, 1.0, -1.2);
+  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.35, 24, 1, true), std(0xfff1d0, { side: THREE.DoubleSide, emissive: 0xffc27a, emissiveIntensity: 0 }));
+  shade.position.set(2.9, 2.05, -1.2); scene.add(shade);
+  // 幻覚の影（部屋のすみに立つ黒い人影）
+  const ghostM = new THREE.MeshBasicMaterial({ color: 0x05050a, transparent: true, opacity: 0 });
+  const ghost = new THREE.Group(); ghost.position.set(-2.0, 0, -1.95); scene.add(ghost);
+  const gb = new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 1.2, 8, 16), ghostM); gb.position.y = 0.95; ghost.add(gb);
+  const gh = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 16), ghostM); gh.position.y = 1.95; ghost.add(gh);
+
+  // 主人公
+  const ch = makeCharacter({ mug });
+  scene.add(ch.root);
+  if (p.sleeping) { ch.root.position.set(-2.95, 0.86, -0.62); ch.root.rotation.set(-Math.PI / 2, 0, 0); blanket.position.set(-2.95, 0.95, 0.05); blanket.scale.set(1, 2.5, 1.15); }
+  else ch.root.position.set(0, 0.62, -0.6);
+
   // 光
   const hemi = new THREE.HemisphereLight(0xbfd4ff, 0x3a2a20, 0.35); scene.add(hemi);
+  const amb = new THREE.AmbientLight(0xfff4e6, 0); scene.add(amb);
   const sunL = new THREE.DirectionalLight(0xffffff, 2.0); sunL.castShadow = true; sunL.shadow.mapSize.set(1024, 1024);
-  sunL.shadow.camera.left = -6; sunL.shadow.camera.right = 6; sunL.shadow.camera.top = 6; sunL.shadow.camera.bottom = -6;
-  scene.add(sunL); scene.add(sunL.target); sunL.target.position.set(0, 0, 0);
-  const lamp = new THREE.PointLight(0xffc27a, 0, 9, 1.6); lamp.position.set(0.5, 3.6, -0.5); lamp.castShadow = true; scene.add(lamp);
+  Object.assign(sunL.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 });
+  scene.add(sunL); scene.add(sunL.target);
+  const lamp = new THREE.PointLight(0xffc27a, 0, 10, 1.5); lamp.position.set(2.9, 1.95, -1.0); lamp.castShadow = true; scene.add(lamp);
 
-  const start = p.start_hour ?? 7, hours = p.hours ?? 24;
+  const start = p.start_hour ?? 7, hours = p.hours ?? 1;
+  const fat = Array.isArray(p.fatigue) ? p.fatigue : [p.fatigue ?? 0, p.fatigue ?? 0];
+  const cam = ROOM_CAMS[p.cam || (p.sleeping ? 'bed' : 'push')];
+  const halluc = p.halluc ?? 0;
   return {
     scene, camera,
     update(t, dur) {
-      const H = start + hours * (t / dur), h = ((H % 24) + 24) % 24;
+      const k = t / dur;
+      const H = start + hours * k, h = ((H % 24) + 24) % 24;
       skyM.color = skyColor(h);
-      const ang = ((h - 6) / 12) * Math.PI; // 6時に昇り18時に沈む
-      const up = Math.sin(ang);
-      orb.position.set(1.6 + 0.9 * Math.cos(ang) * (h >= 6 && h <= 18 ? 1 : -1), 2.15 + 1.1 * Math.abs(up), -2.96);
-      orb.material.color.set(h >= 6 && h <= 18 ? 0xfff3c4 : 0xdfe6ff);
+      const ang = ((h - 6) / 12) * Math.PI, up = Math.sin(ang), isDay = h >= 6 && h <= 18;
+      orb.position.set(1.4 + 0.8 * Math.cos(ang) * (isDay ? 1 : -1), 1.95 + 1.0 * Math.abs(up), -2.26);
+      orb.material.color.set(isDay ? 0xfff3c4 : 0xdfe6ff);
       const dayK = Math.max(0, up);
       sunL.intensity = 2.6 * dayK; sunL.color = skyColor(h).lerp(new THREE.Color(0xffffff), 0.6);
-      sunL.position.set(3 + 2 * Math.cos(ang), 2 + 4 * dayK, 3);
-      lamp.intensity = 6 * (1 - Math.min(1, dayK * 3));
-      hemi.intensity = 0.15 + 0.35 * dayK;
+      sunL.position.set(1.4 + 2 * Math.cos(ang), 2 + 4 * dayK, -6); sunL.target.position.set(0, 0, 1);
+      let lampOn = p.sleeping ? 0 : (1 - Math.min(1, dayK * 3));
+      if (halluc) lampOn *= 0.55 + 0.45 * (Math.sin(t * 23) > -0.6 ? 1 : 0.1); // ちらつく
+      lamp.intensity = 7 * lampOn; shade.material.emissiveIntensity = 1.2 * lampOn;
+      hemi.intensity = 0.15 + 0.95 * dayK; amb.intensity = 0.9 * dayK + 0.12;
+      screenLight.intensity = p.sleeping ? 0 : 0.9 + 0.15 * Math.sin(t * 6);
+      scr.material.color.set(p.sleeping ? 0x111111 : 0x9cc8ff);
       scene.background = skyColor(h).multiplyScalar(0.18);
       hourH.rotation.z = -(H % 12) / 12 * Math.PI * 2; minH.rotation.z = -(H % 1) * Math.PI * 2;
-      // 居眠り：ときどき頭がカクッと落ちて、はっと戻る
-      let nod = 0;
-      if (p.nod) { const ph = (t * 0.55) % 1; nod = ph < 0.55 ? 0.05 * Math.sin(t * 2) : ph < 0.8 ? 0.55 * Math.sin(((ph - 0.55) / 0.25) * Math.PI * 0.5) : 0.55 * (1 - (ph - 0.8) / 0.2) ** 3; }
-      neck.rotation.x = 0.12 + nod; neck.rotation.z = 0.04 * Math.sin(t * 0.8);
-      person.rotation.y = 0.02 * Math.sin(t * 0.5);
-      screenM.emissiveIntensity = 0.9 + 0.1 * Math.sin(t * 7);
-      const a = 0.55 + 0.25 * (t / dur);
-      camera.position.set(Math.sin(a) * 6.2, 3.1, Math.cos(a) * 6.2 + 0.5);
-      camera.lookAt(-0.6, 1.5, -1.2);
+      // 幻覚：人影が現れては消え、壁の色がゆらぐ
+      if (halluc) {
+        const g = Math.max(0, Math.sin(t * 0.9)) ** 3;
+        ghostM.opacity = halluc * 0.85 * g;
+        ghost.position.x = -2.0 + Math.sin(t * 0.5) * 0.25;
+        wallM.color.setHSL(0.08 + 0.7 * halluc * (0.5 + 0.5 * Math.sin(t * 1.3)) * 0.15, 0.25 * halluc, 0.85 - 0.25 * halluc);
+      }
+      ch.update(t, { fatigue: fat[0] + (fat[1] - fat[0]) * k, actions: p.actions || [], look_dir: p.look_dir ?? -1,
+                     sleeping: !!p.sleeping, typing: p.typing });
+      if (cam.orbit) {
+        const a = cam.orbit[0] + (cam.orbit[1] - cam.orbit[0]) * smooth(k);
+        camera.position.set(Math.sin(a) * cam.r, cam.y, Math.cos(a) * cam.r - 0.6); camera.lookAt(...cam.look);
+      } else camMove(camera, t, dur, cam.from, cam.to, cam.look, cam.lookTo, 0.012);
+    },
+  };
+}
+
+// ------------------------------------------------------------------ 夜の道路（徹夜で運転）
+function car(p) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x05070f);
+  scene.fog = new THREE.Fog(0x05070f, 8, 45);
+  const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.1, 100);
+  const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
+  scene.add(new THREE.HemisphereLight(0x8090c0, 0x202020, 1.1));
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(9, 200), std(0x2a2c33)); road.rotation.x = -Math.PI / 2; road.receiveShadow = true; scene.add(road);
+  const grass = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), std(0x0f1a12)); grass.rotation.x = -Math.PI / 2; grass.position.y = -0.01; scene.add(grass);
+  const lines = [];
+  for (let i = 0; i < 40; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.01, 2.2), new THREE.MeshBasicMaterial({ color: 0xf2f2f2 })); l.position.set(0, 0.01, -i * 5); scene.add(l); lines.push(l); }
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.01, 200), new THREE.MeshBasicMaterial({ color: 0xffffff })); e.position.set(s * 4.2, 0.01, -60); scene.add(e); }
+  const poles = [];
+  for (let i = 0; i < 10; i++) {
+    const g = new THREE.Group(); const s = i % 2 ? 1 : -1;
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 5, 10), std(0x666a75)); pole.position.y = 2.5; g.add(pole);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.08, 0.08), std(0x666a75)); arm.position.set(-s * 0.7, 5, 0); g.add(arm);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffd9a0 })); bulb.position.set(-s * 1.3, 4.9, 0); g.add(bulb);
+    const L = new THREE.PointLight(0xffc98a, 30, 18, 1.4); L.position.set(-s * 1.3, 4.6, 0); g.add(L);
+    g.position.set(s * 5.2, 0, -i * 12); scene.add(g); poles.push(g);
+  }
+  // 車
+  const carG = new THREE.Group(); scene.add(carG);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.55, 4.2), std(0xd23b3b, { metalness: 0.4, roughness: 0.4 })); body.position.y = 0.55; body.castShadow = true; carG.add(body);
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 2.0), std(0x1d2633, { metalness: 0.6, roughness: 0.2 })); cabin.position.set(0, 1.05, 0.2); carG.add(cabin);
+  const wheels = [];
+  for (const [x, z] of [[-0.95, 1.35], [0.95, 1.35], [-0.95, -1.35], [0.95, -1.35]]) {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.28, 18), std(0x111111)); w.rotation.z = Math.PI / 2; w.position.set(x, 0.36, z); carG.add(w); wheels.push(w);
+  }
+  for (const s of [-1, 1]) {
+    const hl = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffffee })); hl.position.set(s * 0.65, 0.62, -2.1); carG.add(hl);
+    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.12, 0.05), new THREE.MeshBasicMaterial({ color: 0xff2020 })); tl.position.set(s * 0.65, 0.65, 2.11); carG.add(tl);
+    const sp = new THREE.SpotLight(0xfff3d0, 120, 45, 0.45, 0.5, 1.0); sp.position.set(s * 0.65, 0.65, -2.1); sp.target.position.set(s * 0.8, 0, -14); carG.add(sp); carG.add(sp.target);
+  }
+  const speed = p.speed ?? 16;
+  return {
+    scene, camera,
+    update(t, dur) {
+      const d = t * speed;
+      lines.forEach((l, i) => { l.position.z = ((i * 5 + d) % 200) - 160; });
+      poles.forEach((g, i) => { g.position.z = ((i * 12 + d) % 120) - 100; });
+      for (const w of wheels) w.rotation.x = -d / 0.36;
+      // 居眠り運転：だんだん車線からはみ出して、はっと戻る
+      let x = 1.9 + Math.sin(t * 0.7) * 0.15;
+      if (p.swerve) { const ph = (t % 4.5) / 4.5; x += ph < 0.75 ? -2.6 * ph * ph : -2.6 * 0.5625 * (1 - (ph - 0.75) / 0.25) ** 2; }
+      const prevX = carG.position.x; carG.position.set(x, 0, 0); carG.rotation.y = (prevX - x) * 2.5;
+      const k = t / dur;
+      camera.position.set(x * 0.7 + 1.6 - 2.5 * k, 2.4 - 0.6 * k, 7.5 - 2.0 * k);
+      camera.lookAt(x * 0.6, 0.8, -6);
     },
   };
 }
@@ -272,11 +370,13 @@ function brain(p) {
       }
       g.attributes.position.needsUpdate = true;
       mat.uniforms.dirt.value = dirty ? Math.min(1, k * 1.3) : 0;
-      b.rotation.y = 0.4 + t * 0.25; pts.rotation.y = b.rotation.y;
-      camera.position.set(0, 1.0, 6.0 - 0.5 * k); camera.lookAt(0, 0.12, 0);
+      b.rotation.y = 0.4 + t * 0.15; pts.rotation.y = b.rotation.y;
+      const pulse = 1 + 0.02 * Math.sin(t * 2.4); b.scale.setScalar(pulse);
+      const a = -0.9 + 1.9 * smooth(k), r = 7.0 - 2.2 * smooth(k);
+      camera.position.set(Math.sin(a) * r, 1.8 - 1.2 * smooth(k), Math.cos(a) * r); camera.lookAt(0, 0.1, 0);
     },
   };
 }
 
-export const SCENES = { earth, room, brain };
+export const SCENES = { earth, room, brain, car };
 export { THREE };

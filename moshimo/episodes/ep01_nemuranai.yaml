@@ -12,12 +12,12 @@ theme: {top: [10, 14, 40], bottom: [42, 24, 82], accent: [255, 196, 61]}
 beats:
   # ---------------- オープニング
   - say: もしも、あなたが今日から、一睡もしなかったら。
-    shot: {type: mascot, face: normal, text: "もしも、眠らなかったら"}
+    shot: {type: sim3d, scene: room, start_hour: 8, hours: 0.5, cam: push, fatigue: 0, actions: [{at: 1.5, do: look}], text: "もしも、眠らなかったら"}
     hud: 0時間
   - say: 1日目は、まだ平気です。
-    shot: {type: mascot, face: happy, icons: ["☕", "😎"]}
+    shot: {type: sim3d, scene: room, start_hour: 10, hours: 1, cam: orbit, fatigue: 0, actions: [{at: 0.3, do: sip}]}
   - say: でも3日目、あなたは、そこにいないはずのものを見はじめます。
-    shot: {type: mascot, face: dizzy, icons: ["👻", "👁️", "🌀"]}
+    shot: {type: sim3d, scene: room, start_hour: 3, hours: 0.3, cam: face, fatigue: 0.85, halluc: 1, actions: [{at: 1.2, do: fear}]}
     fx: [{type: glitch, strength: 0.8}]
   - say: 今日は、人間が眠らないと体に何が起きるのかを、1日ずつ見ていきます。
     shot: {type: sim3d, scene: earth, hours: 72, start_hour: 6, text: "1日ずつ見ていく"}
@@ -31,7 +31,7 @@ beats:
     shot: {type: chapter, text: "1日目", sub: "起きてから 17時間", emoji: "🌙"}
     hud: 17時間
   - say: 朝7時に起きたとします。夜の12時で、起きてから17時間です。
-    shot: {type: sim3d, scene: room, start_hour: 7, hours: 17, text: "朝7時 → 夜12時"}
+    shot: {type: sim3d, scene: room, start_hour: 7, hours: 17, cam: wide, fatigue: [0, 0.3], actions: [{at: 1.5, do: sip}, {at: 4.5, do: look}], text: "朝7時 → 夜12時"}
   - say: ある研究では、起きてから17〜19時間たつと、集中力や反応の速さが、お酒を飲んだときと同じくらいまで下がるとされています。
     shot:
       type: equal
@@ -39,7 +39,7 @@ beats:
       right: {emoji: "🍺", text: "お酒を\n飲んだ状態"}
       text: "集中力・反応の速さ"
   - say: つまり、徹夜で運転するのは、飲酒運転とあまり変わらないということです。
-    shot: {type: icons, items: [{emoji: "🚗", text: "徹夜で運転"}, {emoji: "🍺", text: "飲酒運転"}], text: "ほとんど同じ"}
+    shot: {type: sim3d, scene: car, swerve: true, text: "徹夜の運転 ≒ 飲酒運転"}
   - say: それから、夜中にお腹がすいてきます。
     shot: {type: mascot, face: hungry, bubble: "🍜"}
   - say: 眠りが足りないと、食欲を強くするホルモンが増えて、満腹を感じさせるホルモンが減ることがわかっています。
@@ -47,7 +47,7 @@ beats:
   - say: 夜ふかしすると、甘いものやラーメンが食べたくなるのは、気のせいではありません。
     shot: {type: icons, items: [{emoji: "🍩"}, {emoji: "🍜"}, {emoji: "🍫"}], text: "気のせいじゃない", stagger: 0.35}
   - say: でも、本当にこわいのは、ここからです。
-    shot: {type: mascot, face: tired, text: "本当にこわいのは、ここから"}
+    shot: {type: sim3d, scene: room, start_hour: 1, hours: 0.5, cam: push, fatigue: 0.45, actions: [{at: 0.6, do: yawn}], text: "本当にこわいのは、ここから"}
 
   # ---------------- 2日目
   - say: 2日目。
@@ -56,12 +56,12 @@ beats:
   - say: ここから、自分では気づかない、こわいことが起きはじめます。それが、マイクロスリープ。
     shot: {type: big, text: "マイクロスリープ", size: 150, sub: "数秒だけの居眠り", emoji: "💤"}
   - say: 目は開いているのに、脳が数秒だけ、眠ってしまう現象です。
-    shot: {type: sim3d, scene: room, start_hour: 26, hours: 1.5, nod: true, text: "目は開いているのに…"}
-    fx: [{type: blackout, at: 2.2, dur: 1.0}]
+    shot: {type: sim3d, scene: room, start_hour: 4, hours: 0.3, cam: face, fatigue: 0.7, actions: [{at: 0.4, do: nod, len: 2.4}], text: "目は開いているのに…"}
+    fx: [{type: blackout, at: 1.5, dur: 0.9}]
   - say: 本人は寝ていないと思っていても、その数秒、何も見えていないし、何も聞こえていません。
     shot: {type: icons, items: [{emoji: "🙈", text: "見えない"}, {emoji: "🙉", text: "聞こえない"}], text: "その数秒は…"}
   - say: さらに、気持ちも不安定になります。寝不足の脳は、イヤなことに強く反応しやすくなるんです。
-    shot: {type: mascot, face: exhausted, icons: ["💢", "😰"]}
+    shot: {type: sim3d, scene: room, start_hour: 15, hours: 1, cam: orbit, fatigue: 0.65, actions: [{at: 0.8, do: rub}, {at: 4.0, do: stretch}]}
   - say: 寝不足の日にイライラするのは、性格のせいではなく、脳の状態のせいかもしれません。
     shot: {type: title, text: "性格のせいじゃない", sub: "脳の状態のせいかも", emoji: "🧠", size: 110}
 
@@ -74,10 +74,10 @@ beats:
     shot: {type: big, text: "幻覚", size: 240, sub: "見えないはずのものが見える", emoji: "👁️"}
     fx: [{type: glitch, strength: 1.0}]
   - say: 道にある看板が人に見えたり、物の形がゆがんで見えたり。
-    shot: {type: equal, sign: "→", left: {emoji: "🪧", text: "道の看板"}, right: {emoji: "🧍", text: "人に見える"}}
+    shot: {type: sim3d, scene: room, start_hour: 2, hours: 0.3, cam: push, fatigue: 0.9, halluc: 1, actions: [{at: 0.8, do: fear, len: 3.5}], text: "そこにいないはずの人影"}
     fx: [{type: glitch, strength: 0.6}]
   - say: 話していても言葉が出てこない。さっき言ったことを、もう覚えていない。
-    shot: {type: mascot, face: dizzy, icons: ["❓", "💭", "❓"]}
+    shot: {type: sim3d, scene: room, start_hour: 13, hours: 1, cam: face, fatigue: 0.9, actions: [{at: 0.6, do: rub}, {at: 3.2, do: nod}]}
   - say: この頃には、頭の中がずっと、霧に包まれているような状態です。
     shot: {type: icons, items: [{emoji: "🌫️"}, {emoji: "🧠"}, {emoji: "🌫️"}], text: "頭の中に霧", stagger: 0.3}
 
@@ -105,13 +105,13 @@ beats:
   - say: 途中、彼にも、今日話したことが次々に起きました。イライラ、物忘れ、言葉が出てこない。そして、幻覚。
     shot: {type: icons, items: [{emoji: "💢", text: "イライラ"}, {emoji: "❓", text: "物忘れ"}, {emoji: "💬", text: "言葉が出ない"}, {emoji: "👻", text: "幻覚"}], stagger: 0.9}
   - say: 挑戦が終わったあと、彼は14時間ほど眠り、その後、体は回復したと伝えられています。
-    shot: {type: mascot, face: sleep, text: "14時間ほど眠って回復"}
+    shot: {type: sim3d, scene: room, start_hour: 9, hours: 14, sleeping: true, text: "14時間ほど眠って回復"}
   - say: ただ、この挑戦はあまりに危険なため、ギネス世界記録は、眠らない記録の受け付けをやめています。
     shot: {type: warning, text: "危険なので、ぜったいにマネしないでください"}
 
   # ---------------- 今のわたしたち
   - say: ここまで聞いて、11日も起きていることなんてないし、関係ないと思った人。
-    shot: {type: chapter, text: "わたしたちは？", sub: "", emoji: "🙋"}
+    shot: {type: sim3d, scene: room, start_hour: 0.5, hours: 1, cam: pull, fatigue: 0.35, actions: [{at: 1.0, do: yawn}]}
     hud: ""
   - say: 実は、OECDの調査では、日本人の平均睡眠時間は、加盟国の中で一番短い、という結果が出ています。
     shot: {type: big, text: "日本人の睡眠", size: 140, sub: "OECD加盟国の中で、いちばん短い", emoji: "🗾"}
@@ -126,4 +126,4 @@ beats:
   - say: 次回のもしもは、もしも、時計のない洞窟で2か月暮らしたら。本当にやった人がいます。
     shot: {type: title, text: "次回のもしも", sub: "時計のない洞窟で2か月暮らしたら", emoji: "🕳️", size: 120}
   - say: チャンネル登録をして、待っていてください。それでは、今日は早めに寝てくださいね。
-    shot: {type: mascot, face: sleep, text: "おやすみなさい"}
+    shot: {type: sim3d, scene: room, start_hour: 23, hours: 8, sleeping: true, text: "おやすみなさい"}
