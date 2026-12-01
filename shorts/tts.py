@@ -29,9 +29,9 @@ def _silent(text: str, out: Path) -> None:
     )
 
 
-def synthesize(text: str, out: Path, cfg: dict, allow_silent: bool = False) -> float:
-    """text を out (mp3) に保存して長さ（秒）を返す。"""
-    vc = cfg.get("voice", {})
+def synthesize(text: str, out: Path, cfg: dict, allow_silent: bool = False, voice: dict | None = None) -> float:
+    """text を out (mp3) に保存して長さ（秒）を返す。voice で声（name/rate/pitch）を上書きできる。"""
+    vc = dict(cfg.get("voice", {}), **(voice or {}))
     try:
         for attempt in range(3):
             try:
