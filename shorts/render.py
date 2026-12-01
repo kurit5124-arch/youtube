@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from . import illust
+from . import character, illust
 from .models import Scene, VideoPlan
 
 W, H = 1080, 1920
@@ -89,7 +89,31 @@ def _shadow_text(draw, xy, text, font, fill, anchor="mm", shadow=(0, 0, 0, 160),
     draw.text((x, y), text, font=font, fill=fill, anchor=anchor)
 
 
-def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: str, out: Path) -> None:
+def _draw_cast(img: Image.Image, plan: VideoPlan, scene: Scene, font_path: str, accent, mouth_open: bool) -> None:
+    """画面下半分に、司会（左）とアシスタント（右）を並べる。しゃべっている人を目立たせる。"""
+    nf = ImageFont.truetype(font_path, 44)
+    for role, cx in (("host", 300), ("guest", 780)):
+        info = plan.presenter.get(role) or {}
+        talking = scene.speaker == role
+        if talking:  # スポットライト
+            glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(glow).ellipse([cx - 230, 1110, cx + 230, 1600], fill=accent + (110,))
+            img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
+        ch = character.draw(role, mouth_open=talking and mouth_open, style=info.get("style"))
+        scale = 0.95 if talking else 0.86
+        ch = ch.resize((int(ch.width * scale), int(ch.height * scale)), Image.LANCZOS)
+        img.alpha_composite(ch, (int(cx - ch.width / 2), int(1610 - ch.height)))
+        name = info.get("name", "")
+        if name:
+            d = ImageDraw.Draw(img)
+            w = nf.getlength(name) + 60
+            d.rounded_rectangle([cx - w / 2, 1580, cx + w / 2, 1650], radius=35,
+                                fill=accent if talking else (75, 85, 99))
+            d.text((cx, 1615), name, font=nf, fill=(20, 20, 30) if talking else (230, 230, 235), anchor="mm")
+
+
+def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: str, out: Path,
+               mouth_open: bool = False) -> None:
     rng = random.Random(plan.seed)
     top, bottom, accent = PALETTES[rng.randrange(len(PALETTES))]
     img = _gradient(top, bottom).convert("RGBA")
@@ -107,6 +131,8 @@ def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: s
     bg = [e for e in ([scene.emoji] if scene.emoji else []) + plan.emojis if e]
     if bg:
         spots = [(95, 110, 170), (985, 120, 180), (150, 1620, 300), (930, 1560, 260), (540, 1830, 220)]
+        if scene.speaker and plan.presenter:  # 登場人物と重ならないよう、上の飾りだけ
+            spots = spots[:2]
         for k, (x, y, size) in enumerate(spots):
             em = illust.image(bg[k % len(bg)], size, alpha=0.38, angle=rng.uniform(-18, 18))
             if em:
@@ -121,8 +147,9 @@ def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: s
     d.rounded_rectangle([W / 2 - sub_w / 2, 380, W / 2 + sub_w / 2, 480], radius=50, fill=accent)
     d.text((W // 2, 430), plan.subheader, font=sub_font, fill=top, anchor="mm")
 
-    # 中央カード
-    cx0, cy0, cx1, cy1 = 70, 600, W - 70, 1380
+    # 中央カード（テレビショッピング風のときは、下に登場人物を出すので短くする）
+    tv = bool(scene.speaker and plan.presenter)
+    cx0, cy0, cx1, cy1 = 70, 600, W - 70, (1060 if tv else 1380)
     card = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(card).rounded_rectangle([cx0 + 12, cy0 + 16, cx1 + 12, cy1 + 16], radius=48, fill=(0, 0, 0, 90))
     img = Image.alpha_composite(img, card.filter(ImageFilter.GaussianBlur(14)))
@@ -167,7 +194,14 @@ def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: s
                 d.text((box[0] + 60, y0 + row_h / 2), ch, font=cf, fill=(25, 25, 35), anchor="lm")
     else:
         top_y, bottom_y = cy0 + 90, cy1 - 90
-        if scene.emoji:
+        if tv:
+            top_y, bottom_y = cy0 + 70, cy1 - 50
+            if scene.emoji:  # 小さめのイラストをカードの右上に
+                em = illust.image(scene.emoji, 150, angle=-10)
+                if em:
+                    img.alpha_composite(em, (int(cx1 - em.width + 30), int(cy0 - em.height / 2 - 10)))
+                    d = ImageDraw.Draw(img)
+        elif scene.emoji:
             # カードの上半分に大きなイラスト
             em = illust.image(scene.emoji, 260)
             if em:
@@ -202,6 +236,8 @@ def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: s
         d.ellipse([W / 2 - r, 1500 - r, W / 2 + r, 1500 + r], fill=accent, outline=(255, 255, 255), width=8)
         d.text((W // 2, 1500), str(scene.countdown), font=ImageFont.truetype(font_path, 130),
                fill=(20, 20, 30), anchor="mm")
+    elif tv:
+        _draw_cast(img, plan, scene, font_path, accent, mouth_open)
     elif total <= 10:
         # 何枚目かのドット（下部はショートのUIで隠れるので少し上に）
         dot_y = 1480
@@ -228,6 +264,25 @@ def render_segment(image: Path, audio: Path, dur: float, out: Path, zoom: float 
           "-filter_complex", f"[0:v]{vf}[v];[1:a]apad,aresample=44100,aformat=channel_layouts=stereo[a]",
           "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}",
           "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(out)])
+
+
+def render_talking(closed: Path, opened: Path, audio: Path, dur: float, speech: float, out: Path) -> None:
+    """口を開け閉めする2枚の絵を交互に出して、しゃべっているように見せる。"""
+    lst = out.with_suffix(".txt")
+    rows, t, k = [], 0.0, 0
+    step = 0.14
+    while t + step < speech:
+        rows.append((opened if k % 2 == 0 else closed, step))
+        t += step
+        k += 1
+    rows.append((closed, max(0.05, dur - t)))
+    lst.write_text("".join(f"file '{p.resolve()}'\nduration {d:.3f}\n" for p, d in rows) +
+                   f"file '{closed.resolve()}'\n", encoding="utf-8")
+    _run(["-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(audio),
+          "-filter_complex", f"[0:v]fps={FPS},format=yuv420p[v];[1:a]apad,aresample=44100,aformat=channel_layouts=stereo[a]",
+          "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}",
+          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(out)])
+    lst.unlink(missing_ok=True)
 
 
 def finalize(segments: list[Path], total: float, out: Path, bgm: Path | None, bgm_volume: float, accent) -> None:
