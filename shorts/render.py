@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import random
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -89,7 +90,9 @@ def _shadow_text(draw, xy, text, font, fill, anchor="mm", shadow=(0, 0, 0, 160),
     draw.text((x, y), text, font=font, fill=fill, anchor=anchor)
 
 
-def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: str, out: Path) -> None:
+def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: str, out: Path | None = None,
+               layers: bool = False):
+    """スライドを描く。layers=True なら動かすために部品ごと（背景・浮かぶイラスト・カード）に分けて返す。"""
     rng = random.Random(plan.seed)
     top, bottom, accent = PALETTES[rng.randrange(len(PALETTES))]
     img = _gradient(top, bottom).convert("RGBA")
@@ -104,13 +107,14 @@ def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: s
     img = Image.alpha_composite(img, deco.filter(ImageFilter.GaussianBlur(60)))
 
     # 背景のイラスト（テーマに合った絵文字イラストを薄く散らす）
+    floats: list[tuple[Image.Image, int, int]] = []
     bg = [e for e in ([scene.emoji] if scene.emoji else []) + plan.emojis if e]
     if bg:
         spots = [(95, 110, 170), (985, 120, 180), (150, 1620, 300), (930, 1560, 260), (540, 1830, 220)]
         for k, (x, y, size) in enumerate(spots):
             em = illust.image(bg[k % len(bg)], size, alpha=0.38, angle=rng.uniform(-18, 18))
             if em:
-                img.alpha_composite(em, (int(x - em.width / 2), int(y - em.height / 2)))
+                floats.append((em, int(x - em.width / 2), int(y - em.height / 2)))
     d = ImageDraw.Draw(img)
 
     # 見出し
@@ -121,13 +125,15 @@ def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: s
     d.rounded_rectangle([W / 2 - sub_w / 2, 380, W / 2 + sub_w / 2, 480], radius=50, fill=accent)
     d.text((W // 2, 430), plan.subheader, font=sub_font, fill=top, anchor="mm")
 
-    # 中央カード
+    bg_img, bg_draw = img, d  # 背景（見出しまで）
+
+    # 中央カード（ここからは別レイヤーに描く）
     cx0, cy0, cx1, cy1 = 70, 600, W - 70, 1380
-    card = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(card).rounded_rectangle([cx0 + 12, cy0 + 16, cx1 + 12, cy1 + 16], radius=48, fill=(0, 0, 0, 90))
-    img = Image.alpha_composite(img, card.filter(ImageFilter.GaussianBlur(14)))
+    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle([cx0 + 12, cy0 + 16, cx1 + 12, cy1 + 16], radius=48, fill=(0, 0, 0, 90))
+    img = shadow.filter(ImageFilter.GaussianBlur(14))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([cx0, cy0, cx1, cy1], radius=48, fill=(255, 255, 255, 245))
+    d.rounded_rectangle([cx0, cy0, cx1, cy1], radius=48, fill=(255, 255, 255, 250))
 
     if scene.label:
         lf = ImageFont.truetype(font_path, 60)
@@ -196,13 +202,8 @@ def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: s
                 d.text((W // 2, y), line, font=font, fill=(25, 25, 35), anchor="mm")
                 y += lh
 
-    if scene.countdown:
-        # カウントダウンの数字（カードの下）
-        r = 95
-        d.ellipse([W / 2 - r, 1500 - r, W / 2 + r, 1500 + r], fill=accent, outline=(255, 255, 255), width=8)
-        d.text((W // 2, 1500), str(scene.countdown), font=ImageFont.truetype(font_path, 130),
-               fill=(20, 20, 30), anchor="mm")
-    elif total <= 10:
+    card_img = img
+    if not scene.countdown and total <= 10:
         # 何枚目かのドット（下部はショートのUIで隠れるので少し上に）
         dot_y = 1480
         gap = 44
@@ -210,9 +211,32 @@ def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: s
         for i in range(total):
             r = 13 if i == idx else 9
             col = accent + (255,) if i == idx else (255, 255, 255, 120)
-            d.ellipse([x0 + i * gap - r, dot_y - r, x0 + i * gap + r, dot_y + r], fill=col)
+            bg_draw.ellipse([x0 + i * gap - r, dot_y - r, x0 + i * gap + r, dot_y + r], fill=col)
 
-    img.convert("RGB").save(out)
+    if layers:
+        return {"bg": bg_img, "floats": floats, "card": card_img, "card_box": (cx0 - 30, cy0 - 140, cx1 + 40, cy1 + 40),
+                "accent": accent, "top": top}
+
+    final = bg_img.copy()
+    for em, x, y in floats:
+        final.alpha_composite(em, (x, y))
+    final.alpha_composite(card_img)
+    if scene.countdown:
+        draw_countdown(final, scene.countdown, accent, font_path)
+    final.convert("RGB").save(out)
+
+
+def draw_countdown(img: Image.Image, n: int, accent, font_path: str, scale: float = 1.0) -> None:
+    """カウントダウンの数字（カードの下）。scale で大きさを変えられる（動きに使う）。"""
+    d = ImageDraw.Draw(img)
+    r = 95 * scale
+    d.ellipse([W / 2 - r, 1500 - r, W / 2 + r, 1500 + r], fill=accent, outline=(255, 255, 255), width=8)
+    d.text((W // 2, 1500), str(n), font=_font(font_path, int(130 * scale)), fill=(20, 20, 30), anchor="mm")
+
+
+@lru_cache(maxsize=64)
+def _font(path: str, size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(path, max(8, size))
 
 
 def _run(cmd: list[str]) -> None:
