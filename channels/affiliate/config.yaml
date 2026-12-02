@@ -39,3 +39,13 @@ upload:
   privacy: public
   category_id: 27        # 27=教育, 24=エンタメ, 22=ブログ
   made_for_kids: false
+
+# ===== テレビショッピング風の登場人物（商品紹介の動画で使う） =====
+# どちらもオリジナルの架空キャラクター（実在の人物には似せない）。絵は shorts/character.py
+presenter:
+  host:
+    name: ケンタ店長
+    voice: {name: ja-JP-KeitaNeural, rate: "+20%", pitch: "+0Hz"}
+  guest:
+    name: ミナ
+    voice: {name: ja-JP-NanamiNeural, rate: "+20%", pitch: "+0Hz"}

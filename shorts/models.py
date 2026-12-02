@@ -19,6 +19,7 @@ class Scene:
     countdown: int | None = None # カウントダウン表示（3,2,1）
     emoji: str = ""              # このシーンのイラスト
     subtext: str = ""            # text の下に小さめに出す説明
+    speaker: str = ""            # しゃべる人（host / guest）。空ならナレーション
 
 
 @dataclass
@@ -35,3 +36,4 @@ class VideoPlan:
     emojis: list[str] = field(default_factory=list)  # 背景に散らすイラスト
     max_seconds: float | None = None  # この動画の最大秒数（None なら config の max_seconds）
     products: list[dict] = field(default_factory=list)  # 紹介する商品（affiliate 用。topics.yaml の products:）
+    presenter: dict = field(default_factory=dict)  # テレビショッピング風の登場人物（config の presenter:）

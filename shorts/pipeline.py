@@ -26,7 +26,8 @@ def build_video(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_sile
             tts.prepend_chime(a)
             audios.append((a, dur + 0.6 + gap + 0.3))  # 正解を見せる時間を少し長めに
         else:
-            audios.append((a, tts.synthesize(s.narration, a, cfg, allow_silent) + gap))
+            voice = (plan.presenter.get(s.speaker) or {}).get("voice") if s.speaker else None
+            audios.append((a, tts.synthesize(s.narration, a, cfg, allow_silent, voice) + gap))
     print(f"[time] 合計 {sum(d for _, d in audios):.1f}秒 / 上限 {max_len}秒")
     for s_, (_, d) in zip(plan.scenes, audios):
         print(f"[time]   {d:5.1f}秒  [{s_.label}] {s_.narration[:30]}")
@@ -43,12 +44,17 @@ def build_video(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_sile
     # 2) スライド画像 + シーンごとの動画
     segs = []
     t0 = 0.0
-    use_anim = bool(cfg.get("animate", True))
+    use_anim = bool(cfg.get("animate", False))
     for i, (s, (a, dur)) in enumerate(zip(plan.scenes, audios)):
         img = workdir / f"scene_{i:02d}.png"
         render.draw_scene(plan, s, i, len(plan.scenes), font, img)  # 確認用の静止画
         seg = workdir / f"seg_{i:02d}.mp4"
-        if use_anim:
+        if s.speaker and plan.presenter:
+            # しゃべっている人の口を動かす
+            img_o = workdir / f"scene_{i:02d}_open.png"
+            render.draw_scene(plan, s, i, len(plan.scenes), font, img_o, mouth_open=True)
+            render.render_talking(img, img_o, a, dur, max(0.3, dur - gap), seg)
+        elif use_anim:
             animate.render_segment(plan, s, i, len(plan.scenes), font, a, dur, seg, t0=t0)
         else:
             render.render_segment(img, a, dur, seg, zoom=0.0 if s.choices else 0.06)
