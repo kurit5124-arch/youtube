@@ -490,3 +490,35 @@
   outro_emoji: 🔍
   youtube_title: 【自白】ミツバチが隠してきたハチミツの3つの秘密 #shorts
   tags: [ハチミツ, ミツバチ, 雑学, 自白, 犯人, shorts]
+
+- title: ペンギンの自白
+  header: 【犯人の自白】
+  headline: "ペンギンが隠してきた\n{3つの秘密}"
+  label: 自白
+  emoji: 🐧
+  style: viral_noir
+  model3d: penguin    # 3Dのペンギン（model3d/penguin.html）
+  voice: {name: ja-JP-KeitaNeural, rate: "+5%", pitch: "-20Hz", filter: "aecho=0.8:0.5:40:0.18,lowpass=f=6500"}
+  bgm: assets/bgm_special/suspense.mp3
+  bgm_volume: 0.4
+  hook: 俺はペンギンだ。……かわいい顔の裏に隠してきた秘密を、「白状」しよう。
+  points:
+    - text: 赤道近くにすむペンギンもいる
+      label: 秘密①
+      anim: sun
+      narration: 南極の鳥だと思ったか？……「赤道近く」のガラパゴス諸島に、住んでいる仲間もいる。
+      emoji: ☀️
+    - text: 足は実は長い
+      label: 秘密②
+      anim: xray
+      narration: この短い足……実は体の中に、「長い脚」を曲げて隠している。ずっと、空気椅子みたいな姿勢なんだ。
+      emoji: 🦵
+    - text: 水中では時速30キロ以上
+      label: 秘密③
+      anim: swim
+      narration: 空は飛べない。だが水の中なら、「時速30キロ以上」で泳ぐ仲間もいる。
+      emoji: 🌊
+  outro: ……これで全部だ。次の犯人が知りたければ、「チャンネル登録」しておけ。
+  outro_emoji: 🔍
+  youtube_title: 【自白】ペンギンが隠してきた3つの秘密 #shorts
+  tags: [ペンギン, 雑学, 動物, 自白, 犯人, shorts]

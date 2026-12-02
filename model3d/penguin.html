@@ -1,0 +1,266 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- 犯人のペンギン（three.js で作った3Dモデル）。render.js が1コマずつ renderFrame() を呼んで画像にする -->
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+
+const SIZE = Number(new URLSearchParams(location.search).get("size") || 900);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(SIZE, SIZE);
+renderer.setClearColor(0x000000, 0);
+renderer.shadowMap.enabled = true;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+
+// ---------------- ライト（暗い部屋＋背中から赤い光）
+const amb = new THREE.AmbientLight(0x3a2c34, 1.0); scene.add(amb);
+const key = new THREE.SpotLight(0xfff1e0, 70, 20, Math.PI / 6, 0.6, 1.4);
+key.position.set(1.5, 6, 4.5); key.target.position.set(0, 1.4, 0);
+key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+scene.add(key, key.target);
+const rimL = new THREE.PointLight(0xff1a2a, 40, 12, 1.5); rimL.position.set(-2.6, 2.8, -2.2); scene.add(rimL);
+const rimR = new THREE.PointLight(0xff3020, 30, 12, 1.5); rimR.position.set(2.6, 2.2, -2.0); scene.add(rimR);
+const front = new THREE.PointLight(0xd0e0ff, 5, 7, 2); front.position.set(0, 1.8, 3); scene.add(front);
+const sunLight = new THREE.PointLight(0xffa040, 0, 12, 1.2); sunLight.position.set(-2.2, 3.6, 1.5); scene.add(sunLight);
+const seaLight = new THREE.PointLight(0x2aa0ff, 0, 12, 1.2); seaLight.position.set(0, 4, 2); scene.add(seaLight);
+
+// ---------------- 材質（体はレントゲンで透けるように transparent）
+const black = new THREE.MeshStandardMaterial({ color: 0x14161c, roughness: 0.45, transparent: true });
+const white = new THREE.MeshStandardMaterial({ color: 0xeeeef2, roughness: 0.6, transparent: true });
+const orange = new THREE.MeshStandardMaterial({ color: 0xff8a1a, roughness: 0.5, transparent: true });
+const bodyMats = [black, white, orange];
+const eyeMat = new THREE.MeshStandardMaterial({ color: 0xffd21a, emissive: 0xffb000, emissiveIntensity: 1.6, roughness: 0.2 });
+const pupilMat = new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.1 });
+const whiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const mouthMat = new THREE.MeshStandardMaterial({ color: 0x5a1010, roughness: 0.8 });
+const boneMat = new THREE.MeshStandardMaterial({ color: 0x9ff3ff, emissive: 0x30d8ff, emissiveIntensity: 1.4, roughness: 0.3 });
+const sunMat = new THREE.MeshStandardMaterial({ color: 0xffc040, emissive: 0xff8a00, emissiveIntensity: 2.2 });
+const bubbleMat = new THREE.MeshPhysicalMaterial({ color: 0xbfe8ff, transparent: true, opacity: 0.45, roughness: 0.05, depthWrite: false });
+const streakMat = new THREE.MeshBasicMaterial({ color: 0xcfefff, transparent: true, opacity: 0.5, depthWrite: false });
+const sweatMat = new THREE.MeshPhysicalMaterial({ color: 0x7fd0ff, transparent: true, opacity: 0.85, roughness: 0.05 });
+
+const mesh = (geo, mat, parent, pos = [0, 0, 0], scale = [1, 1, 1], rot = [0, 0, 0]) => {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(...pos); m.scale.set(...scale); m.rotation.set(...rot);
+  m.castShadow = true; m.receiveShadow = true;
+  parent.add(m); return m;
+};
+const sph = (r = 1, s = 40) => new THREE.SphereGeometry(r, s, s);
+
+// ---------------- ペンギン（立ち姿）
+const pen = new THREE.Group(); scene.add(pen);          // 位置
+const body = new THREE.Group(); pen.add(body);          // 体の傾き（よちよち・泳ぎ）
+body.position.y = 0;
+mesh(sph(), black, body, [0, 1.15, -0.05], [0.72, 1.05, 0.66]);          // 背中（黒）
+mesh(sph(), white, body, [0, 1.05, 0.14], [0.6, 0.88, 0.56]);            // おなか（白）
+// 頭
+const head = new THREE.Group(); head.position.set(0, 2.15, 0.02); body.add(head);
+mesh(sph(), black, head, [0, 0, 0], [0.5, 0.48, 0.48]);
+mesh(sph(), white, head, [-0.2, -0.04, 0.3], [0.16, 0.2, 0.12]);          // 顔の白い模様
+mesh(sph(), white, head, [0.2, -0.04, 0.3], [0.16, 0.2, 0.12]);
+const eyes = [];
+for (const s of [-1, 1]) {
+  const e = new THREE.Group(); e.position.set(0.2 * s, 0.03, 0.4); e.rotation.y = 0.35 * s; head.add(e);
+  mesh(sph(1, 32), eyeMat, e, [0, 0, 0], [0.105, 0.1, 0.06]);
+  const pupil = mesh(sph(1, 24), pupilMat, e, [0, 0, 0.04], [0.03, 0.075, 0.03]);
+  mesh(sph(1, 12), whiteMat, e, [0.035 * s, 0.04, 0.055], [0.018, 0.018, 0.01]);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: 0xffaa00, transparent: true,
+    blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.55 }));
+  glow.scale.set(0.42, 0.42, 1); glow.position.z = 0.04; e.add(glow);
+  eyes.push({ e, pupil, glow });
+}
+// くちばし（下側が開いてしゃべる）
+const beakUp = mesh(new THREE.ConeGeometry(0.1, 0.36, 24), orange, head, [0, -0.1, 0.55], [1, 1, 0.7], [Math.PI / 2, 0, 0]);
+const beakLow = new THREE.Group(); beakLow.position.set(0, -0.15, 0.44); head.add(beakLow);
+mesh(new THREE.ConeGeometry(0.07, 0.26, 24), orange, beakLow, [0, 0, 0.12], [1, 1, 0.6], [Math.PI / 2, 0, 0]);
+mesh(sph(1, 16), mouthMat, beakLow, [0, 0.025, 0.06], [0.06, 0.02, 0.08]);
+// フリッパー（羽）
+const flips = [];
+for (const s of [-1, 1]) {
+  const f = new THREE.Group(); f.position.set(0.66 * s, 1.55, 0); body.add(f);
+  mesh(new THREE.CapsuleGeometry(0.11, 0.85, 8, 20), black, f, [0, -0.5, 0], [1, 1, 0.45]);
+  flips.push({ f, s });
+}
+// 足（外に出ているのは足の先だけ）
+const feet = [];
+for (const s of [-1, 1]) {
+  const ft = mesh(sph(1, 24), orange, body, [0.26 * s, 0.06, 0.32], [0.2, 0.07, 0.3], [0, 0.25 * s, 0]);
+  feet.push(ft);
+}
+// 体の中の長い脚（レントゲンで見える）：太もも→ひざを曲げて→すね→足首
+const bones = new THREE.Group(); body.add(bones); bones.visible = false;
+for (const s of [-1, 1]) {
+  const hip = new THREE.Vector3(0.28 * s, 0.98, -0.12), knee = new THREE.Vector3(0.3 * s, 0.55, 0.32);
+  const ankle = new THREE.Vector3(0.28 * s, 0.22, -0.05), toe = new THREE.Vector3(0.26 * s, 0.07, 0.32);
+  for (const [a, b] of [[hip, knee], [knee, ankle], [ankle, toe]]) {
+    const len = a.distanceTo(b);
+    const bone = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, len, 6, 12), boneMat);
+    bone.position.copy(a).add(b).multiplyScalar(0.5);
+    bone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+    bones.add(bone);
+  }
+  for (const j of [hip, knee, ankle]) { const n = new THREE.Mesh(sph(0.08, 16), boneMat); n.position.copy(j); bones.add(n); }
+}
+// 汗（暑い）
+const sweat = mesh(sph(1, 16), sweatMat, head, [0.38, 0.25, 0.25], [0.05, 0.08, 0.05]);
+
+// ---------------- 小道具
+const sun = new THREE.Group(); scene.add(sun); sun.position.set(-1.45, 2.75, -0.3);
+mesh(sph(0.42, 32), sunMat, sun);
+for (let i = 0; i < 12; i++) {
+  const r = mesh(new THREE.ConeGeometry(0.07, 0.3, 8), sunMat, sun, [0, 0, 0], [1, 1, 1], [0, 0, (i / 12) * Math.PI * 2]);
+  r.position.set(-Math.sin((i / 12) * Math.PI * 2) * 0.62, Math.cos((i / 12) * Math.PI * 2) * 0.62, 0);
+}
+const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: 0xff9020, transparent: true,
+  blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.8 }));
+sunGlow.scale.set(1.9, 1.9, 1); sun.add(sunGlow);
+// 泳ぐときの泡とスピード線
+const sea = new THREE.Group(); scene.add(sea);
+const bubbles = [], streaks = [];
+for (let i = 0; i < 26; i++) {
+  const b = mesh(sph(1, 12), bubbleMat, sea, [0, 0, 0], [1, 1, 1]); b.castShadow = false;
+  b.userData = { y: 0.4 + Math.random() * 2.6, z: -1 + Math.random() * 2.2, r: 0.04 + Math.random() * 0.09, sp: 0.8 + Math.random() * 0.6, ph: Math.random() };
+  bubbles.push(b);
+}
+for (let i = 0; i < 10; i++) {
+  const s = mesh(new THREE.BoxGeometry(1, 0.025, 0.025), streakMat, sea); s.castShadow = false;
+  s.userData = { y: 0.6 + Math.random() * 2.2, z: -0.6 + Math.random() * 1.6, len: 0.6 + Math.random() * 1.0, ph: Math.random() };
+  streaks.push(s);
+}
+// 足もとの影
+const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.4 }));
+shadowPlane.rotation.x = -Math.PI / 2; shadowPlane.receiveShadow = true; scene.add(shadowPlane);
+
+function glowTex() {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.3, "rgba(255,200,80,0.5)"); gr.addColorStop(1, "rgba(255,150,0,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+
+// ---------------- 動き
+const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+function blinkAt(t) { const p = t % 3.5; return p < 0.12 ? Math.sin((p / 0.12) * Math.PI) : 0; }
+
+/**
+ * action: intro（よちよち歩いて現れる）/ talk（しゃべる）/ sun（太陽の下で暑がる）
+ *         xray（体が透けて長い脚が見える）/ swim（横になって高速で泳ぐ）/ outro（背を向けて去る）
+ */
+window.renderFrame = (action, t, T, mouthOpen) => {
+  pen.position.set(0, 0, 0); pen.rotation.set(0, 0, 0);
+  body.position.set(0, 0, 0); body.rotation.set(0, 0, 0);
+  head.rotation.set(0, 0, 0);
+  for (const { f, s } of flips) f.rotation.set(0, 0, 0.12 * s);
+  let squint = 0.2, eyeGlow = 1, open = mouthOpen, light = 1, bodyOpacity = 1;
+  sun.visible = false; sea.visible = false; bones.visible = false; sweat.visible = false; shadowPlane.visible = true;
+  sunLight.intensity = 0; seaLight.intensity = 0; amb.color.set(0x3a2c34);
+
+  // ふだんの小さな動き
+  body.rotation.z = Math.sin(t * 1.6) * 0.03;
+  head.rotation.y = Math.sin(t * 0.7) * 0.1;
+  head.rotation.z = Math.sin(t * 0.9) * 0.04;
+  const breathe = Math.sin(t * 2.2) * 0.01; body.scale.set(1 + breathe, 1, 1 + breathe);
+
+  let camDist = 6.6, camY = 1.9, lookY = 1.4, orbit = Math.sin(t * 0.25) * 0.12, lookX = 0;
+  const waddle = (speed) => {
+    body.rotation.z = Math.sin(t * speed) * 0.16;
+    body.position.y = Math.abs(Math.sin(t * speed)) * 0.06;
+    for (const { f, s } of flips) f.rotation.z = (0.35 + Math.abs(Math.sin(t * speed)) * 0.2) * s;
+    feet.forEach((ft, i) => { ft.position.y = 0.06 + Math.max(0, Math.sin(t * speed + i * Math.PI)) * 0.08; });
+  };
+  feet.forEach((ft) => { ft.position.y = 0.06; });
+
+  if (action === "intro") {
+    const k = ease(t / 2.0);
+    pen.position.x = 2.8 * (1 - k); pen.position.z = -2.0 * (1 - k);
+    pen.rotation.y = -0.8 * (1 - k);
+    if (t < 2.0) waddle(9);
+    light = 0.2 + 0.8 * k;
+    eyeGlow = 0.5 + 1.3 * ease((t - 1.9) / 0.4) - 0.5 * ease((t - 2.7) / 0.6);  // 止まってこっちを見た瞬間にギラッ
+    camDist = 7.6 - 1.0 * ease(t / Math.max(T, 0.1));
+  } else if (action === "talk") {
+    head.rotation.x = -0.05 - open * 0.06;
+    camDist = 6.0 - 0.4 * ease(t / T); lookY = 1.6;
+  } else if (action === "sun") {
+    sun.visible = true;
+    const k = ease(t / 0.7);
+    sun.scale.setScalar(0.01 + k); sun.rotation.z = t * 0.6;
+    sunLight.intensity = 45 * k;
+    amb.color.set(0x5a3a28);
+    flips[1].f.rotation.set((-2.1 + Math.sin(t * 16) * 0.35) * k, 0, -0.35 * k);   // 右のフリッパーを顔の前でパタパタ（あおぐ）
+    head.rotation.x = -0.15 * k; head.rotation.y = 0.25 * k;
+    squint = 0.55 * k;
+    sweat.visible = t > 0.8;
+    const sp = ((t - 0.8) % 1.4) / 1.4;
+    sweat.position.set(0.38, 0.25 - sp * 0.4, 0.25); sweat.material.opacity = 0.85 * (1 - sp);
+    camDist = 6.6; lookY = 1.75; lookX = -0.25;
+  } else if (action === "xray") {
+    const k = ease((t - 0.6) / 0.7);
+    bodyOpacity = 1 - 0.78 * k;                // 体が透けて…
+    bones.visible = k > 0.01;                   // 中の長い脚が見える
+    boneMat.emissiveIntensity = 1.4 + Math.sin(t * 6) * 0.4;
+    body.position.y = Math.sin(t * 3) * 0.02;
+    squint = 0.3; eyeGlow = 1.2;
+    camDist = 6.4 - 0.3 * k; lookY = 1.35 - 0.1 * k; orbit = 0.4 * k;  // 横から少し回りこんで、曲げた脚を見せる
+  } else if (action === "swim") {
+    sea.visible = true; shadowPlane.visible = false;
+    seaLight.intensity = 40; amb.color.set(0x1a3050);
+    const k = ease(t / 0.5);
+    body.rotation.z = -Math.PI / 2 * k;          // 横になって
+    body.position.set(-0.9 * k, 1.1 * k + Math.sin(t * 5) * 0.08 * k, 0);
+    head.rotation.z = 0.3 * k; head.rotation.x = 0;
+    for (const { f, s } of flips) f.rotation.set(Math.sin(t * 18) * 0.7 * k, 0, 0.2 * s);  // フリッパーで力強く水をかく
+    feet.forEach((ft) => { ft.position.y = 0.06; });
+    for (const b of bubbles) {
+      const u = b.userData, x = 3.2 - (((t * u.sp * 2.4 + u.ph) % 1) * 6.4);
+      b.position.set(x, u.y + Math.sin(t * 3 + u.ph * 9) * 0.05, u.z); b.scale.setScalar(u.r);
+    }
+    for (const s of streaks) {
+      const u = s.userData, x = 3.5 - (((t * 3.2 + u.ph) % 1) * 7.0);
+      s.position.set(x, u.y, u.z); s.scale.set(u.len, 1, 1);
+    }
+    squint = 0.35; eyeGlow = 1.2;
+    camDist = 6.4; lookY = 1.55; orbit = 0; lookX = 0;
+  } else if (action === "outro") {
+    const k = ease((t - Math.max(0, T - 2.3)) / 1.9);
+    pen.rotation.y = Math.PI * 0.9 * k;
+    pen.position.z = -2.6 * k; pen.position.x = 0.8 * k;
+    if (k > 0.02) waddle(9);
+    light = 1 - 0.85 * k; eyeGlow = 1.2 * (1 - k);
+    camDist = 6.6;
+  }
+
+  for (const m of bodyMats) { m.opacity = bodyOpacity; m.depthWrite = bodyOpacity > 0.99; }
+  const b = blinkAt(t + 0.5);
+  for (const { e, glow } of eyes) {
+    const c = Math.min(1, Math.max(squint, b));
+    e.scale.y = 1 - c * 0.85;
+    glow.material.opacity = 0.55 * eyeGlow * (1 - c * 0.8);
+  }
+  eyeMat.emissiveIntensity = 1.6 * eyeGlow;
+  beakLow.rotation.x = open * 0.45;
+
+  key.intensity = 70 * light; rimL.intensity = 40 * (0.5 + 0.5 * light); rimR.intensity = 30 * (0.5 + 0.5 * light);
+  front.intensity = 5 * light;
+
+  camera.position.set(Math.sin(orbit) * camDist + lookX, camY, Math.cos(orbit) * camDist);
+  camera.lookAt(lookX, lookY, 0);
+  renderer.render(scene, camera);
+  return true;
+};
+window.ready = true;
+</script>
+</body>
+</html>

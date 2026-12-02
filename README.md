@@ -142,6 +142,7 @@ python scripts/build_affiliate_site.py              # まとめページを site
   動きはネタごとに `anim:` で指定。
   - 黒猫 `model3d: cat` … `intro` 現れる / `talk` しゃべる / `purr` ゴロゴロ / `lick` 毛づくろい / `outro` 去っていく
   - ミツバチ `model3d: bee` … `intro` 飛んでくる / `talk` / `jar` ハチミツのびん / `spoon` スプーン / `warn` 首を振って× / `outro` 飛び去る
+  - ペンギン `model3d: penguin` … `intro` よちよち現れる / `talk` / `sun` 太陽で暑がる / `xray` 体が透けて長い脚が見える / `swim` 高速で泳ぐ / `outro` 去っていく
   初回だけ `cd model3d && npm install && npx playwright install chromium` が必要です（無いときは絵文字イラストで代用）
 - **`assets/bgm/`** … BGM。プログラムで作曲したオリジナル曲が3曲入っていて、日替わりで使われます。`python scripts/make_bgm.py` で作り直せます。好きな曲（著作権フリーのもの）の mp3 を置けば追加できます
 - **`shorts/render.py`** … 色・レイアウト（`PALETTES` で配色を追加）
