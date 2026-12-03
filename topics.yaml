@@ -522,3 +522,35 @@
   outro_emoji: 🔍
   youtube_title: 【自白】ペンギンが隠してきた3つの秘密 #shorts
   tags: [ペンギン, 雑学, 動物, 自白, 犯人, shorts]
+
+- title: 犬の自白
+  header: 【犯人の自白】
+  headline: "犬が隠してきた\n{3つの秘密}"
+  label: 自白
+  emoji: 🐕
+  style: viral_noir
+  model3d: dog        # 3Dの犬（model3d/dog.html）
+  voice: {name: ja-JP-KeitaNeural, rate: "+5%", pitch: "-22Hz", filter: "aecho=0.8:0.5:40:0.18,lowpass=f=6500"}
+  bgm: assets/bgm_special/suspense.mp3
+  bgm_volume: 0.4
+  hook: 俺は犬だ。……忠実なふりをして隠してきた秘密を、「白状」しよう。
+  points:
+    - text: 犬の鼻の模様は一匹ずつ違う
+      label: 秘密①
+      anim: nose
+      narration: この鼻を見ろ。表面の模様は「鼻紋」といって……人間の指紋のように、一匹ずつ違う。
+      emoji: 🔍
+    - text: 犬はほとんど汗をかかない
+      label: 秘密②
+      anim: pant
+      narration: 俺たちは、ほとんど汗をかかない。汗が出るのは「肉球」くらいだ。だから舌を出して、ハァハァして熱を逃がす。
+      emoji: 🥵
+    - text: 嗅覚は人間の数千倍以上
+      label: 秘密③
+      anim: sniff
+      narration: そしてこの鼻は、人間の「数千倍以上」とも言われる。……お前が隠したおやつの場所も、全部わかっているぞ。
+      emoji: 👃
+  outro: ……これで全部だ。次の犯人が知りたければ、「チャンネル登録」しておけ。
+  outro_emoji: 🔍
+  youtube_title: 【自白】犬が隠してきた3つの秘密 #shorts
+  tags: [犬, 雑学, 動物, 自白, 犯人, shorts]

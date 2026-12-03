@@ -42,7 +42,24 @@ const server = http.createServer((req, res) => {
       const m = sc.mouth && sc.mouth.length ? sc.mouth[Math.min(f, sc.mouth.length - 1)] : 0;
       const data = await page.evaluate(([a, t, T, m]) => {
         window.renderFrame(a, t, T, m);
-        return document.querySelector("canvas").toDataURL("image/png");
+        // 描画範囲の端（下・左右）をふんわり透明にして、動画に重ねたとき四角い切れ目が見えないようにする
+        const src = document.querySelector("canvas");
+        const out = window.__fadeCanvas || (window.__fadeCanvas = document.createElement("canvas"));
+        out.width = src.width; out.height = src.height;
+        const g = out.getContext("2d");
+        g.globalCompositeOperation = "source-over";
+        g.clearRect(0, 0, out.width, out.height);
+        g.drawImage(src, 0, 0);
+        g.globalCompositeOperation = "destination-in";
+        const W = out.width, H = out.height;
+        const v = g.createLinearGradient(0, 0, 0, H);
+        v.addColorStop(0, "rgba(0,0,0,1)"); v.addColorStop(0.84, "rgba(0,0,0,1)"); v.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = v; g.fillRect(0, 0, W, H);
+        const h = g.createLinearGradient(0, 0, W, 0);
+        h.addColorStop(0, "rgba(0,0,0,0)"); h.addColorStop(0.06, "rgba(0,0,0,1)");
+        h.addColorStop(0.94, "rgba(0,0,0,1)"); h.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = h; g.fillRect(0, 0, W, H);
+        return out.toDataURL("image/png");
       }, [sc.action, f / fps, sc.duration, m]);
       fs.writeFileSync(path.join(sc.out, `f_${String(f).padStart(5, "0")}.png`), Buffer.from(data.split(",")[1], "base64"));
       count++;

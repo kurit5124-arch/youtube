@@ -1,0 +1,285 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- 犯人の犬（three.js で作った3Dモデル）。render.js が1コマずつ renderFrame() を呼んで画像にする -->
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+
+const SIZE = Number(new URLSearchParams(location.search).get("size") || 900);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(SIZE, SIZE);
+renderer.setClearColor(0x000000, 0);
+renderer.shadowMap.enabled = true;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+
+// ---------------- ライト（暗い部屋＋背中から赤い光）
+scene.add(new THREE.AmbientLight(0x3a2c30, 1.0));
+const key = new THREE.SpotLight(0xfff1e0, 70, 20, Math.PI / 6, 0.6, 1.4);
+key.position.set(1.5, 6, 4.5); key.target.position.set(0, 1.5, 0);
+key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+scene.add(key, key.target);
+const rimL = new THREE.PointLight(0xff1a2a, 40, 12, 1.5); rimL.position.set(-2.6, 2.8, -2.2); scene.add(rimL);
+const rimR = new THREE.PointLight(0xff3020, 30, 12, 1.5); rimR.position.set(2.6, 2.2, -2.0); scene.add(rimR);
+const front = new THREE.PointLight(0xffe0c0, 6, 7, 2); front.position.set(0, 2.0, 3); scene.add(front);
+
+// ---------------- 材質
+const furMat = new THREE.MeshStandardMaterial({ color: 0x5a3418, roughness: 0.65 });   // こげ茶
+const tanMat = new THREE.MeshStandardMaterial({ color: 0xc8955a, roughness: 0.7 });    // マズル・胸の明るい毛
+const earMat = new THREE.MeshStandardMaterial({ color: 0x3a200e, roughness: 0.7 });
+const noseMat = new THREE.MeshStandardMaterial({ map: noseTex(), roughness: 0.35 });   // 鼻紋の模様つき
+const pink = new THREE.MeshStandardMaterial({ color: 0xe06a80, roughness: 0.45 });
+const padMat = new THREE.MeshStandardMaterial({ color: 0x2a1a1a, roughness: 0.5 });
+const mouthMat = new THREE.MeshStandardMaterial({ color: 0x3a0a10, roughness: 0.8 });
+const eyeMat = new THREE.MeshStandardMaterial({ color: 0xffd21a, emissive: 0xffb000, emissiveIntensity: 1.6, roughness: 0.2 });
+const pupilMat = new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.1 });
+const whiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const collarMat = new THREE.MeshStandardMaterial({ color: 0xb01020, roughness: 0.4 });
+const goldMat = new THREE.MeshStandardMaterial({ color: 0xffc23a, metalness: 0.9, roughness: 0.25 });
+const lensMat = new THREE.MeshPhysicalMaterial({ color: 0xcfe8ff, transparent: true, opacity: 0.22, roughness: 0.02, depthWrite: false });
+const handleMat = new THREE.MeshStandardMaterial({ color: 0x3a1c0a, roughness: 0.5 });
+const sweatMat = new THREE.MeshPhysicalMaterial({ color: 0x7fd0ff, transparent: true, opacity: 0.85, roughness: 0.05 });
+const scentMat = new THREE.MeshBasicMaterial({ color: 0xb8ff6a, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false });
+
+const mesh = (geo, mat, parent, pos = [0, 0, 0], scale = [1, 1, 1], rot = [0, 0, 0]) => {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(...pos); m.scale.set(...scale); m.rotation.set(...rot);
+  m.castShadow = true; m.receiveShadow = true;
+  parent.add(m); return m;
+};
+const sph = (r = 1, s = 40) => new THREE.SphereGeometry(r, s, s);
+
+function noseTex() {
+  // 鼻の表面のでこぼこ模様（鼻紋）
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const g = c.getContext("2d"); g.fillStyle = "#161112"; g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = "#3a2e30"; g.lineWidth = 3;
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 260; i++) {
+    const x = rnd() * 256, y = rnd() * 256, r = 4 + rnd() * 7;
+    g.beginPath();
+    for (let k = 0; k <= 6; k++) { const a = (k / 6) * Math.PI * 2; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function glowTex() {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.3, "rgba(255,200,80,0.5)"); gr.addColorStop(1, "rgba(255,150,0,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+
+// ---------------- 犬（おすわり）
+const dog = new THREE.Group(); scene.add(dog);
+const body = new THREE.Group(); dog.add(body);
+mesh(sph(), furMat, body, [0, 0.85, -0.25], [0.82, 0.88, 0.9]);          // おしり〜胴
+mesh(sph(), furMat, body, [0, 1.5, 0.08], [0.6, 0.78, 0.55]);            // 胸
+mesh(sph(), tanMat, body, [0, 1.45, 0.38], [0.36, 0.55, 0.25]);          // 胸の明るい毛
+mesh(sph(), furMat, body, [-0.55, 0.5, -0.05], [0.4, 0.42, 0.62]);       // 後ろ足
+mesh(sph(), furMat, body, [0.55, 0.5, -0.05], [0.4, 0.42, 0.62]);
+mesh(sph(), tanMat, body, [-0.5, 0.1, 0.48], [0.2, 0.12, 0.3]);
+mesh(sph(), tanMat, body, [0.5, 0.1, 0.48], [0.2, 0.12, 0.3]);
+// 首輪
+mesh(new THREE.TorusGeometry(0.42, 0.06, 12, 40), collarMat, body, [0, 2.0, 0.14], [1, 1, 0.9], [Math.PI / 2 - 0.25, 0, 0]);
+mesh(sph(1, 20), goldMat, body, [0, 1.88, 0.55], [0.08, 0.08, 0.04]);
+// 前足（右前足は肉球を見せるときに持ち上げる）
+const legGeo = new THREE.CapsuleGeometry(0.15, 0.95, 8, 24);
+const legs = [];
+for (const s of [-1, 1]) {
+  const leg = new THREE.Group(); leg.position.set(0.24 * s, 1.32, 0.48); body.add(leg);
+  mesh(legGeo, furMat, leg, [0, -0.6, 0]);
+  mesh(sph(), tanMat, leg, [0, -1.2, 0.08], [0.2, 0.12, 0.25]);
+  const pad = mesh(sph(1, 20), padMat, leg, [0, -1.27, 0.02], [0.14, 0.03, 0.16]);   // 肉球
+  legs.push({ leg, s, pad });
+}
+// 肉球の汗
+const sweats = [];
+for (let i = 0; i < 3; i++) { const d = mesh(sph(1, 16), sweatMat, legs[1].leg, [0, 0, 0], [0.035, 0.05, 0.035]); d.visible = false; sweats.push(d); }
+// しっぽ（くるん）
+const tail = []; let parent = body;
+for (let i = 0; i < 8; i++) {
+  const seg = new THREE.Group();
+  if (i === 0) seg.position.set(0, 0.7, -1.0); else seg.position.set(0, 0.18, 0);
+  seg.rotation.x = i === 0 ? -0.9 : -0.28;
+  parent.add(seg);
+  mesh(new THREE.CapsuleGeometry(0.1 - i * 0.006, 0.12, 6, 16), furMat, seg, [0, 0.09, 0]);
+  tail.push(seg); parent = seg;
+}
+
+// 頭
+const head = new THREE.Group(); head.position.set(0, 2.3, 0.2); body.add(head);
+mesh(sph(), furMat, head, [0, 0, 0], [0.55, 0.5, 0.52]);
+mesh(sph(), tanMat, head, [-0.2, 0.22, 0.38], [0.08, 0.05, 0.05]);      // まゆ（明るい点）
+mesh(sph(), tanMat, head, [0.2, 0.22, 0.38], [0.08, 0.05, 0.05]);
+// マズル（犬らしい長い鼻先）
+const snout = new THREE.Group(); snout.position.set(0, -0.14, 0.42); head.add(snout);
+mesh(sph(), tanMat, snout, [0, 0, 0.12], [0.27, 0.21, 0.34]);
+const nose = mesh(sph(1, 32), noseMat, snout, [0, 0.07, 0.45], [0.12, 0.085, 0.08]);
+// 下あご（しゃべる・ハァハァ）と舌
+const jaw = new THREE.Group(); jaw.position.set(0, -0.1, 0.05); snout.add(jaw);
+mesh(sph(), tanMat, jaw, [0, -0.02, 0.15], [0.2, 0.08, 0.26]);
+mesh(sph(1, 20), mouthMat, jaw, [0, 0.04, 0.17], [0.16, 0.03, 0.2]);
+const tongue = mesh(new THREE.CapsuleGeometry(0.07, 0.22, 6, 16), pink, jaw, [0, 0.03, 0.3], [1, 0.35, 1], [Math.PI / 2, 0, 0]);
+// 目
+const eyes = [];
+for (const s of [-1, 1]) {
+  const e = new THREE.Group(); e.position.set(0.2 * s, 0.1, 0.42); e.rotation.y = 0.3 * s; head.add(e);
+  mesh(sph(1, 32), eyeMat, e, [0, 0, 0], [0.1, 0.095, 0.06]);
+  const pupil = mesh(sph(1, 24), pupilMat, e, [0, 0, 0.042], [0.045, 0.06, 0.03]);
+  mesh(sph(1, 12), whiteMat, e, [0.03 * s, 0.035, 0.055], [0.018, 0.018, 0.01]);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: 0xffaa00, transparent: true,
+    blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.55 }));
+  glow.scale.set(0.42, 0.42, 1); glow.position.z = 0.04; e.add(glow);
+  eyes.push({ e, pupil, glow });
+}
+// たれ耳
+const ears = [];
+for (const s of [-1, 1]) {
+  const ear = new THREE.Group(); ear.position.set(0.42 * s, 0.25, -0.02); head.add(ear);
+  mesh(sph(), earMat, ear, [0.06 * s, -0.3, 0], [0.16, 0.38, 0.08], [0, 0, 0.15 * s]);
+  ears.push({ ear, s });
+}
+
+// ---------------- 小道具
+// 虫めがね
+const glass = new THREE.Group(); scene.add(glass);
+mesh(new THREE.TorusGeometry(0.42, 0.05, 16, 48), goldMat, glass);
+mesh(new THREE.CircleGeometry(0.42, 48), lensMat, glass);
+mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.75, 16), handleMat, glass, [0.42, -0.62, 0], [1, 1, 1], [0, 0, 0.6]);
+const shine = mesh(new THREE.PlaneGeometry(0.12, 0.42), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45, depthWrite: false }), glass, [-0.18, 0.1, 0.02], [1, 1, 1], [0, 0, 0.6]);
+// においの粒
+const scents = [];
+for (let i = 0; i < 22; i++) {
+  const p = mesh(sph(1, 10), scentMat, scene); p.castShadow = false;
+  p.userData = { a: Math.random() * Math.PI * 2, r: 1.2 + Math.random() * 1.2, ph: Math.random(), y: -0.4 + Math.random() * 0.9 };
+  scents.push(p);
+}
+// 足もとの影
+const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.4 }));
+shadowPlane.rotation.x = -Math.PI / 2; shadowPlane.receiveShadow = true; scene.add(shadowPlane);
+
+// ---------------- 動き
+const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+function blinkAt(t) { const p = t % 3.6; return p < 0.12 ? Math.sin((p / 0.12) * Math.PI) : 0; }
+const noseWorld = new THREE.Vector3();
+
+/**
+ * action: intro（トコトコ現れる）/ talk（しゃべる）/ nose（虫めがねで鼻紋を調べる）
+ *         pant（舌を出してハァハァ、肉球に汗）/ sniff（においをかぐ）/ outro（去っていく）
+ */
+window.renderFrame = (action, t, T, mouthOpen) => {
+  dog.position.set(0, 0, 0); dog.rotation.set(0, 0, 0); body.position.set(0, 0, 0); body.rotation.set(0, 0, 0);
+  head.rotation.set(0, 0, 0); for (const { leg } of legs) leg.rotation.set(0, 0, 0);
+  let squint = 0.15, eyeGlow = 1, open = mouthOpen, tongueOut = 0, light = 1;
+  glass.visible = false; sweats.forEach((d) => (d.visible = false)); scents.forEach((p) => (p.visible = false));
+  nose.scale.set(0.12, 0.085, 0.08);
+
+  const breathe = Math.sin(t * 2.2) * 0.012;
+  body.scale.set(1 + breathe, 1 + breathe * 0.6, 1 + breathe);
+  head.rotation.z = Math.sin(t * 0.9) * 0.05;
+  head.rotation.y = Math.sin(t * 0.6) * 0.08;
+  tail.forEach((s, i) => { s.rotation.z = Math.sin(t * 7) * 0.12; });          // しっぽをふりふり
+  for (const { ear, s } of ears) ear.rotation.z = Math.sin(t * 2.5 + s) * 0.05;
+
+  let camDist = 7.4, camY = 2.0, lookY = 1.55, orbit = Math.sin(t * 0.25) * 0.12, lookX = 0;
+  if (action === "intro") {
+    const k = ease(t / 1.8);
+    dog.position.x = 3.0 * (1 - k); dog.position.z = -2.2 * (1 - k); dog.rotation.y = -0.9 * (1 - k);
+    if (t < 1.8) { body.position.y = Math.abs(Math.sin(t * 10)) * 0.08; for (const { leg, s } of legs) leg.rotation.x = Math.sin(t * 10 + (s > 0 ? Math.PI : 0)) * 0.35; }
+    light = 0.2 + 0.8 * k;
+    eyeGlow = 0.5 + 1.3 * ease((t - 1.7) / 0.4) - 0.5 * ease((t - 2.5) / 0.6);
+    camDist = 8.4 - 1.0 * ease(t / Math.max(T, 0.1));
+  } else if (action === "talk") {
+    head.rotation.x = -0.06 - open * 0.06;
+    camDist = 6.8 - 0.5 * ease(t / T); lookY = 1.7;
+  } else if (action === "nose") {
+    // 鼻にぐっと寄って、虫めがねが鼻の上を行ったり来たり
+    const k = ease(t / 1.0);
+    head.rotation.y = 0; head.rotation.x = -0.05;
+    nose.scale.set(0.12 + 0.03 * k, 0.085 + 0.02 * k, 0.08);
+    nose.updateWorldMatrix(true, false); nose.getWorldPosition(noseWorld);
+    glass.visible = t > 0.4;
+    const g = ease((t - 0.4) / 0.6);
+    // その場でふわっと大きくなって現れる（横から入れると画面の端で切れるため）
+    glass.scale.setScalar(0.01 + 0.99 * g + Math.sin(Math.min(g, 1) * Math.PI) * 0.12);
+    glass.position.set(noseWorld.x + Math.sin(t * 1.6) * 0.12, noseWorld.y + 0.02 + Math.cos(t * 2.1) * 0.05, noseWorld.z + 0.35);
+    glass.rotation.set(0, 0, Math.sin(t * 1.3) * 0.1);
+    squint = 0.35 + 0.25 * k;
+    camDist = 7.0 - 3.1 * k; lookY = 1.55 + (noseWorld.y - 1.55) * k; camY = 2.0 + (noseWorld.y - 2.0) * k; orbit = 0.08 * Math.sin(t * 0.5);
+  } else if (action === "pant") {
+    // 舌を出してハァハァ、右前足の肉球を見せて汗がにじむ
+    const k = ease(t / 0.6);
+    body.position.y = Math.sin(t * 14) * 0.02 * k;
+    tongueOut = k; open = Math.max(open * 0.5, 0.55 + Math.sin(t * 14) * 0.25 * k);
+    head.rotation.x = -0.12 * k;
+    const lift = ease((t - 0.8) / 0.6);
+    legs[1].leg.rotation.set(-1.75 * lift, 0, -0.25 * lift);
+    sweats.forEach((d, i) => {
+      d.visible = lift > 0.5;
+      const p = ((t * 0.7 + i / 3) % 1);
+      d.position.set(-0.07 + i * 0.07, -1.32 - p * 0.15, 0.05 + p * 0.05);
+      d.material.opacity = 0.85 * (1 - p);
+    });
+    squint = 0.5;
+    camDist = 6.4; lookY = 1.75; orbit = 0.18;
+  } else if (action === "sniff") {
+    // 鼻をヒクヒク、においの粒が鼻に吸いこまれる
+    head.rotation.x = 0.12 + Math.sin(t * 9) * 0.03;
+    head.rotation.y = Math.sin(t * 1.4) * 0.3;
+    nose.scale.set(0.12 + Math.abs(Math.sin(t * 11)) * 0.02, 0.085 + Math.abs(Math.sin(t * 11)) * 0.012, 0.08);
+    for (const { ear, s } of ears) ear.rotation.z = 0.3 * s * ease(t / 0.5);   // 耳がぴくっ
+    nose.updateWorldMatrix(true, false); nose.getWorldPosition(noseWorld);
+    for (const p of scents) {
+      const u = p.userData, f = (t * 0.55 + u.ph) % 1, rr = u.r * (1 - f);
+      p.visible = true;
+      p.position.set(noseWorld.x + Math.cos(u.a + f * 3) * rr, noseWorld.y + u.y * (1 - f) + Math.sin(f * 9 + u.a) * 0.06,
+        noseWorld.z + 0.3 + Math.sin(u.a + f * 3) * rr * 0.4);
+      p.scale.setScalar(0.035 * (0.4 + (1 - f)));
+      p.material.opacity = 0.8;
+    }
+    squint = 0.65; eyeGlow = 1.2;
+    camDist = 6.2; lookY = 1.85; orbit = -0.15;
+  } else if (action === "outro") {
+    const k = ease((t - Math.max(0, T - 2.0)) / 1.6);
+    dog.rotation.y = Math.PI * 0.85 * k; dog.position.z = -2.5 * k;
+    if (k > 0.02) { body.position.y = Math.abs(Math.sin(t * 10)) * 0.06; }
+    light = 1 - 0.85 * k; eyeGlow = 1.2 * (1 - k);
+    camDist = 7.2; squint = 0.3;
+  }
+
+  const b = blinkAt(t + 0.7);
+  for (const { e, glow } of eyes) {
+    const c = Math.min(1, Math.max(squint, b));
+    e.scale.y = 1 - c * 0.85;
+    glow.material.opacity = 0.55 * eyeGlow * (1 - c * 0.8);
+  }
+  eyeMat.emissiveIntensity = 1.6 * eyeGlow;
+  jaw.rotation.x = open * 0.4;
+  tongue.position.z = 0.22 + tongueOut * 0.2; tongue.position.y = 0.03 - tongueOut * 0.08;
+  tongue.rotation.x = Math.PI / 2 + tongueOut * 0.5;
+  tongue.visible = tongueOut > 0.02 || open > 0.35;
+
+  key.intensity = 70 * light; rimL.intensity = 40 * (0.5 + 0.5 * light); rimR.intensity = 30 * (0.5 + 0.5 * light);
+  front.intensity = 6 * light;
+
+  camera.position.set(Math.sin(orbit) * camDist + lookX, camY, Math.cos(orbit) * camDist);
+  camera.lookAt(lookX, lookY, 0);
+  renderer.render(scene, camera);
+  return true;
+};
+window.ready = true;
+</script>
+</body>
+</html>
