@@ -41,10 +41,17 @@
   先読みリミッター）。仕上がりの目安：音圧 約 -9〜-10 LUFS、再生時の山（トゥルーピーク）-1dB 以下、
   ドロップの音域バランスで高音（3kHz〜）が弱すぎない。ffmpeg の ebur128 で測る。
 
+- **マシュメロ風＋女性ボーカル＋つらい人に向けた曲**：`--style mello`（`musicvideo/mello.py`、100 BPM、歌入り）。
+  歌詞はやさしく前向きに（自分を責めない・ひとりじゃない）。暗さを美化しない。説明文に相談窓口への案内を入れる。
+  歌詞は画面下にテロップで出る（`musicvideo/lyrics_overlay.py`、作曲時に sections.json に歌詞のタイミングを保存）。
+- Picsart Media Studio（プラグイン）は曲や歌声は作れない。音の分析（テンポ・キー・盛り上がり）、動画編集、
+  SNS 投稿ができる。投稿など外に出すことは、必ず先に確認する。
+
 ## よく使うコマンド
 
 ```bash
 python make_music_video.py --landscape                  # 今どきのフューチャーレイブ（128 BPM、既定）
+python make_music_video.py --landscape --style mello    # マシュメロ風・女性ボーカル・やさしい歌詞（100 BPM）
 python make_music_video.py --landscape --style walker   # 切ないメロディック EDM（90 BPM）
 python make_music_video.py --landscape --style future   # 明るくエモいフューチャーベース
 python make_music_video.py --landscape --style hard     # 激しいダークシンセ

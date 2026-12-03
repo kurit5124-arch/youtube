@@ -14,10 +14,14 @@ from .scene import ImageScene, NeonDriveScene
 from .scene_city import SkyCityScene
 
 _scene = None
+_lyrics = None
 
 
-def _init(kind, W, H, feats, opts):
-    global _scene
+def _init(kind, W, H, feats, opts, lyrics=None):
+    global _scene, _lyrics
+    if lyrics:
+        from .lyrics_overlay import LyricOverlay
+        _lyrics = LyricOverlay(W, H, lyrics, feats.fps)
     cv2.setNumThreads(1)
     if kind == "image":
         _scene = ImageScene(W, H, feats, **opts)
@@ -28,12 +32,14 @@ def _init(kind, W, H, feats, opts):
 
 def _frame(i: int) -> bytes:
     img = _scene.render(i)
+    if _lyrics is not None:
+        img = _lyrics.apply(img, i)
     return (img * 255 + 0.5).astype(np.uint8).tobytes()
 
 
 def render_video(audio: Path, feats: Features, out: Path, W: int, H: int, kind: str = "neon",
                  opts: dict | None = None, seconds: float | None = None, workers: int | None = None,
-                 thumbnail: Path | None = None) -> Path:
+                 thumbnail: Path | None = None, lyrics: list | None = None) -> Path:
     opts = opts or {}
     n = feats.n if seconds is None else min(feats.n, int(seconds * feats.fps))
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -51,7 +57,7 @@ def render_video(audio: Path, feats: Features, out: Path, W: int, H: int, kind: 
     # サムネイル用：一番盛り上がる（ドロップ直後の）フレーム
     thumb_i = int(np.argmax(feats.drop[:n] > 0.99)) + int(feats.fps * 1.5) if feats.drop[:n].max() > 0.99 else n // 2
     thumb_i = min(thumb_i, n - 1)
-    with ctx.Pool(workers, initializer=_init, initargs=(kind, W, H, feats, opts)) as pool:
+    with ctx.Pool(workers, initializer=_init, initargs=(kind, W, H, feats, opts, lyrics)) as pool:
         for i, buf in enumerate(pool.imap(_frame, range(n), chunksize=4)):
             proc.stdin.write(buf)
             if thumbnail is not None and i == thumb_i:
