@@ -97,7 +97,7 @@
           - {who: mother, expr: worried, x: 0.3, fx: "❓"}
           - {who: child, expr: neutral, x: 0.7, scale: 0.85, flip: true}
     - label: 次回
-      narration: 次回も、納得できない判決を紹介します。チャンネル登録と高評価、よろしくお願いします！
+      narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
       art:
         bg: home
         speaker: 1
@@ -192,7 +192,7 @@
       choices: [納得できる, 納得できない]
       narration: この逆転判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
     - label: 次回
-      narration: 次回も、納得できない判決を紹介します。チャンネル登録と高評価、よろしくお願いします！
+      narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
       art:
         bg: home
         speaker: 1
@@ -287,7 +287,7 @@
       choices: [納得できる, 納得できない]
       narration: この逆転判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
     - label: 次回
-      narration: 次回も、納得できない判決を紹介します。チャンネル登録と高評価、よろしくお願いします！
+      narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
       art:
         bg: home
         speaker: 0
@@ -385,7 +385,7 @@
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - &id001
     label: 次回
-    narration: 次回も、納得できない判決を紹介します。チャンネル登録と高評価、よろしくお願いします！
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art:
       bg: home
       speaker: 0

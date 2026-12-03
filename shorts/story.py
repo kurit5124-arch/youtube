@@ -10,6 +10,9 @@ import yaml
 from .models import Scene, VideoPlan
 
 
+EARLY_CTA = "チャンネル登録して見てね！"
+
+
 def _s(text: str) -> str:
     text = text.strip()
     return text if text.endswith(("。", "！", "？", "!", "?", "…")) else text + "。"
@@ -21,6 +24,7 @@ def load(path: Path) -> list[dict]:
 
 def plan_story(st: dict, date: dt.date) -> VideoPlan:
     scenes: list[Scene] = []
+    early = st.get("early_cta", True)  # 最初の場面のあとに「チャンネル登録して最後まで見てね」
     for n, sc in enumerate(st["scenes"]):
         if sc.get("choices"):
             scenes.append(Scene(kind="case", label=sc.get("label", "あなたはどう思う？"), text=sc["text"],
@@ -29,9 +33,13 @@ def plan_story(st: dict, date: dt.date) -> VideoPlan:
         else:
             # 字幕は読み上げとまったく同じ文にする（captions: summary のときだけ text の要約を出す）
             narr = _s(sc["narration"])
+            art = dict(sc.get("art", {}))
+            if n == 0 and early:
+                narr += EARLY_CTA
+                art["cta_mini"] = True
             text = sc.get("text", "") if st.get("captions") == "summary" else narr
             scenes.append(Scene(kind="hook" if n == 0 else "case", label=sc.get("label", ""), text=text,
-                                narration=narr, art=sc.get("art", {})))
+                                narration=narr, art=art))
     tags = st.get("tags", ["shorts"])
     return VideoPlan(header=st.get("header", st["title"]), subheader=st.get("subheader", ""), scenes=scenes,
                      title=st.get("youtube_title", st["title"]), description=st.get("description", ""),

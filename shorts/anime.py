@@ -362,6 +362,11 @@ class SceneAnimator:
                     ccx, ccy = W / 2, (box[1] + box[3]) / 2
                     _paste_scaled(img, layer, ccx * (1 - k) + W * k / 2, ccy * (1 - k) + H * k / 2, k)
         big = self.art.get("big")
+        if self.art.get("cta_mini"):
+            t_cta = max(0.0, self._word_time("チャンネル", 0.6) - 0.35)
+            if t >= t_cta:  # 大きな文字を「チャンネル登録」ボタンに切り替える
+                big = None
+                self._cta_mini(img, t, t_cta)
         if big:  # 大きな数字・言葉をドンと出す
             k = 0.85 + 0.15 * _ease_out(t / 0.3) if self.idx == 0 else _ease_out((t - 0.25) / 0.25)
             if k > 0:
@@ -394,6 +399,27 @@ class SceneAnimator:
             if b.shown_at(float(self.progress[i])) >= need:
                 return i / FPS
         return self.dur * fallback
+
+    def _cta_mini(self, img: Image.Image, t: float, t_in: float) -> None:
+        """最初の場面の「チャンネル登録」ボタン（言った瞬間に指がタップ）。"""
+        k = _ease_back((t - t_in) / 0.3)
+        if k <= 0:
+            return
+        t_tap = self._word_time("登録", 0.75)
+        tapped = t > t_tap + 0.1
+        y = self.art.get("big_y", 1010)
+        layer = Image.new("RGBA", (760, 200), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(layer)
+        ld.rounded_rectangle([18, 30, 748, 186], radius=78, fill=(0, 0, 0, 90))
+        ld.rounded_rectangle([8, 18, 738, 174], radius=78, fill=(120, 120, 128) if tapped else (230, 33, 23),
+                             outline=INK, width=7)
+        ld.text((373, 96), "登録済み ✓" if tapped else "チャンネル登録", font=self.f(72), fill=(255, 255, 255), anchor="mm")
+        pulse = 1 + (0.04 * math.sin(t * 10) if not tapped else 0)
+        _paste_scaled(img, layer, W / 2, y, k * pulse)
+        hand = emoji_image("👆", 130)
+        if hand is not None and t_tap - 0.6 < t < t_tap + 0.8:
+            hy = y + 150 + max(0.0, t_tap - t) * 260
+            _paste_scaled(img, hand, W / 2 + 140, hy, 0.88 if t_tap < t < t_tap + 0.15 else 1.0)
 
     def _cta(self, img: Image.Image, t: float) -> None:
         """「チャンネル登録」「高評価」のボタン。指がタップして登録済みになる。"""
