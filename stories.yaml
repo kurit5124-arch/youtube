@@ -313,3 +313,514 @@
     ※当事者の方への誹謗中傷はおやめください。
 
     #納得できない判決 #実話 #裁判 #最高裁 #認知症 #介護 #shorts
+
+- title: 妻を亡くした夫は遺族年金がもらえない？
+  header: 納得できない判決
+  subheader: '実話ファイル #4'
+  youtube_title: '【実話】妻を亡くした夫は遺族年金がもらえない…これって男性差別？ #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 妻が亡くなっても、夫は遺族年金がもらえない。これって男性差別？
+    art:
+      bg: home
+      big: 夫はもらえない！？
+      big_y: 1010
+      cast:
+      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man2, expr: worried, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 制度
+    narration: 公務員の遺族補償年金は、妻なら年齢に関係なくもらえるのに、夫は55歳以上でないともらえません。
+    art:
+      bg: home
+      cast:
+      - {who: woman, expr: neutral, x: 0.3}
+      - {who: man, expr: worried, x: 0.72, flip: true, fx: ❓}
+  - label: 裁判
+    narration: 教師の妻を仕事が原因で亡くした51歳の男性が、これは憲法違反だと訴えました。
+    art:
+      bg: home
+      cast:
+      - {who: man, expr: sad, x: 0.5}
+      speaker: 0
+  - label: 1審（2013年）
+    narration: 2013年、1審は、男女で差をつける理由はないとして、憲法違反だと判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 違憲
+      big_y: 1580
+      big_color: [80, 200, 255]
+  - label: 2審・最高裁
+    narration: しかし2審で逆転。2017年には最高裁も、男女の収入の差などから合理的だとして、合憲と判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 合憲
+      big_y: 1580
+  - label: 「男性差別だ」という声
+    narration: 共働きが当たり前の今、夫だけ年齢で制限するのは男性差別だ、という声があります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: angry, x: 0.32, fx: 💢}
+      - {who: man2, expr: worried, x: 0.72, flip: true, fx: 💦}
+  - label: 制度を支持する声
+    narration: 一方で、今も女性の方が収入が低いことが多く、妻を守る仕組みは必要だ、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: serious, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - &id001
+    label: 次回
+    narration: 次回も、納得できない判決を紹介します。チャンネル登録と高評価、よろしくお願いします！
+    art:
+      bg: home
+      speaker: 0
+      cta: true
+      cast:
+      - {who: woman, expr: happy, x: 0.28, scale: 0.85, y: 1850}
+      - {who: man, expr: happy, x: 0.72, scale: 0.85, y: 1850, flip: true}
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 遺族年金, 男性差別, 男女平等, shorts]
+  description: '妻を亡くした夫は、55歳以上でないと遺族補償年金を受け取れない。これって男性差別？あなたはこの判決、納得できますか？
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 制度
+
+    公務員の遺族補償年金は、夫を亡くした妻は年齢に関係なく受け取れる一方、妻を亡くした夫は55歳以上などの条件があります。
+
+
+    ■ 裁判
+
+    1審（2013年）は違憲と判断。2審で逆転し、最高裁（2017年）も、男女の収入の差などから合理的だとして合憲と判断しました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※特定の性別や立場の人、当事者への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #遺族年金 #男性差別
+
+    '
+- title: テレビを置いたらNHKと契約義務？
+  header: 納得できない判決
+  subheader: '実話ファイル #5'
+  youtube_title: '【実話】見ていなくても払う？NHK受信料の契約義務に最高裁の判断 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: テレビを置いたら、見ていなくてもNHKと契約しないといけない。納得できますか？
+    art:
+      bg: home
+      big: 見てなくても！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 📺}
+      - {who: man, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
+  - label: 放送法
+    narration: 放送法では、NHKが映るテレビを置いた人は、NHKと契約しなければならない、と決められています。
+    art:
+      bg: home
+      cast:
+      - {who: man, expr: worried, x: 0.5, fx: 📺}
+  - label: 裁判
+    narration: 契約を拒み続けた男性を、NHKが訴えました。男性は、契約を強制するのは憲法違反だと反論しました。
+    art:
+      bg: home
+      cast:
+      - {who: man2, expr: angry, x: 0.5, fx: 💢}
+      speaker: 0
+  - label: 2017年 最高裁
+    narration: 2017年、最高裁は、この決まりは憲法に違反しないと判断。テレビを置いた時までさかのぼって、受信料を払う必要があるとしました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 合憲
+      big_y: 1580
+  - label: 「納得できない」という声
+    narration: 見ていないのに払うのはおかしい、という不満の声が多く上がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: angry, x: 0.32, fx: 💢}
+      - {who: woman, expr: worried, x: 0.72, flip: true, fx: 💦}
+  - label: 制度を支持する声
+    narration: 一方で、みんなで受信料を払うことで、広告に左右されない放送が守られる、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man2, expr: serious, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: NHK受信料、払うべき？
+    choices: [払うべき, 払いたくない]
+    narration: あなたは、NHK受信料を払うべきだと思いますか？Aなら払うべき、Bなら払いたくない。
+  - *id001
+  tags: [納得できない判決, 実話, 裁判, 最高裁, NHK, 受信料, shorts]
+  description: 'テレビを置いたら、見ていなくてもNHKと契約する義務がある？あなたは納得できますか？
+
+    コメントに「A（払うべき）」か「B（払いたくない）」と、理由を書いてください。
+
+
+    ■ 最高裁（2017年）
+
+    NHKと契約する義務を定めた放送法の規定は憲法に違反しないと判断。受信料はテレビを置いた時までさかのぼって支払う必要があるとしました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※特定の性別や立場の人、当事者への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #NHK #受信料
+
+    '
+- title: 医学部入試で女性だけ減点
+  header: 納得できない判決
+  subheader: '実話ファイル #6'
+  youtube_title: '【実話】医学部の入試で女性だけ減点…大学に賠償命令 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 医学部の入試で、女性だけ点数を下げられていた。そんなことが本当にありました。
+    art:
+      bg: school
+      big: 女性だけ減点！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: mother, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
+  - label: 2018年 発覚
+    narration: 2018年、東京医科大学が、入試で女性や浪人生の点数を不利になるよう操作していたことが分かりました。
+    art:
+      bg: school
+      cast:
+      - {who: woman, expr: shock, x: 0.3, fx: ❗}
+      - {who: man2, expr: shock, x: 0.72, flip: true, fx: 💦}
+      shake: true
+  - label: 理由
+    narration: 女性は結婚や出産で辞めることが多い、という考えがあったと報じられました。
+    art:
+      bg: net
+      cast:
+      - {who: woman, expr: angry, x: 0.5, fx: 💢}
+      speaker: 0
+  - label: 2022年 東京地裁
+    narration: 不合格になった元受験生たちが訴え、2022年、東京地裁は、大学に賠償を命じました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 賠償命令
+      big_y: 1580
+  - label: 怒りの声
+    narration: 女性というだけで不合格にされるのは、明らかな差別だ、という怒りの声が広がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: angry, x: 0.32, fx: 💢}
+      - {who: mother, expr: sad, x: 0.72, flip: true}
+  - label: 見直しの声
+    narration: 一方で、医師の長時間労働など、医療の働き方そのものを見直すべきだ、という議論にもつながりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man2, expr: serious, x: 0.32}
+      - {who: man, expr: worried, x: 0.72, flip: true, fx: 💦}
+  - label: あなたはどう思う？
+    text: この問題、もう解決した？
+    choices: [まだ残っている, もう解決した]
+    narration: この問題、あなたはまだ残っていると思いますか？Aならまだ残っている、Bならもう解決した。
+  - *id001
+  tags: [納得できない判決, 実話, 裁判, 医学部入試, 女性差別, 男女平等, shorts]
+  description: '医学部の入試で、女性だけ点数を下げられていた。あなたはこの問題、もう解決したと思いますか？
+
+    コメントに「A（まだ残っている）」か「B（もう解決した）」と、理由を書いてください。
+
+
+    ■ 発覚（2018年）
+
+    東京医科大学が、入試で女性や浪人生に不利な得点操作をしていたことが分かりました。
+
+
+    ■ 裁判（2022年・東京地裁）
+
+    不合格になった元受験生らの訴えで、大学に賠償を命じました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※特定の性別や立場の人、当事者への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #医学部入試 #女性差別 #男女平等
+
+    '
+- title: 夫婦別姓は認められない？
+  header: 納得できない判決
+  subheader: '実話ファイル #7'
+  youtube_title: '【実話】結婚したら名字を変えるのは当たり前？夫婦別姓に最高裁の判断 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 結婚したら、どちらかが名字を変えないといけない。これって差別？
+    art:
+      bg: home
+      big: 名字が消える！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man, expr: worried, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 日本のルール
+    narration: 日本では、結婚した夫婦は同じ名字にしなければなりません。そして9割以上の夫婦が、夫の名字を選んでいます。
+    art:
+      bg: home
+      cast:
+      - {who: woman, expr: worried, x: 0.3, fx: ❓}
+      - {who: man, expr: neutral, x: 0.72, flip: true}
+  - label: 裁判
+    narration: 名字を変えたくない人たちが、この決まりは憲法違反だと訴えました。
+    art:
+      bg: home
+      cast:
+      - {who: woman, expr: serious, x: 0.5}
+      speaker: 0
+  - label: 最高裁
+    narration: しかし2015年、最高裁は、夫婦同じ名字の決まりは合憲だと判断。2021年にも同じ判断をしました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 合憲
+      big_y: 1580
+  - label: 別姓に賛成の声
+    narration: 仕事の実績が途切れる、名字を変えるのはほとんど女性で不公平だ、という声があります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: angry, x: 0.32, fx: 💢}
+      - {who: man2, expr: worried, x: 0.72, flip: true}
+  - label: 同じ名字に賛成の声
+    narration: 一方で、家族が同じ名字だと一体感がある、子どもが困らない、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: serious, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: 夫婦別姓、賛成？反対？
+    choices: [賛成, 反対]
+    narration: あなたは夫婦別姓に賛成ですか？Aなら賛成、Bなら反対。
+  - *id001
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 夫婦別姓, 選択的夫婦別姓, shorts]
+  description: '結婚したら、どちらかが名字を変えないといけない。あなたは夫婦別姓に賛成？反対？
+
+    コメントに「A（賛成）」か「B（反対）」と、理由を書いてください。
+
+
+    ■ 最高裁（2015年・2021年）
+
+    夫婦は同じ名字にするという民法の規定は、憲法に違反しないと判断しました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※特定の性別や立場の人、当事者への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #夫婦別姓 #選択的夫婦別姓
+
+    '
+- title: 婚外子の相続は半分？
+  header: 納得できない判決
+  subheader: '実話ファイル #8'
+  youtube_title: '【実話】結婚していない両親の子は相続が半分…最高裁が違憲と判断 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 結婚していない両親から生まれた子どもは、相続が半分。そんな決まりがありました。
+    art:
+      bg: home
+      big: 相続は半分！？
+      big_y: 1010
+      cast:
+      - {who: child, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: mother, expr: sad, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💧}
+  - label: かつての民法
+    narration: かつての民法では、結婚していない両親の子どもの相続分は、結婚している両親の子どもの半分でした。
+    art:
+      bg: home
+      cast:
+      - {who: mother, expr: worried, x: 0.3}
+      - {who: child, expr: sad, x: 0.72, scale: 0.85, flip: true}
+  - label: 1995年 最高裁
+    narration: 1995年、最高裁は、この決まりを合憲としていました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 合憲
+      big_y: 1580
+  - label: 2013年 最高裁
+    narration: しかし2013年、最高裁は、子どもは親を選べないとして、この決まりを憲法違反と判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 違憲
+      big_y: 1580
+      big_color: [80, 200, 255]
+  - label: その後
+    narration: 同じ年に法律が改正され、相続分は同じになりました。
+    art:
+      bg: home
+      cast:
+      - {who: mother, expr: happy, x: 0.3}
+      - {who: child, expr: happy, x: 0.72, scale: 0.85, flip: true}
+  - label: いろいろな声
+    narration: 法律上の家族を守るべきだ、という意見もありましたが、子どもに責任はない、という声が多く上がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: serious, x: 0.32}
+      - {who: woman, expr: sad, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この違憲判決、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - *id001
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 相続, 婚外子, 違憲判決, shorts]
+  description: '結婚していない両親から生まれた子どもは、相続が半分。そんな決まりに、最高裁が違憲と判断しました。あなたは納得できますか？
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 最高裁
+
+    1995年には合憲としていましたが、2013年に違憲と判断。同じ年に民法が改正され、相続分は同じになりました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※特定の性別や立場の人、当事者への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #相続 #婚外子
+
+    '
+- title: 女性だけの再婚禁止期間
+  header: 納得できない判決
+  subheader: '実話ファイル #9'
+  youtube_title: '【実話】女性だけ離婚後すぐ再婚できなかった…最高裁が違憲と判断 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 女性だけ、離婚してすぐには再婚できなかった。そんな決まりがありました。
+    art:
+      bg: home
+      big: 女性だけ！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man2, expr: worried, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: かつての民法
+    narration: かつての民法では、女性だけが、離婚してから6か月は再婚できませんでした。生まれた子どもの父親が分からなくなるのを防ぐためです。
+    art:
+      bg: home
+      cast:
+      - {who: woman, expr: sad, x: 0.5}
+  - label: 2015年 最高裁
+    narration: 2015年、最高裁は、100日を超える部分は憲法違反だと判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 違憲
+      big_y: 1580
+      big_color: [80, 200, 255]
+  - label: その後
+    narration: その後、期間は100日に短くなり、2024年には、この決まり自体がなくなりました。
+    art:
+      bg: home
+      cast:
+      - {who: woman, expr: happy, x: 0.3}
+      - {who: man2, expr: happy, x: 0.72, flip: true}
+  - label: 「女性差別だ」という声
+    narration: 男性にはない決まりで、女性差別だ、という声が長くありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: angry, x: 0.32, fx: 💢}
+      - {who: mother, expr: worried, x: 0.72, flip: true}
+  - label: 決まりの理由
+    narration: 一方で、生まれた子どもの父親を早く決めて、子どもを守るための仕組みだった、という面もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: serious, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: もっと早くなくすべきだった？
+    choices: [そう思う, 仕方なかった]
+    narration: この決まり、もっと早くなくすべきだったと思いますか？Aならそう思う、Bなら仕方なかった。
+  - *id001
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 再婚禁止期間, 女性差別, 違憲判決, shorts]
+  description: '女性だけ、離婚してすぐには再婚できなかった。この決まり、もっと早くなくすべきだった？
+
+    コメントに「A（そう思う）」か「B（仕方なかった）」と、理由を書いてください。
+
+
+    ■ 最高裁（2015年）
+
+    女性の再婚禁止期間（6か月）のうち、100日を超える部分は憲法違反と判断しました。
+
+
+    ■ その後
+
+    期間は100日に短縮され、2024年の民法改正で再婚禁止期間そのものがなくなりました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※特定の性別や立場の人、当事者への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #再婚禁止期間 #女性差別
+
+    '

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 from pathlib import Path
 
 import yaml
@@ -36,3 +37,20 @@ def plan_story(st: dict, date: dt.date) -> VideoPlan:
                      title=st.get("youtube_title", st["title"]), description=st.get("description", ""),
                      tags=tags, seed=date.toordinal() + len(st["title"]), style="anime",
                      bgm=st.get("bgm", ""), category_id=st.get("category_id"))
+
+
+# ---------------------------------------------------------------- 投稿の記録（毎日の自動投稿用）
+def load_history(path: Path) -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8") or "[]") if path.exists() else []
+
+
+def next_index(stories: list[dict], history: list[dict]) -> int | None:
+    """まだ投稿していない最初の台本の番号（タイトルで判定）。"""
+    done = {h["title"] for h in history}
+    return next((i for i, st in enumerate(stories) if st["title"] not in done and not st.get("skip")), None)
+
+
+def record(path: Path, history: list[dict], st: dict, video_id: str, date: dt.date) -> None:
+    history.append({"title": st["title"], "subheader": st.get("subheader", ""), "video_id": video_id,
+                    "date": date.isoformat()})
+    path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

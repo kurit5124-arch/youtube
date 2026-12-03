@@ -31,6 +31,8 @@ def main() -> int:
     ap.add_argument("--topics-file", help="topics.yaml の代わりに使うネタ帳（例: discussions.yaml）")
     ap.add_argument("--story-file", help="イラスト付きストーリー動画の台本（例: stories.yaml）")
     ap.add_argument("--story-index", type=int, default=0, help="--story-file の何番目を使うか（0始まり）")
+    ap.add_argument("--story-next", action="store_true",
+                    help="--story-file のうち、まだ投稿していない最初の台本を使う（毎日の自動投稿用）")
     ap.add_argument("--upload", action="store_true", help="YouTube にアップロードする")
     ap.add_argument("--allow-silent", action="store_true", help="音声合成できないとき無音で続行（動作確認用）")
     ap.add_argument("--out", default="output", help="出力フォルダ")
@@ -48,7 +50,21 @@ def main() -> int:
     elif args.story_file:
         from shorts import story
         source = "story"
-        st = story.load(ROOT / args.story_file)[args.story_index]
+        stories = story.load(ROOT / args.story_file)
+        story_hist_path = ROOT / Path(args.story_file).with_suffix(".history.json")
+        story_hist = story.load_history(story_hist_path)
+        if args.story_next:
+            idx = story.next_index(stories, story_hist)
+            if idx is None:
+                print(f"[info] {args.story_file} の台本はすべて投稿済みです。新しい台本を書き足してください")
+                gh = os.environ.get("GITHUB_STEP_SUMMARY")
+                if gh:
+                    with open(gh, "a", encoding="utf-8") as f:
+                        f.write(f"### 台本切れ\n{args.story_file} の台本はすべて投稿済みです。書き足してください。\n")
+                return 0
+        else:
+            idx = args.story_index
+        st = stories[idx]
         if st.get("voice"):
             cfg = {**cfg, "voice": {**cfg.get("voice", {}), **st["voice"]}}
         # テンポを速く（場面の間を短く）
@@ -79,6 +95,8 @@ def main() -> int:
             return 2
         vid = upload.upload(out, plan, cfg)
         print(f"[uploaded] https://youtube.com/shorts/{vid}")
+        if source == "story":  # 同じ台本を二度投稿しないように記録する
+            story.record(story_hist_path, story_hist, st, vid, date)
         gh = os.environ.get("GITHUB_STEP_SUMMARY")
         if gh:
             with open(gh, "a", encoding="utf-8") as f:
