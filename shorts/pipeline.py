@@ -55,7 +55,13 @@ def build_video(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_sile
             render.draw_scene(plan, s, i, len(plan.scenes), font, img_o, mouth_open=True)
             render.render_talking(img, img_o, a, dur, max(0.3, dur - gap), seg)
         elif use_anim:
-            animate.render_segment(plan, s, i, len(plan.scenes), font, a, dur, seg, t0=t0)
+            caps = None
+            # 問題の場面はカードに同じ文があるので字幕は出さない
+            if cfg.get("captions", True) and s.narration and not s.countdown and not (s.choices and not s.reveal):
+                shift = 0.6 if s.reveal else 0.0  # 正解発表はチャイムの分うしろにずれる
+                speech = max(0.5, dur - gap - shift - (0.3 if s.reveal else 0.0))
+                caps = animate.caption_chunks(s.narration, tts.load_marks(a, shift), speech, t_start=shift)
+            animate.render_segment(plan, s, i, len(plan.scenes), font, a, dur, seg, t0=t0, captions=caps)
         else:
             render.render_segment(img, a, dur, seg, zoom=0.0 if s.choices else 0.06)
         segs.append(seg)

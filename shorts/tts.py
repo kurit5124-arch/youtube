@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import subprocess
 from pathlib import Path
 
@@ -15,9 +16,34 @@ def duration(path: Path) -> float:
 
 
 async def _edge(text: str, out: Path, voice: str, rate: str, pitch: str) -> None:
+    """音声を保存し、言葉ごとの読み上げタイミングを <out>.marks.json に保存する（字幕用）。"""
     import edge_tts
 
-    await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(out))
+    marks = []
+    with open(out, "wb") as f:
+        comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+        async for chunk in comm.stream():
+            if chunk["type"] == "audio":
+                f.write(chunk["data"])
+            elif chunk["type"] == "WordBoundary":
+                st = chunk["offset"] / 1e7
+                marks.append([round(st, 3), round(st + chunk["duration"] / 1e7, 3), chunk["text"]])
+    marks_path(out).write_text(json.dumps(marks, ensure_ascii=False), encoding="utf-8")
+
+
+def marks_path(audio: Path) -> Path:
+    return audio.with_suffix(".marks.json")
+
+
+def load_marks(audio: Path, shift: float = 0.0) -> list[tuple[float, float, str]]:
+    """字幕用の言葉ごとのタイミング。無ければ空。shift 秒うしろにずらす。"""
+    p = marks_path(audio)
+    if not p.exists():
+        return []
+    try:
+        return [(a + shift, b + shift, t) for a, b, t in json.loads(p.read_text(encoding="utf-8"))]
+    except (ValueError, TypeError):
+        return []
 
 
 def _silent(text: str, out: Path) -> None:

@@ -40,6 +40,72 @@ def _scaled_card(card_crop: Image.Image, scale: float, alpha: float) -> Image.Im
     return im
 
 
+# ---------------------------------------------------------------- 字幕
+PUNCT = "。、！？!?"
+
+
+def caption_chunks(narration: str, marks: list, speech: float, t_start: float = 0.0,
+                   max_chars: int = 13) -> list[tuple[float, float, str]]:
+    """声に合わせて出す字幕のかたまり [(出す時刻, 消す時刻, 文字)]。
+    marks（言葉ごとのタイミング）があればそれに合わせ、無ければ文字数で割り振る。"""
+    chunks: list[tuple[float, float, str]] = []
+    if marks and narration:
+        # 言葉のタイミングを元の文章の位置に対応させ、句読点も含めて区切る
+        pos, starts = 0, []
+        for a, _, w in marks:
+            k = narration.find(w, pos)
+            if k < 0:
+                k = narration.find(w.replace(" ", ""), pos)
+            if k < 0:
+                continue
+            starts.append((k, a))
+            pos = k + len(w)
+        if starts:
+            starts.append((len(narration), marks[-1][1] + 0.3))
+            cur_i, cur_t = 0, starts[0][1]
+            for j in range(1, len(starts)):
+                k, t = starts[j]
+                piece = narration[cur_i:k]
+                last = j == len(starts) - 1
+                if last or len(piece) >= max_chars or (piece and piece[-1] in PUNCT and len(piece) >= 4):
+                    chunks.append((cur_t, t, piece))
+                    cur_i, cur_t = k, t
+            chunks = [(a, chunks[i + 1][0] if i + 1 < len(chunks) else b, t) for i, (a, b, t) in enumerate(chunks)]
+            return chunks
+    # 文字数で割り振る（音声のタイミングが取れなかったとき）
+    parts: list[str] = []
+    cur = ""
+    for ch in narration:
+        cur += ch
+        if (ch in PUNCT and len(cur) >= 4) or len(cur) >= max_chars:
+            parts.append(cur)
+            cur = ""
+    if cur.strip():
+        parts.append(cur)
+    total = sum(len(x) for x in parts) or 1
+    t = t_start
+    for x in parts:
+        d = speech * len(x) / total
+        chunks.append((t, t + d, x))
+        t += d
+    return chunks
+
+
+def draw_caption(img: Image.Image, text: str, font_path: str, y: int = 1475) -> None:
+    """白い太字＋黒いふちどりの字幕（音を消して見る人向け）。"""
+    text = text.strip().rstrip("。、")
+    if not text:
+        return
+    size = 76
+    font = render._font(font_path, size)
+    while font.getlength(text) > W - 120 and size > 40:
+        size -= 4
+        font = render._font(font_path, size)
+    d = ImageDraw.Draw(img)
+    d.text((W // 2, y), text, font=font, fill=(255, 255, 255), anchor="mm",
+           stroke_width=max(6, size // 9), stroke_fill=(15, 15, 20))
+
+
 class Confetti:
     def __init__(self, seed: int, n: int = 80):
         rng = random.Random(seed)
@@ -70,7 +136,8 @@ class Confetti:
 
 
 def render_segment(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: str,
-                   audio: Path, dur: float, out: Path, t0: float = 0.0) -> None:
+                   audio: Path, dur: float, out: Path, t0: float = 0.0,
+                   captions: list[tuple[float, float, str]] | None = None) -> None:
     """1シーンを動きつきで動画にする。t0 は動画全体の中での開始時刻（背景の動きをつなげるため）。"""
     L = render.draw_scene(plan, scene, idx, total, font_path, layers=True)
     bg_rgb = L["bg"].convert("RGB")
@@ -129,6 +196,10 @@ def render_segment(plan: VideoPlan, scene: Scene, idx: int, total: int, font_pat
                                       scale=1.35 - 0.35 * _ease_out(k))
             if confetti:
                 confetti.draw(frame, t)
+            if captions:
+                cur = next((c for a, b, c in captions if a <= t < b), None)
+                if cur:
+                    draw_caption(frame, cur, font_path)
             proc.stdin.write(frame.tobytes())
     finally:
         proc.stdin.close()

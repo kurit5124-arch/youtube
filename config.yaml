@@ -20,6 +20,7 @@ scene_gap: 0.2       # シーン間の間（秒）
 bgm_dir: assets/bgm_quiz  # クイズ番組風の曲（scripts/make_bgm.py quiz で作り直せる）。mp3 を置くと BGM になる
 bgm_volume: 0.15
 animate: true        # カードが飛び出す・イラストが浮かぶ・紙吹雪などの動き（false で静止画に戻す）
+captions: true       # 声に合わせた大きな字幕（音を消して見る人向け）
 # font: assets/fonts/YourFont.ttf   # 好きなフォントを使う場合
 
 outro_narration: 明日もお楽しみに！チャンネル登録よろしくお願いします。
@@ -27,8 +28,8 @@ outro_narration: 明日もお楽しみに！チャンネル登録よろしくお
 today:
   format: quiz           # quiz = 3択「何年？」クイズ / list = 出来事の紹介
   quiz_max_chars: 36     # クイズの問題文の最大文字数
-  quiz_max_seconds: 100  # クイズ動画の最大秒数（3問＋祝日・記念日の紹介が入るように長め）
-  observance_max_chars: 70  # 「今日は何の日」の説明の最大文字数
+  quiz_max_seconds: 70   # クイズ動画の最大秒数（ショートは短いほど最後まで見られやすい）
+  observance_max_chars: 40  # 「ちなみに今日は〇〇の日」の説明の最大文字数（短く）
   jp_observances_max: 3  # ほかに紹介する日本の記念日の数
   num_events: 3          # 紹介する出来事の数
   include_observance: true  # 記念日も紹介する
