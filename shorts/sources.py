@@ -84,10 +84,81 @@ def fetch_date_wikitext(date: dt.date, attempts: int = 6) -> str:
     raise RuntimeError(f"Wikipedia から取得できませんでした: {last}")
 
 
+def _intro_sentence(extract: str) -> str:
+    """記事の冒頭から、読み方・外国語表記などのカッコを除いた最初の1文を取り出す。"""
+    text = extract.strip().split("\n")[0]
+    for _ in range(3):  # 入れ子のカッコも外す
+        text = re.sub(r"[（(][^（）()]*[）)]", "", text)
+    text = re.sub(r"\s+", "", text)
+    if "。" not in text:
+        return ""
+    sent = text.split("。")[0]
+    # 読み上げ向けに、文末を「です・ます」にする
+    for a, b in (("であった", "でした"), ("である", "です"), ("だった", "でした"), ("とされる", "とされています"),
+                 ("といわれる", "と言われています"), ("と呼ばれる", "と呼ばれています")):
+        if sent.endswith(a):
+            sent = sent[: -len(a)] + b
+            break
+    return sent + "。"
+
+
+def useful_note(title: str, sent: str) -> bool:
+    """「福岡県警察は、福岡県の都道府県警察です。」のような言い換えだけの解説は使わない。
+
+    出来事らしい記事（事件・条約などの名前）か、いつ何があったかを含む説明だけを使う。
+    """
+    rest = sent.replace(title, "")
+    if len(rest) < 18:
+        return False
+    return title.endswith(wikitext._EVENTISH) or bool(re.search(r"\d+年", sent))
+
+
+def fetch_summaries(titles: list[str], attempts: int = 4) -> dict[str, tuple[int, str]]:
+    """Wikipedia 記事の {タイトル: (記事の長さ, 冒頭の1文)}。失敗したものは入らない。
+
+    記事の長さは「よく知られた・大事な出来事か」の目安に使う。
+    """
+    headers = {"User-Agent": USER_AGENT, "Api-User-Agent": USER_AGENT}
+    out: dict[str, tuple[int, str]] = {}
+    titles = list(dict.fromkeys(t for t in titles if t))
+    for i in range(0, len(titles), 20):  # extracts は1回20件まで
+        batch = titles[i:i + 20]
+        q = None
+        for n in range(attempts):
+            if i or n:
+                time.sleep(2 if not n else min(10 * 2 ** n, 60))  # 混雑させないよう間をあける
+            try:
+                r = requests.get(WIKI_API, headers=headers, timeout=30, params={
+                    "action": "query", "titles": "|".join(batch), "prop": "extracts|info", "exintro": 1,
+                    "explaintext": 1, "exlimit": 20, "redirects": 1, "format": "json", "formatversion": 2,
+                    "maxlag": 5})
+                r.raise_for_status()
+                q = r.json().get("query", {})
+                break
+            except Exception as e:  # noqa: BLE001 - 何度か試してだめなら解説なしで続ける
+                print(f"[warn] 解説の取得に失敗 ({n + 1}回目): {e}")
+        if q is None:
+            continue
+        # 表記ゆれ・リダイレクトを元のタイトルに戻す
+        back = {t: t for t in batch}
+        for key in ("normalized", "redirects"):
+            for m in q.get(key, []):
+                back[m["to"]] = back.get(m["from"], m["from"])
+        for page in q.get("pages", []):
+            if page.get("missing") or "extract" not in page:
+                continue
+            orig = back.get(page["title"], page["title"])
+            out[orig] = (int(page.get("length", 0)), _intro_sentence(page["extract"]))
+    return out
+
+
 def plan_today(date: dt.date, cfg: dict, wikitext_src: str | None = None) -> VideoPlan:
     src = wikitext_src if wikitext_src is not None else fetch_date_wikitext(date)
     secs = wikitext.sections(src)
-    events = wikitext.parse_events(next((v for k, v in secs.items() if "できごと" in k or "出来事" in k), ""))
+    raw_events = wikitext.parse_events(next((v for k, v in secs.items() if "できごと" in k or "出来事" in k), ""),
+                                       with_links=True)
+    events = [(y, t) for y, t, _ in raw_events]
+    link_of = {(y, t): ln for y, t, ln in raw_events}
     obs = wikitext.parse_observances(next((v for k, v in secs.items() if "記念日" in k), ""))
     if not events:
         raise RuntimeError("Wikipedia から出来事を取得できませんでした")
@@ -99,21 +170,42 @@ def plan_today(date: dt.date, cfg: dict, wikitext_src: str | None = None) -> Vid
 
     quiz = tc.get("format", "quiz") == "quiz"
     if quiz:
-        # クイズは3問を58秒に収めるため、1文目が短い出来事だけを使う
+        # クイズは3問を収めるため、1文目が短い出来事だけを使う
         qmax = tc.get("quiz_max_chars", 36)
-        firsts = [(y, re.split(r"[。]", t)[0].strip()) for y, t in events]
-        good = [(y, t) for y, t in firsts if y >= min_year and 6 <= len(t) <= qmax]
+        firsts = [(y, re.split(r"[。]", t)[0].strip(), link_of.get((y, t))) for y, t in events]
+        good = [(y, t, ln) for y, t, ln in firsts if y >= min_year and 6 <= len(t) <= qmax]
         if len(good) < 3:
-            good = [(y, t) for y, t in firsts if 6 <= len(t) <= qmax + 15]
+            good = [(y, t, ln) for y, t, ln in firsts if 6 <= len(t) <= qmax + 15]
     else:
-        good = [(y, _shorten(t, max_chars)) for y, t in events if y >= min_year and 6 <= len(t)]
+        good = [(y, _shorten(t, max_chars), link_of.get((y, t))) for y, t in events if y >= min_year and 6 <= len(t)]
     if len(good) < 3:
-        good = [(y, _shorten(t, max_chars)) for y, t in events]
+        good = [(y, _shorten(t, max_chars), link_of.get((y, t))) for y, t in events]
+
+    # 「見てよかった」と思える動画にするため、
+    #  ・正解のあとに「ひとこと解説」（その出来事の記事の冒頭1文）を入れる
+    #  ・Wikipedia の記事が充実している＝よく知られた・大事な出来事を優先する
+    explain = quiz and tc.get("explain", True)
+    info = fetch_summaries([ln for _, _, ln in good]) if explain else {}
+    exp_max = int(tc.get("explain_max_chars", 75))
+    notes: dict[tuple[int, str], tuple[str, str]] = {}
+    for y, t, ln in good:
+        length, sent = info.get(ln, (0, ""))
+        if ln and 12 <= len(sent) <= exp_max and useful_note(ln, sent):
+            notes[(y, t)] = (ln, sent)
+
     # 日本関連を少し優先しつつランダムに選ぶ
     jp_words = ("日本", "東京", "大阪", "京都", "江戸", "幕府", "天皇", "昭和", "平成", "令和", "明治", "大正", "国鉄", "JR", "NHK")
-    weights = [3 if any(w in t for w in jp_words) else 1 for _, t in good]
+
+    def weight(y: int, t: str, ln: str | None) -> float:
+        w = 3.0 if any(x in t for x in jp_words) else 1.0
+        if info:
+            if (y, t) in notes:
+                w *= 4  # 解説できる出来事を優先
+            w *= min(5.0, max(0.3, info.get(ln, (0, ""))[0] / 15000))  # 記事が充実＝よく知られた出来事
+        return w
+
     picked: list[tuple[int, str]] = []
-    pool = list(zip(good, weights))
+    pool = [((y, t), weight(y, t, ln)) for y, t, ln in good]
     for _ in range(min(tc.get("num_events", 3), len(pool))):
         choice = rng.choices(range(len(pool)), weights=[w for _, w in pool])[0]
         picked.append(pool.pop(choice)[0])
@@ -124,7 +216,8 @@ def plan_today(date: dt.date, cfg: dict, wikitext_src: str | None = None) -> Vid
         use_obs = tc.get("include_observance", True)
         best = wikitext.best_observance(obs) if use_obs else None
         jp_list = [(n, d) for n, d, jp in obs if jp] if use_obs else []
-        return _quiz_today(date, md, picked, best, cfg, rng, holiday=japan_holiday(date), jp_list=jp_list)
+        return _quiz_today(date, md, picked, best, cfg, rng, holiday=japan_holiday(date), jp_list=jp_list,
+                           notes=notes)
     scenes = [Scene(kind="hook", label="TODAY", text=f"{md}は\n何の日？",
                     narration=f"今日、{md}は何の日？思わず話したくなる出来事を紹介します。")]
 
@@ -204,10 +297,13 @@ def japan_holiday(date: dt.date) -> str | None:
 
 
 def _quiz_today(date, md, picked, obs, cfg, rng, holiday: str | None = None,
-                jp_list: list[tuple[str, str]] | None = None) -> VideoPlan:
-    """obs = (記念日の名前, 説明) または None。holiday = 祝日名。jp_list = 日本の記念日 [(名前, 説明)]"""
+                jp_list: list[tuple[str, str]] | None = None,
+                notes: dict[tuple[int, str], tuple[str, str]] | None = None) -> VideoPlan:
+    """obs = (記念日の名前, 説明) または None。holiday = 祝日名。jp_list = 日本の記念日 [(名前, 説明)]
+    notes = {(年, 出来事): (記事名, ひとこと解説)}"""
     tc = cfg.get("today", {})
     jp_list = jp_list or []
+    notes = notes or {}
     if holiday:
         # 祝日を一番に紹介する（説明は Wikipedia の記念日欄から探す）
         desc = next((d for n, d in jp_list + ([obs] if obs else []) if d and (holiday in n or n in holiday)), "")
@@ -236,6 +332,7 @@ def _quiz_today(date, md, picked, obs, cfg, rng, holiday: str | None = None,
 
     answers = []
     for n, (y, t) in enumerate(picked, 1):
+        note = notes.get((y, t))
         years, ans = _year_choices(y, rng, date.year)
         choices = [f"{LETTERS[i]}  {_year_str(v)}" for i, v in enumerate(years)]
         t = t.rstrip("。")
@@ -248,20 +345,32 @@ def _quiz_today(date, md, picked, obs, cfg, rng, holiday: str | None = None,
                                 countdown=c, narration=""))
         scenes.append(Scene(kind="item", group=n, label="正解！", text=t, choices=choices, answer=ans, emoji=em,
                             reveal=True, narration=f"正解は、{LETTERS[ans]}、{_year_str(y)}でした！"))
-        answers.append((y, t))
+        if note:
+            # ひとこと解説：「何年か」だけでなく「それは何か」がわかるように
+            name, sent = note
+            scenes.append(Scene(kind="item", group=n, label="ひとこと解説", text=name, subtext=sent, emoji=em,
+                                narration=sent))
+        answers.append((y, t, note))
 
     scenes.append(Scene(kind="outro", label="SEE YOU", text="何問わかった？\nコメントで\n教えてね！", emoji="🙌",
                         narration=cfg.get("quiz_outro_narration", "何問わかった？コメントで教えてね！")))
 
-    lines = [f"{md}は何の日？出来事が何年か当てる3択クイズに挑戦！", "何問わかったかコメントで教えてね。", ""]
+    lines = [f"{md}は何の日？出来事が何年か当てる3択クイズに挑戦！",
+             "答えのあとに「ひとこと解説」つき。何問わかったかコメントで教えてね。" if answers and any(a[2] for a in answers)
+             else "何問わかったかコメントで教えてね。", ""]
     if obs:
         head = f"■ 今日は祝日「{obs_name}」" if holiday else f"■ 今日は「{obs_name}」"
         lines += [head, obs_desc, ""] if obs_desc else [head, ""]
     if others:
         lines += ["■ 日本の記念日：" + "、".join(others), ""]
     lines += ["▼ クイズの答え（ネタバレ注意）", "", "", ""]
-    lines += [f"■ {_year_str(y)}：{t}" for y, t in answers]
+    sources_note = "、".join(f"「{nt[0]}」" for _, _, nt in answers if nt)
+    for y, t, note in answers:
+        lines.append(f"■ {_year_str(y)}：{t}")
+        if note:
+            lines += [f"　→ {note[1]}", f"　　詳しく：https://ja.wikipedia.org/wiki/{note[0].replace(' ', '_')}"]
     lines += ["", f"出典：Wikipedia「{md}」 https://ja.wikipedia.org/wiki/{md}",
+              *([f"解説の出典：Wikipedia {sources_note}"] if sources_note else []),
               "（CC BY-SA 4.0 で提供されている文章をもとに作成しています）",
               "イラスト：Noto Emoji（Google / SIL Open Font License）", "",
               "#クイズ #今日は何の日 #雑学 #歴史 #shorts"]

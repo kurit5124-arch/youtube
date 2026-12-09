@@ -28,7 +28,9 @@ today:
   quiz_max_chars: 36     # クイズの問題文の最大文字数
   quiz_max_seconds: 100  # クイズ動画の最大秒数（3問＋祝日・記念日の紹介が入るように長め）
   observance_max_chars: 70  # 「今日は何の日」の説明の最大文字数
-  jp_observances_max: 3  # ほかに紹介する日本の記念日の数
+  jp_observances_max: 0  # ほかに紹介する日本の記念日の数（名前を並べるだけで学びが少ないので 0 = 出さない）
+  explain: true          # 正解のあとに「ひとこと解説」（その出来事の Wikipedia 記事の冒頭1文）を入れる
+  explain_max_chars: 75  # ひとこと解説の最大文字数（長すぎる解説の出来事は選ばれにくくなる）
   num_events: 3          # 紹介する出来事の数
   include_observance: true  # 記念日も紹介する
   min_year: 1600         # これより古い出来事は基本的に選ばない

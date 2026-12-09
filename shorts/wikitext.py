@@ -66,8 +66,41 @@ def sections(wikitext: str) -> dict[str, str]:
 _EVENT_RE = re.compile(r"^(紀元前)?\s*(\d{1,4})年\s*(?:[（(][^）)]*[）)])?\s*[-–—ー－]\s*(.+)$")
 
 
-def parse_events(section_text: str) -> list[tuple[int, str]]:
-    """「* [[1945年]] - ○○が起こる。」形式の行を (年, 内容) にする。"""
+_YEARISH_RE = re.compile(r"^(紀元前)?\d+(年|年代|世紀|月\d+日)$|^\d+月\d+日$")
+# 解説に使っても出来事の説明にならないリンク（国・都市・元号など）
+_GENERIC_LINKS = {
+    "日本", "東京", "大阪", "京都", "江戸", "明治", "大正", "昭和", "平成", "令和", "アメリカ合衆国", "アメリカ",
+    "イギリス", "フランス", "ドイツ", "イタリア", "ロシア", "ソビエト連邦", "中国", "中華人民共和国", "中華民国",
+    "大韓民国", "朝鮮", "インド", "スペイン", "カナダ", "オーストラリア", "ブラジル", "メキシコ", "オランダ",
+    "ニューヨーク", "ロンドン", "パリ", "ベルリン", "モスクワ", "北京", "ワシントンD.C.", "国際連合", "天皇",
+    "江戸幕府", "大日本帝国", "神奈川県", "北海道", "沖縄県", "テレビ", "ラジオ",
+}
+_EVENTISH = ("事件", "戦争", "戦い", "条約", "法", "裁判", "地震", "宣言", "憲法", "会議", "運動", "革命", "協定",
+             "台風", "災害", "事故", "開業", "博覧会", "オリンピック", "号", "線", "賞")
+
+
+def links(text: str) -> list[str]:
+    """ウィキテキストの [[リンク先|表示]] のリンク先を順に返す（年・国名などは除く）。"""
+    out = []
+    for m in _LINK_RE.finditer(_TEMPLATE_RE.sub("", _REF_RE.sub("", text))):
+        title = m.group(1).split("#")[0].strip()
+        if title and ":" not in title and not _YEARISH_RE.match(title) and title not in _GENERIC_LINKS:
+            out.append(title)
+    return list(dict.fromkeys(out))
+
+
+def main_link(titles: list[str]) -> str | None:
+    """出来事の中心になっていそうなリンクを1つ選ぶ（事件・条約などの名前を優先、次に長い名前）。"""
+    if not titles:
+        return None
+    return max(titles, key=lambda t: (t.endswith(_EVENTISH), len(t)))
+
+
+def parse_events(section_text: str, with_links: bool = False) -> list:
+    """「* [[1945年]] - ○○が起こる。」形式の行を (年, 内容) にする。
+
+    with_links=True なら (年, 内容, 出来事の中心のリンク先 or None)。
+    """
     events = []
     for raw in section_text.splitlines():
         if not raw.startswith("*") or raw.startswith("**") or raw.startswith("*:"):
@@ -79,7 +112,10 @@ def parse_events(section_text: str) -> list[tuple[int, str]]:
         year = int(m.group(2)) * (-1 if m.group(1) else 1)
         body = m.group(3).strip()
         if body:
-            events.append((year, body))
+            if with_links:
+                events.append((year, body, main_link(links(raw.split(" - ", 1)[-1]))))
+            else:
+                events.append((year, body))
     return events
 
 
