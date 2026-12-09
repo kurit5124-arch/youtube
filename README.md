@@ -147,6 +147,20 @@ python main.py --story-file stories.yaml --story-index 0
 - 1本目は「納得できない判決 実話ファイル #1（小学生の自転車事故で賠償9500万円）」
 - 実話は報道された事実だけを書き、当事者の名前は出さないでください（`stories.yaml` 冒頭の方針を参照）
 
+## 3D の再現シーン
+
+出来事を目で見て分かるように、**3D で再現した動く場面**を入れられます（`shorts/scene3d.py`。numpy と Pillow だけで描く小さな 3D レンダラー）。
+`stories.yaml` の場面に `recon: 名前` を書くと、その場面の背景が 3D の再現になり、右下に「再現イメージ」と表示されます。
+
+| 名前 | 内容 |
+|---|---|
+| `bike_collision` | 坂道を下る自転車が歩行者とぶつかる |
+| `ball_over_gate` | 校庭から蹴ったボールが門を越えて道路へ、バイクが転倒 |
+| `train_station` | 駅のホームに電車が入ってくる |
+| `crowded_train` | 満員電車の車内 |
+| `vote_scale` | 1 人と 5 人がつり合う天秤（一票の格差） |
+| `post_box` | 郵便がまちがった私書箱に入れられる |
+
 ## カスタマイズ
 
 - **`config.yaml`** … 声（女性/男性）、話す速さ、最大秒数、紹介する出来事の数、公開設定 など
@@ -172,6 +186,7 @@ shorts/tts.py               音声合成（VOICEVOX / Edge TTS）
 shorts/render.py            スライド描画と動画化（Pillow + ffmpeg）
 shorts/anime.py             アニメ風の動く画面（みんなの裁判・ストーリー動画）
 shorts/illust.py            コードで描くイラスト（背景と表情のある人物）
+shorts/scene3d.py           出来事を再現する 3D シーン
 shorts/story.py             ストーリー動画の台本（stories.yaml）
 shorts/pipeline.py          全体の流れ
 shorts/upload.py            YouTube 投稿・コメントの読み書き

@@ -22,298 +22,332 @@
 #             x: 0〜1（横位置）, scale: 大きさ, flip: 左右反転, bike: 自転車, fx: 効果の絵文字(💢💦❗❓)}]
 #     speaker: しゃべる人の番号（口が動く）/ big: 大きく出す言葉 / shake: 揺らす
 #     cta: true … 「チャンネル登録」「高評価」のボタンを指がタップする演出（最後の場面に）
+#     recon: 出来事を 3D で再現（ball_over_gate / bike_collision / train_station / crowded_train / vote_scale / post_box）
 #   選択肢の場面: choices: [Aの言葉, Bの言葉]
 
 - title: 小学生の自転車事故で賠償9500万円
   header: 納得できない判決
-  subheader: "実話ファイル #1"
-  youtube_title: 【実話】小学生の自転車事故で賠償9500万円…この判決、納得できる？ #shorts
+  subheader: '実話ファイル #1'
+  youtube_title: 【実話】小学生の自転車事故で賠償9500万円…この判決、納得できる？
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
-    - label: 実話
-      text: 小学生の自転車事故で、親に賠償命令
-      narration: 小学生の自転車事故で、賠償9500万円。この判決、納得できますか？
-      art:
-        bg: street
-        big: 9500万円！？
-        big_y: 1010
-        cast:
-          - {who: mother, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: "❗"}
-          - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: "💦"}
-    - label: 2008年 神戸市
-      text: 坂道を下っていた小学5年生の自転車が、歩いていた62歳の女性とぶつかった
-      narration: 2008年、神戸市。坂道を自転車で下っていた小学5年生の男の子が、歩いていた62歳の女性とぶつかりました。
-      art:
-        bg: street
-        shake: true
-        cast:
-          - {who: child, expr: shock, x: 0.3, scale: 0.85, bike: true, fx: "💦"}
-          - {who: elder_woman, expr: shock, x: 0.74, flip: true, fx: "❗"}
-    - label: 事故のあと
-      text: 女性は頭を強く打ち、意識が戻らない状態に
-      narration: 女性は頭を強く打ち、意識が戻らない状態になりました。
-      art:
-        bg: hospital
-        cast:
-          - {who: man2, expr: sad, x: 0.78, flip: true}
-    - label: 判決（2013年 神戸地裁）
-      text: 子どもへの指導が不十分だったとして、母親に約9500万円の支払いを命令
-      narration: 2013年、神戸地裁は、子どもへの指導が不十分だったとして、母親に約9500万円の支払いを命じました。
-      art:
-        bg: courtroom
-        speaker: 0
-        cast:
-          - {who: judge, expr: serious, x: 0.5}
-    - label: 「納得できない」という声
-      text: 子どもの事故で、親が一生かけても払えない額は重すぎる
-      narration: 子どもの事故で、親が一生かけても払えない額は重すぎる、という声が上がりました。
-      art:
-        bg: net
-        speaker: 0
-        cast:
-          - {who: man, expr: angry, x: 0.32, fx: "💢"}
-          - {who: mother, expr: worried, x: 0.72, flip: true, fx: "💦"}
-    - label: 「当然だ」という声
-      text: 被害者の人生と、これからの介護を考えれば当然の額
-      narration: 一方で、被害者の人生と、これからの介護を考えれば当然の額だ、という意見もあります。
-      art:
-        bg: net
-        speaker: 0
-        cast:
-          - {who: woman, expr: serious, x: 0.32}
-          - {who: man2, expr: sad, x: 0.72, flip: true}
-    - label: あなたはどう思う？
-      text: この判決、納得できる？
-      choices: [納得できる, 納得できない]
-      narration: あなたはこの判決、納得できますか？Aなら納得できる、Bなら納得できない。コメントで教えてください。
-    - label: その後
-      text: この判決をきっかけに、自転車保険を義務にする自治体が増えた。あなたは入ってる？
-      narration: この判決をきっかけに、自転車保険を義務にする自治体が増えました。あなたは入っていますか？
-      art:
-        bg: home
-        speaker: 0
-        cast:
-          - {who: mother, expr: worried, x: 0.3, fx: "❓"}
-          - {who: child, expr: neutral, x: 0.7, scale: 0.85, flip: true}
-    - label: 次回
-      narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-      art:
-        bg: home
-        speaker: 1
-        cta: true
-        cast:
-          - {who: mother, expr: happy, x: 0.28, scale: 0.85, y: 1850}
-          - {who: child, expr: happy, x: 0.72, scale: 0.78, y: 1850, flip: true}
+  - label: 実話
+    text: 小学生の自転車事故で、親に賠償命令
+    narration: 小学生の自転車事故で、賠償9500万円。この判決、納得できますか？
+    art:
+      bg: street
+      big: 9500万円！？
+      big_y: 1010
+      cast:
+      - {who: mother, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 2008年 神戸市
+    text: 坂道を下っていた小学5年生の自転車が、歩いていた62歳の女性とぶつかった
+    narration: 2008年、神戸市。坂道を自転車で下っていた小学5年生の男の子が、歩いていた62歳の女性とぶつかりました。
+    art:
+      bg: street
+      shake: true
+      cast:
+      - {who: child, expr: shock, x: 0.3, scale: 0.85, bike: true, fx: 💦}
+      - {who: elder_woman, expr: shock, x: 0.74, flip: true, fx: ❗}
+      recon: bike_collision
+  - label: 事故のあと
+    text: 女性は頭を強く打ち、意識が戻らない状態に
+    narration: 女性は頭を強く打ち、意識が戻らない状態になりました。
+    art:
+      bg: hospital
+      cast:
+      - {who: man2, expr: sad, x: 0.78, flip: true}
+  - label: 判決（2013年 神戸地裁）
+    text: 子どもへの指導が不十分だったとして、母親に約9500万円の支払いを命令
+    narration: 2013年、神戸地裁は、子どもへの指導が不十分だったとして、母親に約9500万円の支払いを命じました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+  - label: 「納得できない」という声
+    text: 子どもの事故で、親が一生かけても払えない額は重すぎる
+    narration: 子どもの事故で、親が一生かけても払えない額は重すぎる、という声が上がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: angry, x: 0.32, fx: 💢}
+      - {who: mother, expr: worried, x: 0.72, flip: true, fx: 💦}
+  - label: 「当然だ」という声
+    text: 被害者の人生と、これからの介護を考えれば当然の額
+    narration: 一方で、被害者の人生と、これからの介護を考えれば当然の額だ、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: serious, x: 0.32}
+      - {who: man2, expr: sad, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: あなたはこの判決、納得できますか？Aなら納得できる、Bなら納得できない。コメントで教えてください。
+  - label: その後
+    text: この判決をきっかけに、自転車保険を義務にする自治体が増えた。あなたは入ってる？
+    narration: この判決をきっかけに、自転車保険を義務にする自治体が増えました。あなたは入っていますか？
+    art:
+      bg: home
+      speaker: 0
+      cast:
+      - {who: mother, expr: worried, x: 0.3, fx: ❓}
+      - {who: child, expr: neutral, x: 0.7, scale: 0.85, flip: true}
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art:
+      bg: home
+      speaker: 1
+      cta: true
+      cast:
+      - {who: mother, expr: happy, x: 0.28, scale: 0.85, y: 1850}
+      - {who: child, expr: happy, x: 0.72, scale: 0.78, y: 1850, flip: true}
   tags: [納得できない判決, 実話, 裁判, 自転車事故, 自転車保険, 賠償, shorts]
-  description: |
-    小学生の自転車事故で、母親に約9500万円の賠償命令。あなたはこの判決、納得できますか？
+  description: '小学生の自転車事故で、母親に約9500万円の賠償命令。あなたはこの判決、納得できますか？
+
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
 
+
     ■ 事故（2008年・神戸市）
+
     坂道を自転車で下っていた小学5年生の男の子が、歩いていた62歳の女性と衝突。女性は頭を強く打ち、意識が戻らない状態になりました。
 
+
     ■ 判決（2013年・神戸地裁）
+
     子どもへの指導や注意が不十分だったとして、母親に約9500万円の賠償を命じました。
 
+
     ■ その後
+
     この判決をきっかけに、自転車保険の加入を義務にする自治体が増えました（兵庫県が2015年に全国で初めて条例で義務化）。
 
+
     ※報道をもとに要約しています。イラストはイメージです。
+
     ※当事者の方への誹謗中傷はおやめください。
+
 
     #納得できない判決 #実話 #裁判 #自転車保険 #shorts
 
+    '
 - title: 校庭のボール事故で親に賠償…最高裁で逆転
   header: 納得できない判決
-  subheader: "実話ファイル #2"
-  youtube_title: 【実話】子どもが蹴ったボールで事故…親に1000万円超の賠償、最高裁で逆転 #shorts
+  subheader: '実話ファイル #2'
+  youtube_title: 【実話】子どもが蹴ったボールで事故…親に1000万円超の賠償、最高裁で逆転
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
-    - label: 実話
-      narration: 子どもが蹴ったボールで事故。親に1000万円を超える賠償命令。でも最後に、まさかの逆転。
-      art:
-        bg: school
-        big: 1000万円超！？
-        big_y: 1010
-        cast:
-          - {who: mother, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: "❗"}
-          - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: "💦"}
-    - label: 2004年 愛媛県今治市
-      narration: 2004年、愛媛県今治市。小学5年生の男の子が、校庭でサッカーボールを蹴りました。
-      art:
-        bg: school
-        cast:
-          - {who: child, expr: happy, x: 0.4, scale: 0.9, fx: "⚽"}
-    - label: 事故
-      narration: ボールは門を越えて道路へ。よけようとしたバイクの85歳の男性が転倒し、その後亡くなりました。
-      art:
-        bg: street
-        shake: true
-        cast:
-          - {who: elder_man, expr: shock, x: 0.62, fx: "⚽"}
-          - {who: child, expr: worried, x: 0.2, scale: 0.85, fx: "💦"}
-    - label: 1審・2審
-      narration: 遺族が訴え、1審と2審は、両親に1000万円を超える賠償を命じました。
-      art:
-        bg: courtroom
-        speaker: 0
-        cast:
-          - {who: judge, expr: serious, x: 0.5}
-    - label: 「納得できない」という声
-      narration: ただ遊んでいただけで、親が責任を負うのはおかしい、という声が上がりました。
-      art:
-        bg: net
-        speaker: 0
-        cast:
-          - {who: man, expr: angry, x: 0.32, fx: "💢"}
-          - {who: mother, expr: worried, x: 0.72, flip: true, fx: "💦"}
-    - label: 遺族の立場では
-      narration: 一方、遺族からすれば、家族が亡くなったのに誰も責任を取らないのは納得できません。
-      art:
-        bg: net
-        speaker: 0
-        cast:
-          - {who: woman, expr: sad, x: 0.32}
-          - {who: man2, expr: sad, x: 0.72, flip: true}
-    - label: 2015年 最高裁
-      narration: そして2015年、最高裁は、普通の遊びで偶然起きた事故まで親は責任を負わないとして、逆転で両親の責任を認めませんでした。
-      art:
-        bg: courtroom
-        speaker: 0
-        big: 逆転判決
-        big_y: 1580
-        big_color: [255, 200, 40]
-        cast:
-          - {who: judge, expr: serious, x: 0.5}
-    - label: あなたはどう思う？
-      text: この逆転判決、納得できる？
-      choices: [納得できる, 納得できない]
-      narration: この逆転判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
-    - label: 次回
-      narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-      art:
-        bg: home
-        speaker: 1
-        cta: true
-        cast:
-          - {who: mother, expr: happy, x: 0.28, scale: 0.85, y: 1850}
-          - {who: child, expr: happy, x: 0.72, scale: 0.78, y: 1850, flip: true, fx: "⚽"}
+  - label: 実話
+    narration: 子どもが蹴ったボールで事故。親に1000万円を超える賠償命令。でも最後に、まさかの逆転。
+    art:
+      bg: school
+      big: 1000万円超！？
+      big_y: 1010
+      cast:
+      - {who: mother, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 2004年 愛媛県今治市
+    narration: 2004年、愛媛県今治市。小学5年生の男の子が、校庭でサッカーボールを蹴りました。
+    art:
+      bg: school
+      cast:
+      - {who: child, expr: happy, x: 0.4, scale: 0.9, fx: ⚽}
+  - label: 事故
+    narration: ボールは門を越えて道路へ。よけようとしたバイクの85歳の男性が転倒し、その後亡くなりました。
+    art:
+      bg: street
+      shake: true
+      cast:
+      - {who: elder_man, expr: shock, x: 0.62, fx: ⚽}
+      - {who: child, expr: worried, x: 0.2, scale: 0.85, fx: 💦}
+      recon: ball_over_gate
+  - label: 1審・2審
+    narration: 遺族が訴え、1審と2審は、両親に1000万円を超える賠償を命じました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+  - label: 「納得できない」という声
+    narration: ただ遊んでいただけで、親が責任を負うのはおかしい、という声が上がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: angry, x: 0.32, fx: 💢}
+      - {who: mother, expr: worried, x: 0.72, flip: true, fx: 💦}
+  - label: 遺族の立場では
+    narration: 一方、遺族からすれば、家族が亡くなったのに誰も責任を取らないのは納得できません。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: sad, x: 0.32}
+      - {who: man2, expr: sad, x: 0.72, flip: true}
+  - label: 2015年 最高裁
+    narration: そして2015年、最高裁は、普通の遊びで偶然起きた事故まで親は責任を負わないとして、逆転で両親の責任を認めませんでした。
+    art:
+      bg: courtroom
+      speaker: 0
+      big: 逆転判決
+      big_y: 1580
+      big_color: [255, 200, 40]
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+  - label: あなたはどう思う？
+    text: この逆転判決、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この逆転判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art:
+      bg: home
+      speaker: 1
+      cta: true
+      cast:
+      - {who: mother, expr: happy, x: 0.28, scale: 0.85, y: 1850}
+      - {who: child, expr: happy, x: 0.72, scale: 0.78, y: 1850, flip: true, fx: ⚽}
   tags: [納得できない判決, 実話, 裁判, 最高裁, 逆転判決, 親の責任, shorts]
-  description: |
-    子どもが校庭で蹴ったボールが原因の事故で、両親に1000万円を超える賠償命令。ところが最高裁で逆転…。あなたはこの判決、納得できますか？
+  description: '子どもが校庭で蹴ったボールが原因の事故で、両親に1000万円を超える賠償命令。ところが最高裁で逆転…。あなたはこの判決、納得できますか？
+
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
 
+
     ■ 事故（2004年・愛媛県今治市）
+
     小学5年生の男の子が校庭でサッカーボールを蹴り、ボールが門を越えて道路へ。よけようとしたバイクの85歳の男性が転倒し、その後亡くなりました。
 
+
     ■ 1審・2審
+
     遺族が両親を訴え、両親に1000万円を超える賠償を命じました。
 
+
     ■ 最高裁（2015年）
+
     普通の遊びで偶然起きた事故については、親が監督の責任を怠ったとはいえないとして、両親の責任を認めませんでした。
 
+
     ※報道をもとに要約しています。イラストはイメージです。
+
     ※当事者の方への誹謗中傷はおやめください。
+
 
     #納得できない判決 #実話 #裁判 #最高裁 #shorts
 
+    '
 - title: 認知症の男性の鉄道事故で家族に賠償請求…最高裁で逆転
   header: 納得できない判決
-  subheader: "実話ファイル #3"
-  youtube_title: 【実話】認知症の父が電車事故…鉄道会社が家族に720万円請求、最高裁で逆転 #shorts
+  subheader: '実話ファイル #3'
+  youtube_title: 【実話】認知症の父が電車事故…鉄道会社が家族に720万円請求、最高裁で逆転
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
-    - label: 実話
-      narration: 認知症の父が電車事故で死亡。鉄道会社は家族に720万円を請求。でも最後に、まさかの逆転。
-      art:
-        bg: railway
-        big: 家族に720万円！？
-        big_y: 1010
-        cast:
-          - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: "❗"}
-          - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: "💦"}
-    - label: 2007年 愛知県大府市
-      narration: 2007年、愛知県大府市。認知症の91歳の男性が、介護する妻がうとうとしたすきに、家を出ました。
-      art:
-        bg: home
-        cast:
-          - {who: elder_woman, expr: sleep, x: 0.3, fx: "💤"}
-          - {who: elder_man, expr: neutral, x: 0.78, flip: true}
-    - label: 事故
-      narration: 男性は駅の線路に入り、電車にはねられて亡くなりました。
-      art:
-        bg: railway
-        shake: true
-        cast:
-          - {who: man2, expr: shock, x: 0.72, y: 1360, scale: 0.6, fx: "❗"}
-    - label: 1審・2審
-      narration: 1審は家族に全額の約720万円、2審は妻に約360万円の支払いを命じました。
-      art:
-        bg: courtroom
-        speaker: 0
-        cast:
-          - {who: judge, expr: serious, x: 0.5}
-    - label: 「納得できない」という声
-      narration: 介護する家族が、24時間見張るなんて無理だ、という声が広がりました。
-      art:
-        bg: net
-        speaker: 0
-        cast:
-          - {who: woman, expr: angry, x: 0.32, fx: "💢"}
-          - {who: elder_woman, expr: sad, x: 0.72, flip: true}
-    - label: 鉄道会社の立場では
-      narration: 一方、鉄道会社にも実際の損害があり、誰が負担するのか、という問題もあります。
-      art:
-        bg: net
-        speaker: 0
-        cast:
-          - {who: man2, expr: serious, x: 0.32}
-          - {who: man, expr: worried, x: 0.72, flip: true, fx: "💦"}
-    - label: 2016年 最高裁
-      narration: そして2016年、最高裁は、家族に責任はないとして、逆転で鉄道会社の訴えを退けました。
-      art:
-        bg: courtroom
-        speaker: 0
-        big: 逆転判決
-        big_y: 1580
-        big_color: [255, 200, 40]
-        cast:
-          - {who: judge, expr: serious, x: 0.5}
-    - label: あなたはどう思う？
-      text: この逆転判決、納得できる？
-      choices: [納得できる, 納得できない]
-      narration: この逆転判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
-    - label: 次回
-      narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-      art:
-        bg: home
-        speaker: 0
-        cta: true
-        cast:
-          - {who: elder_woman, expr: happy, x: 0.28, scale: 0.85, y: 1850}
-          - {who: man, expr: happy, x: 0.72, scale: 0.85, y: 1850, flip: true}
+  - label: 実話
+    narration: 認知症の父が電車事故で死亡。鉄道会社は家族に720万円を請求。でも最後に、まさかの逆転。
+    art:
+      bg: railway
+      big: 家族に720万円！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 2007年 愛知県大府市
+    narration: 2007年、愛知県大府市。認知症の91歳の男性が、介護する妻がうとうとしたすきに、家を出ました。
+    art:
+      bg: home
+      cast:
+      - {who: elder_woman, expr: sleep, x: 0.3, fx: 💤}
+      - {who: elder_man, expr: neutral, x: 0.78, flip: true}
+  - label: 事故
+    narration: 男性は駅の線路に入り、電車にはねられて亡くなりました。
+    art:
+      bg: railway
+      shake: true
+      cast:
+      - {who: man2, expr: shock, x: 0.72, y: 1360, scale: 0.6, fx: ❗}
+      recon: train_station
+  - label: 1審・2審
+    narration: 1審は家族に全額の約720万円、2審は妻に約360万円の支払いを命じました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+  - label: 「納得できない」という声
+    narration: 介護する家族が、24時間見張るなんて無理だ、という声が広がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: angry, x: 0.32, fx: 💢}
+      - {who: elder_woman, expr: sad, x: 0.72, flip: true}
+  - label: 鉄道会社の立場では
+    narration: 一方、鉄道会社にも実際の損害があり、誰が負担するのか、という問題もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man2, expr: serious, x: 0.32}
+      - {who: man, expr: worried, x: 0.72, flip: true, fx: 💦}
+  - label: 2016年 最高裁
+    narration: そして2016年、最高裁は、家族に責任はないとして、逆転で鉄道会社の訴えを退けました。
+    art:
+      bg: courtroom
+      speaker: 0
+      big: 逆転判決
+      big_y: 1580
+      big_color: [255, 200, 40]
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+  - label: あなたはどう思う？
+    text: この逆転判決、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この逆転判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art:
+      bg: home
+      speaker: 0
+      cta: true
+      cast:
+      - {who: elder_woman, expr: happy, x: 0.28, scale: 0.85, y: 1850}
+      - {who: man, expr: happy, x: 0.72, scale: 0.85, y: 1850, flip: true}
   tags: [納得できない判決, 実話, 裁判, 最高裁, 逆転判決, 認知症, 介護, shorts]
-  description: |
-    認知症の男性が電車にはねられ死亡。鉄道会社が家族に約720万円を請求し、1審・2審は家族に支払いを命じました。ところが最高裁で逆転…。あなたはこの判決、納得できますか？
+  description: '認知症の男性が電車にはねられ死亡。鉄道会社が家族に約720万円を請求し、1審・2審は家族に支払いを命じました。ところが最高裁で逆転…。あなたはこの判決、納得できますか？
+
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
 
+
     ■ 事故（2007年・愛知県大府市）
+
     認知症の91歳の男性が、介護していた妻が少しうとうとしたすきに家を出て、駅の線路に入り電車にはねられて亡くなりました。
 
+
     ■ 1審・2審
+
     鉄道会社が家族に約720万円を請求。1審は全額、2審は妻に約360万円の支払いを命じました。
 
+
     ■ 最高裁（2016年）
+
     家族は賠償の責任を負わないとして、鉄道会社の訴えを退けました。
 
+
     ※報道をもとに要約しています。イラストはイメージです。
+
     ※当事者の方への誹謗中傷はおやめください。
+
 
     #納得できない判決 #実話 #裁判 #最高裁 #認知症 #介護 #shorts
 
+    '
 - title: 妻を亡くした夫は遺族年金がもらえない？
   header: 納得できない判決
   subheader: '実話ファイル #4'
@@ -824,7 +858,6 @@
     #納得できない判決 #実話 #裁判 #最高裁 #再婚禁止期間 #女性差別
 
     '
-
 - title: タトゥーを彫るのに医師免許は必要？
   header: 納得できない判決
   subheader: '実話ファイル #10'
@@ -865,7 +898,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 無罪
       big_y: 1580
-      big_color: &b2id001 [80, 200, 255]
+      big_color: &id002 [80, 200, 255]
   - label: 「当然だ」という声
     narration: タトゥーは文化で、医師しか彫れないのはおかしい、という声が上がりました。
     art:
@@ -888,7 +921,7 @@
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: &b2id002
+    art: &id003
       bg: home
       speaker: 0
       cta: true
@@ -964,7 +997,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 無罪
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: 怒りの声
     narration: 人生のほとんどを奪われた。なぜこんなに時間がかかったのか、という怒りの声が広がりました。
     art:
@@ -987,7 +1020,7 @@
     narration: 裁判のやり直しの仕組み、変えるべきだと思いますか？Aなら変えるべき、Bなら今のままでいい。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 冤罪, 再審, 無罪, shorts]
   description: '死刑判決を受けた男性が、58年後に無罪になった。こんなことがありました。
 
@@ -1051,7 +1084,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 生徒はいらない
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: ただし
     narration: ただし、先生の演奏については、使用料を集めることができる、としました。
     art:
@@ -1083,7 +1116,7 @@
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 最高裁, 著作権, 音楽教室, shorts]
   description: '音楽教室で練習するだけで、著作権料を払わないといけない？
 
@@ -1146,7 +1179,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 違憲
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: 時間の壁
     narration: 時間がたったので賠償しなくてよい、という国の主張も退けました。
     art:
@@ -1168,7 +1201,7 @@
     narration: 国の対応、十分だと思いますか？Aなら十分、Bなら足りない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 最高裁, 旧優生保護法, 障害者差別, shorts]
   description: '障害などを理由に、子どもを産めなくする手術が強制されていた。日本の話です。
 
@@ -1216,6 +1249,7 @@
       bg: railway
       cast:
       - {who: man, expr: worried, x: 0.5, fx: 💦}
+      recon: crowded_train
   - label: 1審・2審
     narration: 1審と2審は、被害を訴えた女性の証言を信じて、有罪にしました。
     art:
@@ -1234,7 +1268,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 逆転無罪
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: 冤罪が怖い
     narration: 男性は痴漢と言われたら終わり。冤罪が怖い、という声が多く上がりました。
     art:
@@ -1257,7 +1291,7 @@
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 最高裁, 痴漢冤罪, 逆転無罪, shorts]
   description: '電車で痴漢だと言われ、1審も2審も有罪。でも最高裁で、まさかの逆転。
 
@@ -1350,7 +1384,7 @@
     narration: 髪の色の校則、必要だと思いますか？Aなら必要、Bならいらない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 校則, 黒染め, ブラック校則, shorts]
   description: '生まれつき茶色い髪を、黒く染めろと何度も言われた。これって許される？
 
@@ -1416,7 +1450,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 違憲
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: その後
     narration: その後、各地の高裁でも、憲法違反だとする判断が相次いでいます。
     art:
@@ -1446,7 +1480,7 @@
     narration: あなたは同性婚を認めるべきだと思いますか？Aなら認めるべき、Bなら慎重に考えるべき。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 同性婚, 違憲判決, 多様性, shorts]
   description: '同性どうしのカップルは、日本では結婚できない。これって憲法違反？
 
@@ -1518,7 +1552,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 無罪
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: 技術者の声
     narration: 技術を作った人が罪になるなら、誰も新しいものを作れない、という声が上がりました。
     art:
@@ -1541,7 +1575,7 @@
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 最高裁, ウィニー, 著作権, shorts]
   description: '便利なソフトを作っただけで、逮捕された。そんなことがありました。
 
@@ -1595,6 +1629,7 @@
       bg: street
       cast:
       - {who: man, expr: shock, x: 0.5, fx: ❗}
+      recon: vote_scale
   - label: 1976年 最高裁
     narration: 1976年、最高裁は、この選挙は憲法違反だと判断しました。
     art:
@@ -1604,7 +1639,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 違憲
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: でも
     narration: ところが、選挙をやり直すと混乱が大きいとして、選挙を無効にはしませんでした。
     art:
@@ -1636,7 +1671,7 @@
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 最高裁, 一票の格差, 選挙, shorts]
   description: '選挙は憲法違反。でも、やり直しはしない。そんな判決がありました。
 
@@ -1720,7 +1755,7 @@
     narration: こうした差別は、今も残っていると思いますか？Aなら残っている、Bならなくなった。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, ハンセン病, 差別, 国家賠償, shorts]
   description: '治る病気なのに、一生施設に閉じ込められた。日本で本当にあった話です。
 
@@ -1813,7 +1848,7 @@
     narration: 先生にも残業代を払うべきだと思いますか？Aなら払うべき、Bなら今のままでいい。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 教員, 残業代, 給特法, shorts]
   description: '毎日遅くまで働いても、先生には残業代が出ない。これって納得できますか？
 
@@ -1878,7 +1913,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 違憲
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: その後
     narration: 同じ年に法律が改正され、両親が結婚していなくても、国籍をとれるようになりました。
     art:
@@ -1900,7 +1935,7 @@
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 最高裁, 国籍法, 違憲判決, shorts]
   description: '父親は日本人。でも両親が結婚していないと、日本国籍がとれない。そんな決まりがありました。
 
@@ -1972,7 +2007,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 逆転無罪
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: 反対の声
     narration: これで有罪なら、広告も同じじゃないか、という声が上がりました。
     art:
@@ -1995,7 +2030,7 @@
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 最高裁, コインハイブ, 逆転無罪, shorts]
   description: '自分のサイトにプログラムを置いただけで、犯罪？最後は最高裁で逆転。
 
@@ -2089,7 +2124,7 @@
     narration: あなたは、学校や職場の避難場所を知っていますか？Aなら知っている、Bなら知らない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [実話, 裁判, 最高裁, 大川小学校, 防災, 東日本大震災, shorts]
   description: '大震災の津波で、多くの子どもが犠牲になった。学校に責任はあったのか。
 
@@ -2153,7 +2188,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 違憲
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: 賠償
     narration: 国に、ひとり5000円の賠償も命じました。
     art:
@@ -2185,7 +2220,7 @@
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 最高裁, 選挙権, 違憲判決, shorts]
   description: '海外に住んでいるだけで、選挙で投票できない。これって憲法違反？
 
@@ -2276,7 +2311,7 @@
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 過労死, 働き方改革, 長時間労働, shorts]
   description: '新入社員が過労で亡くなった。会社への罰金は、たった50万円。納得できますか？
 
@@ -2351,7 +2386,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 無罪
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: 衝撃の声
     narration: 科学的な証拠でも間違うことがある、と多くの人が衝撃を受けました。
     art:
@@ -2374,7 +2409,7 @@
     narration: 取り調べは、すべて録画するべきだと思いますか？Aなら録画すべき、Bなら必要ない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 冤罪, DNA鑑定, 再審, shorts]
   description: '間違ったDNA鑑定で、17年半も刑務所に入れられた男性がいます。
 
@@ -2438,7 +2473,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 違法
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: 当然だという声
     narration: 最低限の生活を守るための制度だから当然だ、という声がありました。
     art:
@@ -2461,7 +2496,7 @@
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 最高裁, 生活保護, shorts]
   description: '国が決めた生活保護費の引き下げ。最高裁は、違法だと判断しました。
 
@@ -2522,7 +2557,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 違憲
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: 評価する声
     narration: 国民の権利を守る判決だ、と評価する声がありました。
     art:
@@ -2545,7 +2580,7 @@
     narration: 国民審査、意味があると思いますか？Aならある、Bならない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 最高裁, 国民審査, 違憲判決, shorts]
   description: '最高裁の裁判官を辞めさせるかどうかの投票。海外に住むとできなかった。
 
@@ -2591,6 +2626,7 @@
       bg: street
       cast:
       - {who: man2, expr: worried, x: 0.5, fx: ✉️}
+      recon: post_box
   - label: 損害
     narration: その間に、相手が預金を引き出してしまい、差し押さえができなくなりました。
     art:
@@ -2612,7 +2648,7 @@
       - {who: judge, expr: serious, x: 0.5}
       big: 違憲
       big_y: 1580
-      big_color: *b2id001
+      big_color: *id002
   - label: 反対の声
     narration: ミスをしても責任を取らないのはおかしい、という声がありました。
     art:
@@ -2635,7 +2671,7 @@
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
-    art: *b2id002
+    art: *id003
   tags: [納得できない判決, 実話, 裁判, 最高裁, 郵便法, 違憲判決, shorts]
   description: '郵便局のミスで大損害。でも法律で、国は賠償しないことになっていた。
 

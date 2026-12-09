@@ -312,10 +312,15 @@ class SceneAnimator:
     # --- イラストの場面
     def _illust_frame(self, i: int, env: float) -> Image.Image:
         t = i / FPS
-        img = self.bg_art.copy()
+        recon = self.art.get("recon")
+        if recon:  # 出来事を 3D で再現（人物のイラストは出さない）
+            from . import scene3d
+            img = scene3d.frame(recon, t, self.dur)
+        else:
+            img = self.bg_art.copy()
         talk = env * (1 if t < self.dur - 0.2 else 0)
-        speaker = self.art.get("speaker")
-        for k, c in enumerate(self.cast):
+        speaker = None if recon else self.art.get("speaker")
+        for k, c in enumerate([] if recon else self.cast):
             enter = 1.0 if self.idx == 0 else _ease_back((t - k * 0.12) / 0.35)
             if enter <= 0:
                 continue
@@ -337,11 +342,16 @@ class SceneAnimator:
             fx = self.fx.get(k)
             if fx is not None:
                 _paste_scaled(img, fx, cx + w * 0.38, feet - h - hop + 60 + math.sin(t * 6) * 8, enter * 0.9)
-        if self.front_art is not None:
+        if self.front_art is not None and not recon:
             img.alpha_composite(self.front_art)
         d = ImageDraw.Draw(img)
         self._header(d)
         self._label(img, t)
+        if recon:  # 本物の映像ではないことをはっきり示す
+            tf = self.f(40)
+            tw = tf.getlength("再現イメージ") + 44
+            d.rounded_rectangle([W - 60 - tw, 1700, W - 60, 1760], radius=14, fill=(0, 0, 0, 150))
+            d.text((W - 60 - tw / 2, 1730), "再現イメージ", font=tf, fill=(255, 255, 255), anchor="mm")
         if self.block:  # 字幕（上の方の吹き出し。1 文字ずつ出る）
             b = self.block
             top = 560
