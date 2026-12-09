@@ -824,3 +824,1840 @@
     #納得できない判決 #実話 #裁判 #最高裁 #再婚禁止期間 #女性差別
 
     '
+
+- title: タトゥーを彫るのに医師免許は必要？
+  header: 納得できない判決
+  subheader: '実話ファイル #10'
+  youtube_title: '【実話】タトゥーを彫ったら医師法違反？最高裁が出した答え #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: タトゥーを彫るには、医師免許が必要？そんな裁判が本当にありました。
+    art:
+      bg: street
+      big: 医師免許が必要！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man2, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💉}
+  - label: 2015年 大阪
+    narration: 2015年、大阪の彫り師の男性が、医師免許がないのにタトゥーを入れたとして、医師法違反で起訴されました。
+    art:
+      bg: street
+      cast:
+      - {who: man, expr: worried, x: 0.5, fx: 💦}
+  - label: 1審（2017年）
+    narration: 2017年、1審は、タトゥーは医療行為にあたるとして、罰金15万円の有罪にしました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 有罪
+      big_y: 1580
+  - label: 2審・最高裁
+    narration: しかし2審で逆転無罪。2020年、最高裁も、タトゥーは医療行為ではないとして、無罪が確定しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 無罪
+      big_y: 1580
+      big_color: &b2id001 [80, 200, 255]
+  - label: 「当然だ」という声
+    narration: タトゥーは文化で、医師しか彫れないのはおかしい、という声が上がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: serious, x: 0.32}
+      - {who: man2, expr: happy, x: 0.72, flip: true}
+  - label: 安全を心配する声
+    narration: 一方で、針で肌を傷つける以上、感染症などの安全対策は必要だ、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: elder_woman, expr: worried, x: 0.32, fx: 💦}
+      - {who: man, expr: serious, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: &b2id002
+      bg: home
+      speaker: 0
+      cta: true
+      cast:
+      - {who: woman, expr: happy, x: 0.28, scale: 0.85, y: 1850}
+      - {who: man, expr: happy, x: 0.72, scale: 0.85, y: 1850, flip: true}
+  tags: [納得できない判決, 実話, 裁判, 最高裁, タトゥー, 医師法, shorts]
+  description: 'タトゥーを彫るには、医師免許が必要？そんな裁判が本当にありました。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    2015年、大阪の彫り師の男性が、医師免許がないのにタトゥーを入れたとして、医師法違反で起訴されました。
+
+    2017年、1審は、タトゥーは医療行為にあたるとして、罰金15万円の有罪にしました。
+
+    しかし2審で逆転無罪。2020年、最高裁も、タトゥーは医療行為ではないとして、無罪が確定しました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #タトゥー #医師法
+
+    '
+- title: 死刑判決から58年後の無罪
+  header: 納得できない判決
+  subheader: '実話ファイル #11'
+  youtube_title: '【実話】死刑判決から58年…やり直しの裁判で無罪になった男性 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 死刑判決を受けた男性が、58年後に無罪になった。こんなことがありました。
+    art:
+      bg: net
+      big: 58年後に無罪！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 1966年 静岡県
+    narration: 1966年、静岡県で一家4人が殺害される事件が起き、元プロボクサーの男性が逮捕されました。
+    art:
+      bg: street
+      cast:
+      - {who: man2, expr: worried, x: 0.5, fx: 💦}
+  - label: 死刑確定
+    narration: 男性は無実を訴えましたが、1980年に死刑が確定しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 死刑
+      big_y: 1580
+  - label: 2014年 釈放
+    narration: 2014年、裁判のやり直しが決まり、男性は48年ぶりに釈放されました。
+    art:
+      bg: street
+      cast:
+      - {who: elder_man, expr: neutral, x: 0.5}
+  - label: 2024年 無罪
+    narration: そして2024年、やり直しの裁判で、証拠がねつ造されたとして、無罪になりました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 無罪
+      big_y: 1580
+      big_color: *b2id001
+  - label: 怒りの声
+    narration: 人生のほとんどを奪われた。なぜこんなに時間がかかったのか、という怒りの声が広がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: angry, x: 0.32, fx: 💢}
+      - {who: woman, expr: sad, x: 0.72, flip: true}
+  - label: 見直しの声
+    narration: 裁判のやり直しの仕組みを見直すべきだ、という議論も始まっています。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man2, expr: serious, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: やり直しの仕組み、変えるべき？
+    choices: [変えるべき, 今のままでいい]
+    narration: 裁判のやり直しの仕組み、変えるべきだと思いますか？Aなら変えるべき、Bなら今のままでいい。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 冤罪, 再審, 無罪, shorts]
+  description: '死刑判決を受けた男性が、58年後に無罪になった。こんなことがありました。
+
+    コメントに「A（変えるべき）」か「B（今のままでいい）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    1966年、静岡県で一家4人が殺害される事件が起き、元プロボクサーの男性が逮捕されました。
+
+    男性は無実を訴えましたが、1980年に死刑が確定しました。
+
+    2014年、裁判のやり直しが決まり、男性は48年ぶりに釈放されました。
+
+    そして2024年、やり直しの裁判で、証拠がねつ造されたとして、無罪になりました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #冤罪 #再審 #無罪
+
+    '
+- title: 音楽教室の演奏に著作権料？
+  header: 納得できない判決
+  subheader: '実話ファイル #12'
+  youtube_title: '【実話】音楽教室でも著作権料？生徒の演奏に最高裁の判断 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 音楽教室で練習するだけで、著作権料を払わないといけない？
+    art:
+      bg: school
+      big: 練習でも！？
+      big_y: 1010
+      cast:
+      - {who: child, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 🎹}
+      - {who: mother, expr: worried, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 始まり
+    narration: JASRACは、音楽教室での演奏からも、著作権の使用料を集める方針を決めました。
+    art:
+      bg: school
+      cast:
+      - {who: man2, expr: serious, x: 0.5, fx: 🎵}
+  - label: 裁判
+    narration: これに反対した音楽教室の運営会社などが、払う義務はないと訴えました。
+    art:
+      bg: school
+      cast:
+      - {who: woman, expr: angry, x: 0.5, fx: 💢}
+      speaker: 0
+  - label: 2022年 最高裁
+    narration: 2022年、最高裁は、生徒の演奏については使用料はいらない、と判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 生徒はいらない
+      big_y: 1580
+      big_color: *b2id001
+  - label: ただし
+    narration: ただし、先生の演奏については、使用料を集めることができる、としました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 先生は必要
+      big_y: 1580
+  - label: 反対の声
+    narration: 教室で練習するだけで払うのはおかしい、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: mother, expr: angry, x: 0.32, fx: 💢}
+      - {who: child, expr: sad, x: 0.72, flip: true}
+  - label: 賛成の声
+    narration: 一方で、音楽を作った人にお金が届く仕組みは大切だ、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: serious, x: 0.32}
+      - {who: woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 著作権, 音楽教室, shorts]
+  description: '音楽教室で練習するだけで、著作権料を払わないといけない？
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    JASRACは、音楽教室での演奏からも、著作権の使用料を集める方針を決めました。
+
+    これに反対した音楽教室の運営会社などが、払う義務はないと訴えました。
+
+    2022年、最高裁は、生徒の演奏については使用料はいらない、と判断しました。
+
+    ただし、先生の演奏については、使用料を集めることができる、としました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #著作権 #音楽教室
+
+    '
+- title: 強制された不妊手術
+  header: 納得できない判決
+  subheader: '実話ファイル #13'
+  youtube_title: '【実話】障害を理由に強制された不妊手術…最高裁が国に賠償命令 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 障害などを理由に、子どもを産めなくする手術が強制されていた。日本の話です。
+    art:
+      bg: net
+      big: 手術を強制！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 旧優生保護法
+    narration: 1948年から1996年まで、旧優生保護法のもとで、障害などを理由に不妊手術が行われていました。
+    art:
+      bg: hospital
+      cast:
+      - {who: elder_woman, expr: sad, x: 0.5}
+  - label: 被害
+    narration: 本人の同意がないまま手術を受けた人は、約2万5000人にのぼるとされています。
+    art:
+      bg: hospital
+      cast:
+      - {who: elder_man, expr: sad, x: 0.5}
+  - label: 2024年 最高裁
+    narration: 2024年、最高裁は、この法律は憲法違反だったとして、国に賠償を命じました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 違憲
+      big_y: 1580
+      big_color: *b2id001
+  - label: 時間の壁
+    narration: 時間がたったので賠償しなくてよい、という国の主張も退けました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+  - label: 重い問題
+    narration: 国が差別を進めていた、重い問題だ、という声が上がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: sad, x: 0.32}
+      - {who: man2, expr: serious, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: 国の対応、十分だと思う？
+    choices: [十分, 足りない]
+    narration: 国の対応、十分だと思いますか？Aなら十分、Bなら足りない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 旧優生保護法, 障害者差別, shorts]
+  description: '障害などを理由に、子どもを産めなくする手術が強制されていた。日本の話です。
+
+    コメントに「A（十分）」か「B（足りない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    1948年から1996年まで、旧優生保護法のもとで、障害などを理由に不妊手術が行われていました。
+
+    本人の同意がないまま手術を受けた人は、約2万5000人にのぼるとされています。
+
+    2024年、最高裁は、この法律は憲法違反だったとして、国に賠償を命じました。
+
+    時間がたったので賠償しなくてよい、という国の主張も退けました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #旧優生保護法 #障害者差別
+
+    '
+- title: 痴漢で有罪、最高裁で逆転無罪
+  header: 納得できない判決
+  subheader: '実話ファイル #14'
+  youtube_title: '【実話】電車で痴漢と言われ有罪に…最高裁で逆転無罪 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 電車で痴漢だと言われ、1審も2審も有罪。でも最高裁で、まさかの逆転。
+    art:
+      bg: railway
+      big: 逆転無罪！？
+      big_y: 1010
+      cast:
+      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 2006年 東京
+    narration: 2006年、東京の電車の中で痴漢をしたとして、大学教授の男性が逮捕されました。男性は無実を訴えました。
+    art:
+      bg: railway
+      cast:
+      - {who: man, expr: worried, x: 0.5, fx: 💦}
+  - label: 1審・2審
+    narration: 1審と2審は、被害を訴えた女性の証言を信じて、有罪にしました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 有罪
+      big_y: 1580
+  - label: 2009年 最高裁
+    narration: しかし2009年、最高裁は、証言だけで有罪にするには慎重さが必要だとして、逆転無罪にしました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 逆転無罪
+      big_y: 1580
+      big_color: *b2id001
+  - label: 冤罪が怖い
+    narration: 男性は痴漢と言われたら終わり。冤罪が怖い、という声が多く上がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: angry, x: 0.32, fx: 💢}
+      - {who: man2, expr: worried, x: 0.72, flip: true, fx: 💦}
+  - label: 被害者の立場
+    narration: 一方で、痴漢は証拠が残りにくく、被害者が泣き寝入りしかねない、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: sad, x: 0.32}
+      - {who: mother, expr: serious, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この逆転無罪、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 痴漢冤罪, 逆転無罪, shorts]
+  description: '電車で痴漢だと言われ、1審も2審も有罪。でも最高裁で、まさかの逆転。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    2006年、東京の電車の中で痴漢をしたとして、大学教授の男性が逮捕されました。男性は無実を訴えました。
+
+    1審と2審は、被害を訴えた女性の証言を信じて、有罪にしました。
+
+    しかし2009年、最高裁は、証言だけで有罪にするには慎重さが必要だとして、逆転無罪にしました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #痴漢冤罪 #逆転無罪
+
+    '
+- title: 茶色い髪を黒く染めろ
+  header: 納得できない判決
+  subheader: '実話ファイル #15'
+  youtube_title: '【実話】茶色い髪を黒く染めろと指導…学校に行けなくなった生徒の裁判 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 生まれつき茶色い髪を、黒く染めろと何度も言われた。これって許される？
+    art:
+      bg: school
+      big: 黒く染めろ！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: mother, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
+  - label: 大阪府立高校
+    narration: 大阪府立高校の女子生徒が、生まれつきだと訴える茶色い髪を、黒く染めるよう繰り返し指導され、学校に行けなくなりました。
+    art:
+      bg: school
+      cast:
+      - {who: woman, expr: sad, x: 0.5}
+  - label: 裁判
+    narration: 生徒は、指導で心が傷ついたとして、府に賠償を求めて訴えました。
+    art:
+      bg: home
+      cast:
+      - {who: woman, expr: serious, x: 0.5}
+      speaker: 0
+  - label: 2021年 大阪地裁
+    narration: 2021年、大阪地裁は、髪の指導そのものは違法ではない、と判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 違法ではない
+      big_y: 1580
+  - label: ただし
+    narration: ただし、名簿から名前を消した対応などは違法だとして、府に33万円の賠償を命じました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 33万円
+      big_y: 1580
+  - label: 反対の声
+    narration: 生まれつきの髪を染めさせる校則はおかしい、という声が広がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: mother, expr: angry, x: 0.32, fx: 💢}
+      - {who: woman, expr: sad, x: 0.72, flip: true}
+  - label: ルールを重視する声
+    narration: 一方で、学校には一律のルールが必要だ、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: serious, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: 髪の色の校則、必要？
+    choices: [必要, いらない]
+    narration: 髪の色の校則、必要だと思いますか？Aなら必要、Bならいらない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 校則, 黒染め, ブラック校則, shorts]
+  description: '生まれつき茶色い髪を、黒く染めろと何度も言われた。これって許される？
+
+    コメントに「A（必要）」か「B（いらない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    大阪府立高校の女子生徒が、生まれつきだと訴える茶色い髪を、黒く染めるよう繰り返し指導され、学校に行けなくなりました。
+
+    生徒は、指導で心が傷ついたとして、府に賠償を求めて訴えました。
+
+    2021年、大阪地裁は、髪の指導そのものは違法ではない、と判断しました。
+
+    ただし、名簿から名前を消した対応などは違法だとして、府に33万円の賠償を命じました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #校則 #黒染め #ブラック校則
+
+    '
+- title: 同性どうしの結婚は認められない？
+  header: 納得できない判決
+  subheader: '実話ファイル #16'
+  youtube_title: '【実話】同性どうしは結婚できない…これって憲法違反？ #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 同性どうしのカップルは、日本では結婚できない。これって憲法違反？
+    art:
+      bg: home
+      big: 結婚できない！？
+      big_y: 1010
+      cast:
+      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man2, expr: worried, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 日本の法律
+    narration: 日本の法律では、結婚できるのは、男性と女性の組み合わせだけです。
+    art:
+      bg: home
+      cast:
+      - {who: man, expr: neutral, x: 0.3}
+      - {who: man2, expr: neutral, x: 0.72, flip: true}
+  - label: 裁判
+    narration: 同性のカップルたちが、結婚を認めないのは差別で、憲法違反だと国を訴えました。
+    art:
+      bg: net
+      cast:
+      - {who: woman, expr: serious, x: 0.3}
+      - {who: mother, expr: serious, x: 0.72, flip: true}
+      speaker: 0
+  - label: 2021年 札幌地裁
+    narration: 2021年、札幌地裁は、同性婚を認めないのは法の下の平等に反し、憲法違反だと初めて判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 違憲
+      big_y: 1580
+      big_color: *b2id001
+  - label: その後
+    narration: その後、各地の高裁でも、憲法違反だとする判断が相次いでいます。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+  - label: 認めるべきという声
+    narration: 愛する人と家族になれないのは差別だ、という声があります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: sad, x: 0.32}
+      - {who: man2, expr: sad, x: 0.72, flip: true}
+  - label: 慎重な声
+    narration: 一方で、結婚の制度は国会で議論して決めるべきだ、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: elder_woman, expr: serious, x: 0.32}
+      - {who: man, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: 同性婚、認めるべき？
+    choices: [認めるべき, 慎重に考えるべき]
+    narration: あなたは同性婚を認めるべきだと思いますか？Aなら認めるべき、Bなら慎重に考えるべき。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 同性婚, 違憲判決, 多様性, shorts]
+  description: '同性どうしのカップルは、日本では結婚できない。これって憲法違反？
+
+    コメントに「A（認めるべき）」か「B（慎重に考えるべき）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    日本の法律では、結婚できるのは、男性と女性の組み合わせだけです。
+
+    同性のカップルたちが、結婚を認めないのは差別で、憲法違反だと国を訴えました。
+
+    2021年、札幌地裁は、同性婚を認めないのは法の下の平等に反し、憲法違反だと初めて判断しました。
+
+    その後、各地の高裁でも、憲法違反だとする判断が相次いでいます。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #同性婚 #違憲判決 #多様性
+
+    '
+- title: ソフトを作っただけで逮捕
+  header: 納得できない判決
+  subheader: '実話ファイル #17'
+  youtube_title: '【実話】ソフトを作っただけで逮捕…ウィニー開発者の裁判 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 便利なソフトを作っただけで、逮捕された。そんなことがありました。
+    art:
+      bg: home
+      big: 作っただけで逮捕！？
+      big_y: 1010
+      cast:
+      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 💻}
+      - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: ❗}
+  - label: 2004年
+    narration: 2004年、ファイル共有ソフト、ウィニーを開発した男性が、著作権法違反を手助けしたとして逮捕されました。
+    art:
+      bg: home
+      cast:
+      - {who: man, expr: worried, x: 0.5, fx: 💻}
+  - label: 理由
+    narration: ソフトを使った人たちが、映画や音楽を勝手にネットに流していたためです。
+    art:
+      bg: net
+      cast:
+      - {who: man2, expr: neutral, x: 0.5}
+  - label: 1審（2006年）
+    narration: 2006年、1審は、罰金150万円の有罪にしました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 有罪
+      big_y: 1580
+  - label: 2審・最高裁
+    narration: しかし2審で逆転無罪。2011年、最高裁も無罪を認めました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 無罪
+      big_y: 1580
+      big_color: *b2id001
+  - label: 技術者の声
+    narration: 技術を作った人が罪になるなら、誰も新しいものを作れない、という声が上がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: angry, x: 0.32, fx: 💢}
+      - {who: man2, expr: worried, x: 0.72, flip: true}
+  - label: 責任を問う声
+    narration: 一方で、悪用されると分かっていたなら責任がある、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: serious, x: 0.32}
+      - {who: elder_man, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この無罪、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 最高裁, ウィニー, 著作権, shorts]
+  description: '便利なソフトを作っただけで、逮捕された。そんなことがありました。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    2004年、ファイル共有ソフト、ウィニーを開発した男性が、著作権法違反を手助けしたとして逮捕されました。
+
+    ソフトを使った人たちが、映画や音楽を勝手にネットに流していたためです。
+
+    2006年、1審は、罰金150万円の有罪にしました。
+
+    しかし2審で逆転無罪。2011年、最高裁も無罪を認めました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #ウィニー #著作権
+
+    '
+- title: 違憲なのに選挙はやり直さない
+  header: 納得できない判決
+  subheader: '実話ファイル #18'
+  youtube_title: '【実話】選挙は憲法違反…でもやり直さない？一票の格差の判決 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 選挙は憲法違反。でも、やり直しはしない。そんな判決がありました。
+    art:
+      bg: net
+      big: 違憲なのに！？
+      big_y: 1010
+      cast:
+      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 一票の格差
+    narration: 住んでいる場所によって、一票の重さが違う。これを、一票の格差と言います。
+    art:
+      bg: street
+      cast:
+      - {who: woman, expr: worried, x: 0.5, fx: ❓}
+  - label: 約5倍
+    narration: 1972年の衆議院選挙では、この差が最大でおよそ5倍に広がっていました。
+    art:
+      bg: street
+      cast:
+      - {who: man, expr: shock, x: 0.5, fx: ❗}
+  - label: 1976年 最高裁
+    narration: 1976年、最高裁は、この選挙は憲法違反だと判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 違憲
+      big_y: 1580
+      big_color: *b2id001
+  - label: でも
+    narration: ところが、選挙をやり直すと混乱が大きいとして、選挙を無効にはしませんでした。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 選挙は有効
+      big_y: 1580
+  - label: 反対の声
+    narration: 憲法違反なのにそのままなのはおかしい、という声があります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: angry, x: 0.32, fx: 💢}
+      - {who: woman, expr: worried, x: 0.72, flip: true}
+  - label: 理解する声
+    narration: 一方で、選挙を無効にすると国会が止まってしまう、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man2, expr: serious, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 一票の格差, 選挙, shorts]
+  description: '選挙は憲法違反。でも、やり直しはしない。そんな判決がありました。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    住んでいる場所によって、一票の重さが違う。これを、一票の格差と言います。
+
+    1972年の衆議院選挙では、この差が最大でおよそ5倍に広がっていました。
+
+    1976年、最高裁は、この選挙は憲法違反だと判断しました。
+
+    ところが、選挙をやり直すと混乱が大きいとして、選挙を無効にはしませんでした。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #一票の格差 #選挙
+
+    '
+- title: 病気を理由に一生隔離
+  header: 納得できない判決
+  subheader: '実話ファイル #19'
+  youtube_title: '【実話】病気を理由に一生隔離…国の責任を認めた判決 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 治る病気なのに、一生施設に閉じ込められた。日本で本当にあった話です。
+    art:
+      bg: net
+      big: 一生隔離！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 隔離
+    narration: ハンセン病の患者は、法律によって療養所に隔離され、家族とも引き離されてきました。
+    art:
+      bg: hospital
+      cast:
+      - {who: elder_man, expr: sad, x: 0.5}
+  - label: 続いた隔離
+    narration: 治療法が見つかった後も隔離は続き、法律がなくなったのは1996年でした。
+    art:
+      bg: hospital
+      cast:
+      - {who: elder_woman, expr: sad, x: 0.5}
+  - label: 2001年 熊本地裁
+    narration: 2001年、熊本地裁は、隔離を続けた国の責任を認め、賠償を命じました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 国の責任
+      big_y: 1580
+  - label: 確定
+    narration: 国は控訴せず、この判決が確定しました。
+    art:
+      bg: net
+      cast:
+      - {who: elder_man, expr: neutral, x: 0.3}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: 反省の声
+    narration: 病気への誤解が、長いあいだ差別を生んできた、という反省の声が広がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: sad, x: 0.32}
+      - {who: man2, expr: serious, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: 差別は今も残っている？
+    choices: [残っている, なくなった]
+    narration: こうした差別は、今も残っていると思いますか？Aなら残っている、Bならなくなった。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, ハンセン病, 差別, 国家賠償, shorts]
+  description: '治る病気なのに、一生施設に閉じ込められた。日本で本当にあった話です。
+
+    コメントに「A（残っている）」か「B（なくなった）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    ハンセン病の患者は、法律によって療養所に隔離され、家族とも引き離されてきました。
+
+    治療法が見つかった後も隔離は続き、法律がなくなったのは1996年でした。
+
+    2001年、熊本地裁は、隔離を続けた国の責任を認め、賠償を命じました。
+
+    国は控訴せず、この判決が確定しました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #ハンセン病 #差別 #国家賠償
+
+    '
+- title: 先生には残業代が出ない？
+  header: 納得できない判決
+  subheader: '実話ファイル #20'
+  youtube_title: '【実話】先生には残業代が出ない…これって納得できる？ #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 毎日遅くまで働いても、先生には残業代が出ない。これって納得できますか？
+    art:
+      bg: school
+      big: 残業代ゼロ！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man2, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
+  - label: 給特法
+    narration: 公立学校の先生には、給特法という法律で、残業代のかわりに給料の4%が上乗せされるだけです。
+    art:
+      bg: school
+      cast:
+      - {who: man, expr: worried, x: 0.5, fx: 💦}
+  - label: 裁判
+    narration: 埼玉県の小学校のベテランの先生が、残業代を払うよう県を訴えました。
+    art:
+      bg: school
+      cast:
+      - {who: elder_man, expr: serious, x: 0.5}
+      speaker: 0
+  - label: 2021年 さいたま地裁
+    narration: 2021年、さいたま地裁は、訴えを退けました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 請求棄却
+      big_y: 1580
+  - label: 異例の意見
+    narration: ただ判決は、この法律はもう実態に合っていない、と異例の意見を付けました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+  - label: 怒りの声
+    narration: 先生のなり手が減っているのは、働き方のせいだ、という声が上がっています。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: angry, x: 0.32, fx: 💢}
+      - {who: man2, expr: worried, x: 0.72, flip: true}
+  - label: 別の意見
+    narration: 一方で、先生の仕事は時間で測りにくい、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: serious, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: 先生にも残業代、払うべき？
+    choices: [払うべき, 今のままでいい]
+    narration: 先生にも残業代を払うべきだと思いますか？Aなら払うべき、Bなら今のままでいい。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 教員, 残業代, 給特法, shorts]
+  description: '毎日遅くまで働いても、先生には残業代が出ない。これって納得できますか？
+
+    コメントに「A（払うべき）」か「B（今のままでいい）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    公立学校の先生には、給特法という法律で、残業代のかわりに給料の4%が上乗せされるだけです。
+
+    埼玉県の小学校のベテランの先生が、残業代を払うよう県を訴えました。
+
+    2021年、さいたま地裁は、訴えを退けました。
+
+    ただ判決は、この法律はもう実態に合っていない、と異例の意見を付けました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #教員 #残業代 #給特法
+
+    '
+- title: 両親が結婚していないと日本国籍がとれない？
+  header: 納得できない判決
+  subheader: '実話ファイル #21'
+  youtube_title: '【実話】両親が結婚していないと日本国籍がとれない…最高裁が違憲判断 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 父親は日本人。でも両親が結婚していないと、日本国籍がとれない。そんな決まりがありました。
+    art:
+      bg: home
+      big: 国籍がとれない！？
+      big_y: 1010
+      cast:
+      - {who: mother, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: child, expr: sad, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💧}
+  - label: かつての国籍法
+    narration: 日本人の父と外国人の母の子で、生まれた後に父に認知された子どもは、両親が結婚しないと日本国籍がとれませんでした。
+    art:
+      bg: home
+      cast:
+      - {who: mother, expr: worried, x: 0.3}
+      - {who: child, expr: sad, x: 0.72, flip: true, scale: 0.85}
+  - label: 裁判
+    narration: 日本で生まれ育った子どもたちが、この決まりは差別だと訴えました。
+    art:
+      bg: school
+      cast:
+      - {who: child, expr: serious, x: 0.5, scale: 0.85}
+      speaker: 0
+  - label: 2008年 最高裁
+    narration: 2008年、最高裁は、両親が結婚しているかどうかで差をつけるのは憲法違反だと判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 違憲
+      big_y: 1580
+      big_color: *b2id001
+  - label: その後
+    narration: 同じ年に法律が改正され、両親が結婚していなくても、国籍をとれるようになりました。
+    art:
+      bg: home
+      cast:
+      - {who: mother, expr: happy, x: 0.3}
+      - {who: child, expr: happy, x: 0.72, flip: true, scale: 0.85}
+  - label: 当然だという声
+    narration: 子どもは生まれを選べない。当然の判決だ、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: serious, x: 0.32}
+      - {who: man2, expr: happy, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 国籍法, 違憲判決, shorts]
+  description: '父親は日本人。でも両親が結婚していないと、日本国籍がとれない。そんな決まりがありました。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    日本人の父と外国人の母の子で、生まれた後に父に認知された子どもは、両親が結婚しないと日本国籍がとれませんでした。
+
+    日本で生まれ育った子どもたちが、この決まりは差別だと訴えました。
+
+    2008年、最高裁は、両親が結婚しているかどうかで差をつけるのは憲法違反だと判断しました。
+
+    同じ年に法律が改正され、両親が結婚していなくても、国籍をとれるようになりました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #国籍法 #違憲判決
+
+    '
+- title: サイトに置いたプログラムで逮捕
+  header: 納得できない判決
+  subheader: '実話ファイル #22'
+  youtube_title: '【実話】サイトに置いたプログラムで有罪？最高裁で逆転無罪 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 自分のサイトにプログラムを置いただけで、犯罪？最後は最高裁で逆転。
+    art:
+      bg: home
+      big: 置いただけで犯罪！？
+      big_y: 1010
+      cast:
+      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 💻}
+      - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: ❗}
+  - label: 始まり
+    narration: ウェブデザイナーの男性が、見た人のパソコンで仮想通貨を作るプログラムを、自分のサイトに置きました。
+    art:
+      bg: home
+      cast:
+      - {who: man, expr: neutral, x: 0.5, fx: 💻}
+  - label: 罪に問われる
+    narration: 警察は、見た人に無断でパソコンを使わせたとして、男性を罪に問いました。
+    art:
+      bg: net
+      cast:
+      - {who: man2, expr: serious, x: 0.5}
+  - label: 1審・2審
+    narration: 1審は無罪。しかし2審は、罰金10万円の逆転有罪にしました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 逆転有罪
+      big_y: 1580
+  - label: 2022年 最高裁
+    narration: 2022年、最高裁は、社会的に許されないとまでは言えないとして、逆転無罪にしました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 逆転無罪
+      big_y: 1580
+      big_color: *b2id001
+  - label: 反対の声
+    narration: これで有罪なら、広告も同じじゃないか、という声が上がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: angry, x: 0.32, fx: 💢}
+      - {who: man2, expr: worried, x: 0.72, flip: true}
+  - label: 不安の声
+    narration: 一方で、知らないうちにパソコンを使われるのは気持ち悪い、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: worried, x: 0.32, fx: 💦}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この逆転無罪、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 最高裁, コインハイブ, 逆転無罪, shorts]
+  description: '自分のサイトにプログラムを置いただけで、犯罪？最後は最高裁で逆転。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    ウェブデザイナーの男性が、見た人のパソコンで仮想通貨を作るプログラムを、自分のサイトに置きました。
+
+    警察は、見た人に無断でパソコンを使わせたとして、男性を罪に問いました。
+
+    1審は無罪。しかし2審は、罰金10万円の逆転有罪にしました。
+
+    2022年、最高裁は、社会的に許されないとまでは言えないとして、逆転無罪にしました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #コインハイブ #逆転無罪
+
+    '
+- title: 津波で犠牲、学校の責任は？
+  header: 実話ファイル
+  subheader: '実話ファイル #23'
+  youtube_title: '【実話】津波で74人の児童が犠牲…学校の責任を認めた判決 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 大震災の津波で、多くの子どもが犠牲になった。学校に責任はあったのか。
+    art:
+      bg: school
+      big: 学校の責任は？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: sad, x: 0.25, scale: 0.9, y: 1830, fx: ''}
+      - {who: man, expr: sad, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: ''}
+  - label: 2011年 石巻市
+    narration: 2011年の東日本大震災で、宮城県石巻市の大川小学校では、津波で児童74人が犠牲になりました。
+    art:
+      bg: school
+      cast:
+      - {who: man2, expr: sad, x: 0.5}
+  - label: 裁判
+    narration: 地震のあと、子どもたちは校庭で約50分待機していました。遺族は、市と県を訴えました。
+    art:
+      bg: school
+      cast:
+      - {who: woman, expr: sad, x: 0.5}
+  - label: 2018年 2審
+    narration: 2018年、2審は、学校が事前に避難場所などを決めていなかったとして、責任を認めました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 学校の責任
+      big_y: 1580
+  - label: 2019年 最高裁
+    narration: 2019年、最高裁でこの判決が確定し、市と県に約14億円の賠償が命じられました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 約14億円
+      big_y: 1580
+  - label: 見直しの声
+    narration: 学校の防災を見直すきっかけになった判決だ、という声があります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man2, expr: serious, x: 0.32}
+      - {who: woman, expr: sad, x: 0.72, flip: true}
+  - label: 別の意見
+    narration: 一方で、想定を超える津波で、先生たちに責任を負わせるのは酷だ、という意見もありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: worried, x: 0.32}
+      - {who: elder_woman, expr: sad, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: 避難場所、知ってる？
+    choices: [知っている, 知らない]
+    narration: あなたは、学校や職場の避難場所を知っていますか？Aなら知っている、Bなら知らない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [実話, 裁判, 最高裁, 大川小学校, 防災, 東日本大震災, shorts]
+  description: '大震災の津波で、多くの子どもが犠牲になった。学校に責任はあったのか。
+
+    コメントに「A（知っている）」か「B（知らない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    2011年の東日本大震災で、宮城県石巻市の大川小学校では、津波で児童74人が犠牲になりました。
+
+    地震のあと、子どもたちは校庭で約50分待機していました。遺族は、市と県を訴えました。
+
+    2018年、2審は、学校が事前に避難場所などを決めていなかったとして、責任を認めました。
+
+    2019年、最高裁でこの判決が確定し、市と県に約14億円の賠償が命じられました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #実話 #裁判 #最高裁 #大川小学校 #防災 #東日本大震災
+
+    '
+- title: 海外に住むと選挙で投票できない？
+  header: 納得できない判決
+  subheader: '実話ファイル #24'
+  youtube_title: '【実話】海外に住む日本人は投票できない…最高裁が違憲判断 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 海外に住んでいるだけで、選挙で投票できない。これって憲法違反？
+    art:
+      bg: net
+      big: 投票できない！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: かつての制度
+    narration: かつて海外に住む日本人は、国政選挙で投票できず、その後も比例代表にしか投票できませんでした。
+    art:
+      bg: net
+      cast:
+      - {who: woman, expr: worried, x: 0.5, fx: ❓}
+  - label: 裁判
+    narration: 海外に住む日本人たちが、選挙権を奪うのは憲法違反だと訴えました。
+    art:
+      bg: net
+      cast:
+      - {who: man, expr: serious, x: 0.5}
+      speaker: 0
+  - label: 2005年 最高裁
+    narration: 2005年、最高裁は、選挙区で投票できないのは憲法違反だと判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 違憲
+      big_y: 1580
+      big_color: *b2id001
+  - label: 賠償
+    narration: 国に、ひとり5000円の賠償も命じました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 5000円
+      big_y: 1580
+  - label: 反対の声
+    narration: 住む場所で選挙権が奪われるのはおかしい、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: angry, x: 0.32, fx: 💢}
+      - {who: man2, expr: serious, x: 0.72, flip: true}
+  - label: 課題
+    narration: 一方で、海外での投票は手続きが大変で、費用もかかる、という課題もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: worried, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 選挙権, 違憲判決, shorts]
+  description: '海外に住んでいるだけで、選挙で投票できない。これって憲法違反？
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    かつて海外に住む日本人は、国政選挙で投票できず、その後も比例代表にしか投票できませんでした。
+
+    海外に住む日本人たちが、選挙権を奪うのは憲法違反だと訴えました。
+
+    2005年、最高裁は、選挙区で投票できないのは憲法違反だと判断しました。
+
+    国に、ひとり5000円の賠償も命じました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #選挙権 #違憲判決
+
+    '
+- title: 過労死で罰金50万円
+  header: 納得できない判決
+  subheader: '実話ファイル #25'
+  youtube_title: '【実話】新入社員が過労で亡くなり…会社への罰金は50万円 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 新入社員が過労で亡くなった。会社への罰金は、たった50万円。納得できますか？
+    art:
+      bg: net
+      big: 罰金50万円！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
+  - label: 2015年
+    narration: 2015年、大手広告会社の新入社員の女性が、長時間労働のすえに、自ら命を絶ちました。
+    art:
+      bg: net
+      cast:
+      - {who: mother, expr: sad, x: 0.5}
+  - label: 起訴
+    narration: 国は過労による労災と認め、会社は違法な長時間労働をさせたとして起訴されました。
+    art:
+      bg: net
+      cast:
+      - {who: man2, expr: serious, x: 0.5}
+  - label: 2017年 判決
+    narration: 2017年、裁判所は、会社に罰金50万円を言い渡しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 罰金50万円
+      big_y: 1580
+  - label: 怒りの声
+    narration: 人が亡くなっているのに安すぎる、という怒りの声が広がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: angry, x: 0.32, fx: 💢}
+      - {who: man, expr: angry, x: 0.72, flip: true}
+  - label: 法律の問題
+    narration: 法律で決められた罰金の上限が低すぎる、と見直しを求める声も上がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man2, expr: serious, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: その後
+    narration: この事件もきっかけとなり、働き方改革で、残業時間に上限が設けられました。
+    art:
+      bg: home
+      cast:
+      - {who: woman, expr: neutral, x: 0.5}
+  - label: あなたはどう思う？
+    text: この罰金、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 過労死, 働き方改革, 長時間労働, shorts]
+  description: '新入社員が過労で亡くなった。会社への罰金は、たった50万円。納得できますか？
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    2015年、大手広告会社の新入社員の女性が、長時間労働のすえに、自ら命を絶ちました。
+
+    国は過労による労災と認め、会社は違法な長時間労働をさせたとして起訴されました。
+
+    2017年、裁判所は、会社に罰金50万円を言い渡しました。
+
+    この事件もきっかけとなり、働き方改革で、残業時間に上限が設けられました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    つらい気持ちを抱えている方は、こころの健康相談統一ダイヤル（0570-064-556）などに相談できます。
+
+
+    #納得できない判決 #実話 #裁判 #過労死 #働き方改革 #長時間労働
+
+    '
+- title: DNA鑑定の誤りで17年半
+  header: 納得できない判決
+  subheader: '実話ファイル #26'
+  youtube_title: '【実話】DNA鑑定の誤りで17年半…やり直しの裁判で無罪になった男性 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 間違ったDNA鑑定で、17年半も刑務所に入れられた男性がいます。
+    art:
+      bg: net
+      big: 17年半！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 1990年 栃木県
+    narration: 1990年、栃木県足利市で、幼い女の子が殺害される事件が起き、男性が逮捕されました。
+    art:
+      bg: street
+      cast:
+      - {who: man2, expr: worried, x: 0.5, fx: 💦}
+  - label: 無期懲役
+    narration: 当時のDNA鑑定などが決め手となり、男性は無期懲役になりました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 無期懲役
+      big_y: 1580
+  - label: 2009年 釈放
+    narration: 2009年、新しい方法で鑑定し直すと、DNAが一致しないことが分かり、男性は釈放されました。
+    art:
+      bg: hospital
+      cast:
+      - {who: man, expr: shock, x: 0.5, fx: ❗}
+  - label: 2010年 無罪
+    narration: 2010年、やり直しの裁判で、男性は無罪になりました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 無罪
+      big_y: 1580
+      big_color: *b2id001
+  - label: 衝撃の声
+    narration: 科学的な証拠でも間違うことがある、と多くの人が衝撃を受けました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: shock, x: 0.32, fx: ❗}
+      - {who: man, expr: worried, x: 0.72, flip: true}
+  - label: 見直しの声
+    narration: うその自白を生む取り調べを見直すべきだ、という声も上がり、取り調べの録画が進みました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man2, expr: serious, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: 取り調べ、すべて録画すべき？
+    choices: [録画すべき, 必要ない]
+    narration: 取り調べは、すべて録画するべきだと思いますか？Aなら録画すべき、Bなら必要ない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 冤罪, DNA鑑定, 再審, shorts]
+  description: '間違ったDNA鑑定で、17年半も刑務所に入れられた男性がいます。
+
+    コメントに「A（録画すべき）」か「B（必要ない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    1990年、栃木県足利市で、幼い女の子が殺害される事件が起き、男性が逮捕されました。
+
+    当時のDNA鑑定などが決め手となり、男性は無期懲役になりました。
+
+    2009年、新しい方法で鑑定し直すと、DNAが一致しないことが分かり、男性は釈放されました。
+
+    2010年、やり直しの裁判で、男性は無罪になりました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #冤罪 #DNA鑑定 #再審
+
+    '
+- title: 生活保護の引き下げは違法？
+  header: 納得できない判決
+  subheader: '実話ファイル #27'
+  youtube_title: '【実話】生活保護費の引き下げは違法…最高裁の判断 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 国が決めた生活保護費の引き下げ。最高裁は、違法だと判断しました。
+    art:
+      bg: home
+      big: 引き下げは違法！？
+      big_y: 1010
+      cast:
+      - {who: elder_woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 引き下げ
+    narration: 国は2013年から、物価の下落などを理由に、生活保護費を最大10%引き下げました。
+    art:
+      bg: home
+      cast:
+      - {who: elder_woman, expr: worried, x: 0.5, fx: 💦}
+  - label: 裁判
+    narration: 生活が苦しくなった受給者たちが、全国で引き下げの取り消しを求めて訴えました。
+    art:
+      bg: net
+      cast:
+      - {who: elder_man, expr: serious, x: 0.5}
+      speaker: 0
+  - label: 2025年 最高裁
+    narration: 2025年、最高裁は、引き下げを決めた進め方に誤りがあったとして、違法と判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 違法
+      big_y: 1580
+      big_color: *b2id001
+  - label: 当然だという声
+    narration: 最低限の生活を守るための制度だから当然だ、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: serious, x: 0.32}
+      - {who: elder_woman, expr: sad, x: 0.72, flip: true}
+  - label: 別の意見
+    narration: 一方で、税金で支える制度だから、見直しも必要だ、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: serious, x: 0.32}
+      - {who: man2, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 生活保護, shorts]
+  description: '国が決めた生活保護費の引き下げ。最高裁は、違法だと判断しました。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    国は2013年から、物価の下落などを理由に、生活保護費を最大10%引き下げました。
+
+    生活が苦しくなった受給者たちが、全国で引き下げの取り消しを求めて訴えました。
+
+    2025年、最高裁は、引き下げを決めた進め方に誤りがあったとして、違法と判断しました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #生活保護 #shorts
+
+    '
+- title: 海外に住むと国民審査ができない？
+  header: 納得できない判決
+  subheader: '実話ファイル #28'
+  youtube_title: '【実話】海外に住むと最高裁裁判官の国民審査ができない…違憲判決 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 最高裁の裁判官を辞めさせるかどうかの投票。海外に住むとできなかった。
+    art:
+      bg: net
+      big: 投票できない！？
+      big_y: 1010
+      cast:
+      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
+      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+  - label: 国民審査
+    narration: 選挙のときに、最高裁の裁判官を辞めさせるかどうかを国民が決める、国民審査があります。
+    art:
+      bg: courtroom
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+  - label: 海外では
+    narration: ところが、海外に住む日本人は、この国民審査に投票できませんでした。
+    art:
+      bg: net
+      cast:
+      - {who: woman, expr: worried, x: 0.5, fx: ❓}
+  - label: 2022年 最高裁
+    narration: 2022年、最高裁は、海外に住む人が投票できないのは憲法違反だと判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 違憲
+      big_y: 1580
+      big_color: *b2id001
+  - label: 評価する声
+    narration: 国民の権利を守る判決だ、と評価する声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: woman, expr: happy, x: 0.32}
+      - {who: man2, expr: serious, x: 0.72, flip: true}
+  - label: 別の意見
+    narration: 一方で、国民審査で辞めさせられた裁判官は一人もおらず、形だけの仕組みだ、という意見もあります。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: worried, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: 国民審査、意味があると思う？
+    choices: [ある, ない]
+    narration: 国民審査、意味があると思いますか？Aならある、Bならない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 国民審査, 違憲判決, shorts]
+  description: '最高裁の裁判官を辞めさせるかどうかの投票。海外に住むとできなかった。
+
+    コメントに「A（ある）」か「B（ない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    選挙のときに、最高裁の裁判官を辞めさせるかどうかを国民が決める、国民審査があります。
+
+    ところが、海外に住む日本人は、この国民審査に投票できませんでした。
+
+    2022年、最高裁は、海外に住む人が投票できないのは憲法違反だと判断しました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #国民審査 #違憲判決
+
+    '
+- title: 郵便局のミスでも国は賠償しない？
+  header: 納得できない判決
+  subheader: '実話ファイル #29'
+  youtube_title: '【実話】郵便局のミスで損害…でも国は賠償しない？最高裁が違憲判断 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 郵便局のミスで大損害。でも法律で、国は賠償しないことになっていた。
+    art:
+      bg: street
+      big: 賠償しない！？
+      big_y: 1010
+      cast:
+      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 📮}
+      - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: ❗}
+  - label: ミス
+    narration: 裁判所からの大切な郵便を、郵便局員が誤って私書箱に入れたため、届くのが遅れました。
+    art:
+      bg: street
+      cast:
+      - {who: man2, expr: worried, x: 0.5, fx: ✉️}
+  - label: 損害
+    narration: その間に、相手が預金を引き出してしまい、差し押さえができなくなりました。
+    art:
+      bg: home
+      cast:
+      - {who: man, expr: shock, x: 0.5, fx: 💦}
+  - label: 当時の郵便法
+    narration: ところが当時の郵便法では、こうしたミスでも、国が賠償する責任は限られていました。
+    art:
+      bg: net
+      cast:
+      - {who: man, expr: angry, x: 0.5, fx: 💢}
+  - label: 2002年 最高裁
+    narration: 2002年、最高裁は、この郵便法の決まりは憲法違反だと判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - {who: judge, expr: serious, x: 0.5}
+      big: 違憲
+      big_y: 1580
+      big_color: *b2id001
+  - label: 反対の声
+    narration: ミスをしても責任を取らないのはおかしい、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man, expr: angry, x: 0.32, fx: 💢}
+      - {who: woman, expr: worried, x: 0.72, flip: true}
+  - label: 決まりの理由
+    narration: 一方で、郵便を安く届けるには、賠償に限度が必要だ、という考えもありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - {who: man2, expr: serious, x: 0.32}
+      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: [納得できる, 納得できない]
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *b2id002
+  tags: [納得できない判決, 実話, 裁判, 最高裁, 郵便法, 違憲判決, shorts]
+  description: '郵便局のミスで大損害。でも法律で、国は賠償しないことになっていた。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    裁判所からの大切な郵便を、郵便局員が誤って私書箱に入れたため、届くのが遅れました。
+
+    その間に、相手が預金を引き出してしまい、差し押さえができなくなりました。
+
+    ところが当時の郵便法では、こうしたミスでも、国が賠償する責任は限られていました。
+
+    2002年、最高裁は、この郵便法の決まりは憲法違反だと判断しました。
+
+
+    ※報道をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #郵便法 #違憲判決
+
+    '
