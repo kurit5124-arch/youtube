@@ -405,12 +405,15 @@ def recon_vote_scale(t: float, dur: float):
         end = beam_m @ np.array([side * 2.8, 0, 0]) + pivot
         pan_y = end[1] - 1.6
         fr.meshes.append(cyl(1.3, 0.12, (200, 200, 205), n=16, x=end[0], y=pan_y, z=0))
-        fr.meshes.append(box(0.05, 1.6, 0.05, (90, 90, 95), x=end[0], y=pan_y, z=0))
+        # 皿は左右のふちから吊る（真ん中に棒を通すと人に刺さって見えるため）
+        fr.meshes.append(box(2.7, 0.06, 0.06, (90, 90, 95), x=end[0], y=end[1] - 0.05, z=0))
+        for dx in (-1.3, 1.3):
+            fr.meshes.append(box(0.05, 1.6, 0.05, (90, 90, 95), x=end[0] + dx, y=pan_y, z=0))
         for k in range(n_people):
             ox = (k % 3 - 1) * 0.55 if n_people > 1 else 0
             oz = (k // 3) * 0.55 - 0.25 if n_people > 1 else 0
             fr.meshes.append(person(col, (60, 60, 70), h=1.1).moved(rot(), np.array([end[0] + ox, pan_y + 0.12, oz])))
-    cam = Camera(eye=(math.sin(t * 0.25) * 2.0, 4.2, 15.0), target=(0, 2.0, 0), fov=44, cy=0.66)
+    cam = Camera(eye=(math.sin(t * 0.25) * 2.0, 4.6, 19.0), target=(0, 2.0, 0), fov=44, cy=0.66)
     return fr, cam
 
 
