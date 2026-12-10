@@ -28,8 +28,17 @@ def _s(v):
     return int(v * SS)
 
 
-def draw(role: str, mouth_open: bool = False, style: dict | None = None) -> Image.Image:
-    """キャラクターの上半身（透明背景, BASE_W x BASE_H）を返す。"""
+def _heart(d: ImageDraw.ImageDraw, cx: float, cy: float, r: float, fill) -> None:
+    d.ellipse(_s([cx - r, cy - r * 0.9, cx, cy + r * 0.1]), fill=fill)
+    d.ellipse(_s([cx, cy - r * 0.9, cx + r, cy + r * 0.1]), fill=fill)
+    d.polygon(_s([(cx - r * 0.98, cy - r * 0.25), (cx + r * 0.98, cy - r * 0.25), (cx, cy + r)]), fill=fill)
+
+
+def draw(role: str, mouth_open: bool = False, style: dict | None = None, expr: str = "normal") -> Image.Image:
+    """キャラクターの上半身（透明背景, BASE_W x BASE_H）を返す。
+
+    expr: normal（ふつう）/ surprised（びっくり）/ happy（にっこり）/ love（目がハート）
+    """
     st = dict(STYLES.get(role, STYLES["host"]), **(style or {}))
     img = Image.new("RGBA", (BASE_W * SS, BASE_H * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -70,13 +79,22 @@ def draw(role: str, mouth_open: bool = False, style: dict | None = None) -> Imag
         d.chord(_s([80, 75, 320, 250]), 180, 360, fill=hair)
         d.polygon(_s([(95, 165), (150, 150), (120, 195)]), fill=hair)
 
-    # まゆ
-    d.arc(_s([125, 170, 175, 200]), 200, 340, fill=line, width=_s(6))
-    d.arc(_s([225, 170, 275, 200]), 200, 340, fill=line, width=_s(6))
-    # 目（白いハイライトつき）
+    # まゆ（びっくりのときは高く上げる）
+    by = -14 if expr == "surprised" else 0
+    d.arc(_s([125, 170 + by, 175, 200 + by]), 200, 340, fill=line, width=_s(6))
+    d.arc(_s([225, 170 + by, 275, 200 + by]), 200, 340, fill=line, width=_s(6))
+    # 目
     for cx in (150, 250):
-        d.ellipse(_s([cx - 16, 200, cx + 16, 245]), fill=(40, 30, 30))
-        d.ellipse(_s([cx - 6, 208, cx + 4, 220]), fill=(255, 255, 255))
+        if expr == "love":
+            _heart(d, cx, 220, 22, (239, 68, 68))
+        elif expr == "happy":
+            d.arc(_s([cx - 18, 210, cx + 18, 240]), 200, 340, fill=(40, 30, 30), width=_s(7))
+        elif expr == "surprised":
+            d.ellipse(_s([cx - 19, 196, cx + 19, 248]), fill=(255, 255, 255), outline=(40, 30, 30), width=_s(4))
+            d.ellipse(_s([cx - 9, 212, cx + 9, 234]), fill=(40, 30, 30))
+        else:
+            d.ellipse(_s([cx - 16, 200, cx + 16, 245]), fill=(40, 30, 30))
+            d.ellipse(_s([cx - 6, 208, cx + 4, 220]), fill=(255, 255, 255))
     # メガネ
     if st["glasses"]:
         d.ellipse(_s([118, 188, 182, 255]), outline=(30, 30, 30), width=_s(5))
@@ -91,9 +109,13 @@ def draw(role: str, mouth_open: bool = False, style: dict | None = None) -> Imag
     d = ImageDraw.Draw(img)
 
     # 口
-    if mouth_open:
+    if mouth_open and expr == "surprised":
+        d.ellipse(_s([186, 268, 214, 306]), fill=(150, 30, 40))
+    elif mouth_open:
         d.ellipse(_s([178, 268, 222, 312]), fill=(150, 30, 40))
         d.chord(_s([182, 288, 218, 318]), 0, 180, fill=(250, 140, 150))
+    elif expr in ("happy", "love"):
+        d.chord(_s([172, 262, 228, 304]), 0, 180, fill=(150, 30, 40))
     else:
         d.arc(_s([170, 255, 230, 295]), 20, 160, fill=line, width=_s(6))
 

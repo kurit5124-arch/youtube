@@ -337,8 +337,10 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
                         narration=t.get("outro", cfg.get("outro_narration", "明日もお楽しみに！チャンネル登録よろしくお願いします。"))))
 
     tv = bool(cfg.get("presenter") and t.get("products"))
+    header = t.get("header", "知ってた？")
     if tv:
         scenes = _tv_style(scenes, t, date.toordinal() * per_day + slot)
+        header = "【PR】お買いものチェック"
 
     tags = t.get("tags", ["雑学", "shorts"])
     desc = t.get("description") or "\n".join(
@@ -347,7 +349,7 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
         ["", "イラスト：Noto Emoji（Google / SIL Open Font License）"] +
         (["※登場人物は架空のキャラクターで、音声は合成音声です。"] if tv else []) +
         ["", " ".join("#" + x for x in tags)])
-    return VideoPlan(header=t.get("header", "知ってた？"), subheader=title, scenes=scenes,
+    return VideoPlan(header=header, subheader=title, scenes=scenes,
                      title=t.get("youtube_title", f"【雑学】{title} #shorts"),
                      description=desc, tags=tags, seed=date.toordinal() * per_day + slot,
                      emojis=list(dict.fromkeys([main_em] + point_ems)),
@@ -361,8 +363,8 @@ REACTIONS = ["なるほど〜！", "へぇ〜、知らなかったです！", "�
 def _tv_style(scenes: list[Scene], t: dict, seed: int) -> list[Scene]:
     """商品紹介をテレビショッピング風の掛け合いにする。
 
-    お悩み（アシスタント）→ 店長が紹介 → ポイントごとにアシスタントが反応 → 使ったあと →
-    「欲しい！」→ こんな人に → 締め。
+    お悩み（ミナ）→ ジャジャーン！今日のテーマ（店長）→ POINT ごとにミナが反応 →
+    ビフォー・アフター → 「欲しい！」（目がハート）→ こんな人に → プロフィールのリンクへ。
     """
     rng = random.Random(seed)
     item = re.sub(r"の選び方$", "", t["title"])
@@ -371,26 +373,28 @@ def _tv_style(scenes: list[Scene], t: dict, seed: int) -> list[Scene]:
     hook = scenes[0]
     out = [Scene(kind="hook", label="お悩み", text=hook.text, emoji=hook.emoji, speaker="guest",
                  narration=_sentence(t.get("pain") or hook.narration)),
-           Scene(kind="talk", label="ご紹介", text=f"{item}の\n選び方", emoji=hook.emoji, speaker="host",
-                 narration=f"そんなお悩みに！今日は、{item}の選び方をご紹介します！")]
+           Scene(kind="reveal", label="", text="今日のテーマはコレ！", subtext=item, emoji=hook.emoji,
+                 speaker="host", narration=f"そんなお悩みに！今日は、{item}の選び方をご紹介します！")]
     points = [s for s in scenes if s.kind == "item"]
     for n, s in enumerate(points, 1):
-        s.speaker, s.group = "host", n
+        s.speaker, s.group, s.label = "host", n, f"POINT {n}"
         out.append(s)
-        out.append(Scene(kind="item", group=n, label=s.label, text=s.text, subtext=reacts[(n - 1) % len(reacts)],
-                         emoji=s.emoji, speaker="guest", narration=reacts[(n - 1) % len(reacts)]))
+        r = reacts[(n - 1) % len(reacts)]
+        out.append(Scene(kind="item", group=n, label=f"POINT {n}", text=s.text, subtext=r, emoji=s.emoji,
+                         speaker="guest", expr="surprised" if n % 2 else "happy", narration=r))
+    before = hook.text  # 改行はそのまま（「朝、のどが／カラカラ…」）
     for s in scenes:
         if s.kind == "benefit" and s.label == "あると…":
-            s.speaker = "host"
-            out.append(s)
-            out.append(Scene(kind="talk", label=s.label, text=s.text, subtext="それ、欲しいです！", emoji="😍",
-                             speaker="guest", narration="それ、欲しいです！"))
+            out.append(Scene(kind="beforeafter", label="", text=s.text, subtext=before, speaker="host",
+                             narration=s.narration))
+            out.append(Scene(kind="talk", label="", text=s.text, subtext="それ、欲しいです！", emoji="😍",
+                             speaker="guest", expr="love", narration="それ、欲しいです！"))
         elif s.kind == "benefit":
             s.speaker = "host"
             out.append(s)
     outro = scenes[-1]
-    outro.speaker = "host"
-    out.append(outro)
+    out.append(Scene(kind="cta", label="", text="おすすめは\nプロフィールの\nリンクから！", emoji="👇",
+                     speaker="host", narration=outro.narration))
     return out
 
 

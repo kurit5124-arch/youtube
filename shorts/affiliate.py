@@ -8,14 +8,16 @@ import hashlib
 import html
 import os
 import re
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import quote, quote_plus
 
+import requests
 import yaml
 
 from . import rakuten_api
-from .models import VideoPlan
+from .models import Scene, VideoPlan
 
 DISCLOSURE = "※この説明欄・リンク先にはアフィリエイト広告（PR）が含まれます。"
 AMAZON_NOTICE = "Amazonのアソシエイトとして、当チャンネルは適格販売により収入を得ています。"
@@ -89,7 +91,9 @@ def enrich_theme(theme: dict, cfg: dict) -> dict:
         if got["price"]:
             note += f"・{got['price']:,}円前後"
         items.append({"name": got["name"], "shop": "楽天", "url": got["url"],
-                      "comment": f"{it.get('comment', '')}　{note}".strip(), "search": None})
+                      "comment": f"{it.get('comment', '')}　{note}".strip(), "search": None,
+                      "image": got.get("image", ""), "rating": got["review_average"],
+                      "reviews": got["review_count"]})
         print(f"[rakuten] 「{kw}」→ {got['name']}")
     theme = dict(theme, items=items, _enriched=True)
     return theme
@@ -126,6 +130,41 @@ def topic_theme(title: str, products: list[dict]) -> dict:
 
 def _score(t: dict, text: str, strong: str) -> int:
     return sum((3 if k in strong else 0) + text.count(k) for k in t.get("keywords", []))
+
+
+def _add_product_photos(plan: VideoPlan, theme: dict) -> None:
+    """テレビショッピング風の動画で、楽天の商品検索APIで選んだ商品の写真を見せる場面を足す。
+
+    写真・評価・レビュー件数はすべて API から取った本物の情報だけを使う（なければ何もしない）。
+    """
+    if not plan.presenter:
+        return
+    picked = [it for it in theme.get("items") or [] if it.get("image")][:3]
+    if not picked:
+        return
+    folder = Path(tempfile.mkdtemp(prefix="rakuten_img_"))
+    paths, caps = [], []
+    for k, it in enumerate(picked):
+        try:
+            r = requests.get(it["image"], timeout=20)
+            r.raise_for_status()
+            p = folder / f"item{k}.jpg"
+            p.write_bytes(r.content)
+            paths.append(str(p))
+            caps.append(f"★{it['rating']:.1f}（{it['reviews']:,}件）")
+        except Exception as e:  # noqa: BLE001 - 写真が取れなくても動画は作る
+            print(f"[affiliate] 商品写真を取れませんでした: {e}")
+    if not paths:
+        return
+    item = re.sub(r"の選び方$", "", plan.subheader)
+    scene = Scene(kind="products", label="人気の商品", text="レビューの多い人気商品をピックアップ！",
+                  speaker="host", images=paths, choices=caps,
+                  narration=f"レビューの多い、人気の{item}をピックアップしました！")
+    idx = next((i for i, s in enumerate(plan.scenes) if s.kind == "cta"), len(plan.scenes))
+    plan.scenes.insert(idx, scene)
+    plan.description = plan.description.replace(
+        "━━━━━━━━━━\n🛒", "商品画像・情報：楽天市場（Supported by Rakuten Developers）\n━━━━━━━━━━\n🛒", 1)
+    print(f"[affiliate] 商品写真 {len(paths)} 枚の場面を足しました")
 
 
 def choose_theme(plan: VideoPlan, cfg: dict) -> dict | None:
@@ -217,10 +256,12 @@ def apply(plan: VideoPlan, cfg: dict) -> dict | None:
         desc.pop()
     plan.description = "\n".join(desc + block + ([""] + tail if tail else []))
 
+    _add_product_photos(plan, theme)
+
     cta = (cfg.get("outro_cta") or "").strip()
     if cta and url:
         for s in plan.scenes:
-            if s.kind == "outro" and cta not in s.narration:
+            if s.kind in ("outro", "cta") and cta not in s.narration:
                 s.narration = f"{s.narration.rstrip()}{cta}"
     print(f"[affiliate] テーマ「{theme['name']}」のリンクを説明欄に入れました")
     return theme
