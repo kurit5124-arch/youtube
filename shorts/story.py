@@ -10,7 +10,7 @@ import yaml
 from .models import Scene, VideoPlan
 
 
-EARLY_CTA = "チャンネル登録して見てね！"
+EARLY_CTA = "チャンネル登録と高評価して見てね！"
 
 
 def _s(text: str) -> str:
@@ -25,11 +25,17 @@ def load(path: Path) -> list[dict]:
 def plan_story(st: dict, date: dt.date) -> VideoPlan:
     scenes: list[Scene] = []
     early = st.get("early_cta", True)  # 最初の場面のあとに「チャンネル登録して最後まで見てね」
+    end_cta = st.get("end_cta", False)  # 最後の「次回もお楽しみに」場面（離脱が多いので既定では入れない）
     for n, sc in enumerate(st["scenes"]):
+        if not end_cta and (sc.get("art") or {}).get("cta"):
+            continue
         if sc.get("choices"):
+            narr = _s(sc["narration"])
+            if not end_cta:  # 投票で終わる。最後の一言で最初の問いに戻る（ループ）
+                narr += "コメントで教えてね！"
             scenes.append(Scene(kind="case", label=sc.get("label", "あなたはどう思う？"), text=sc["text"],
                                 choices=[f"A {sc['choices'][0]}", f"B {sc['choices'][1]}"],
-                                narration=_s(sc["narration"])))
+                                narration=narr))
         else:
             # 字幕は読み上げとまったく同じ文にする（captions: summary のときだけ text の要約を出す）
             narr = _s(sc["narration"])

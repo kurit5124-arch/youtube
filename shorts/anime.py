@@ -156,6 +156,35 @@ def _read_weight(ch: str) -> float:
     return 1.0
 
 
+HIGHLIGHT = (222, 38, 38)
+KEYWORDS = ("違憲", "合憲", "無罪", "有罪", "逆転", "賠償", "死刑", "差別", "最高裁", "違法", "罰金", "無期懲役")
+_NUMS = set("0123456789０１２３４５６７８９,.，．%％")
+_UNITS = set("万億千円年月日歳人件倍か分秒")
+
+
+def _highlight_mask(line: str) -> list[bool]:
+    """赤くする文字（数字＋単位、キーワード）。"""
+    m = [False] * len(line)
+    i = 0
+    while i < len(line):
+        if line[i] in _NUMS and line[i] not in ",.，．":
+            j = i
+            while j < len(line) and (line[j] in _NUMS or (j > i and line[j] in _UNITS)):
+                j += 1
+            for k in range(i, j):
+                m[k] = True
+            i = j
+            continue
+        i += 1
+    for kw in KEYWORDS:
+        start = line.find(kw)
+        while start >= 0:
+            for k in range(start, start + len(kw)):
+                m[k] = True
+            start = line.find(kw, start + 1)
+    return m
+
+
 class _TextBlock:
     """吹き出しの中の文字（1 文字ずつ表示）。"""
 
@@ -190,8 +219,15 @@ class _TextBlock:
             left_n -= len(ln)
             # 行の位置は全文で決めておき、文字が増えても左右に動かないようにする
             x0 = cx - self.font.getlength(ln) / 2
-            if part:
-                d.text((x0, y), part, font=self.font, fill=fill, anchor="lm")
+            mask = _highlight_mask(ln)
+            k = 0
+            while k < len(part):  # 数字やキーワードは赤く（音なしで見ても要点が伝わる）
+                j = k
+                while j < len(part) and mask[j] == mask[k]:
+                    j += 1
+                d.text((x0 + self.font.getlength(ln[:k]), y), part[k:j], font=self.font,
+                       fill=HIGHLIGHT if mask[k] else fill, anchor="lm")
+                k = j
             y += self.lh
 
 
@@ -395,7 +431,29 @@ class SceneAnimator:
             amp = 16 * (1 - min(1, (t % 0.45) / 0.45))
             out = out.transform(out.size, Image.AFFINE, (1, 0, random.uniform(-amp, amp), 0, 1, random.uniform(-amp, amp)),
                                 fillcolor=(0, 0, 0))
+        # 画面が止まって見えないよう、ゆっくり寄る（大きな文字が出た瞬間は少し強く寄る）
+        z = 1.0 + 0.035 * (t / max(self.dur, 0.1))
+        if big:
+            tb = 0.0 if self.idx == 0 else 0.25
+            if t >= tb:
+                z += 0.05 * math.exp(-(t - tb) * 6)
+        if z > 1.001:
+            zw, zh = int(W * z), int(H * z)
+            out = out.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
         return out
+
+    def sfx_events(self) -> list[tuple[str, float]]:
+        """この場面で鳴らす効果音（名前, 秒）。"""
+        ev: list[tuple[str, float]] = []
+        if self.idx > 0:
+            ev.append(("whoosh", 0.0))
+        if self.art.get("big"):
+            ev.append(("impact", 0.0 if self.idx == 0 else 0.25))
+        if self.art.get("cta_mini"):
+            ev.append(("pop", self._word_time("登録", 0.75)))
+        if self.s.choices:
+            ev += [("pop", 0.5), ("pop", 0.75)]
+        return ev
 
     def _word_time(self, word: str, fallback: float) -> float:
         """字幕の中の word を読み上げ終わる時刻（声の進みから逆算）。"""
@@ -621,11 +679,26 @@ def render_segment(plan: VideoPlan, scene: Scene, idx: int, total: int, font_pat
     frames = max(1, int(round(dur * FPS)))
     env = envelope(audio, frames)
     anim = SceneAnimator(plan, scene, idx, total, font_path, dur, character(cfg or {}), env)
+    inputs = ["-i", str(audio)]
+    fc = "[1:a]apad,aresample=44100,aformat=channel_layouts=stereo[v0]"
+    mix = ["[v0]"]
+    events = anim.sfx_events() if (cfg or {}).get("sfx", True) and scene.art else []
+    for k, (name, at) in enumerate(events):
+        from . import sfx
+        inputs += ["-i", str(sfx.path(name, out.parent))]
+        ms = max(0, int(at * 1000))
+        fc += (f";[{k + 2}:a]aresample=44100,aformat=channel_layouts=stereo,"
+               f"adelay={ms}|{ms},volume={0.55 if name != 'impact' else 0.8}[s{k}]")
+        mix.append(f"[s{k}]")
+    if len(mix) > 1:
+        fc += f";{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0[a]"
+    else:
+        fc = fc.replace("[v0]", "[a]")
     proc = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error",
          "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-         "-i", str(audio),
-         "-filter_complex", "[1:a]apad,aresample=44100,aformat=channel_layouts=stereo[a]",
+         *inputs,
+         "-filter_complex", fc,
          "-map", "0:v", "-map", "[a]", "-t", f"{dur:.3f}",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", str(out)],

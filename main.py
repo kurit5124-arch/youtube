@@ -68,7 +68,9 @@ def main() -> int:
         if st.get("voice"):
             cfg = {**cfg, "voice": {**cfg.get("voice", {}), **st["voice"]}}
         # テンポを速く（場面の間を短く）
-        cfg = {**cfg, "max_seconds": st.get("max_seconds", 59), "scene_gap": st.get("scene_gap", 0.2)}
+        cfg = {**cfg, "max_seconds": st.get("max_seconds", 59), "scene_gap": st.get("scene_gap", 0.12)}
+        if not st.get("voice"):  # 伸びているショートに合わせてテンポよく
+            cfg = {**cfg, "voice": {**cfg.get("voice", {}), "speed": st.get("voice_speed", 1.4)}}
         plan = story.plan_story(st, date)
     elif args.topics_file:
         source = "topics"
