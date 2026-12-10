@@ -203,7 +203,10 @@ def apply(plan: VideoPlan, cfg: dict) -> dict | None:
         return None
 
     block = ["", "━━━━━━━━━━", f"🛒 {theme['name']}", DISCLOSURE]
-    if url:
+    if url and theme["id"].startswith("p-"):
+        # 商品紹介動画は、選び方を文章でまとめた記事ページへ（そのまま商品も選べる）
+        block.append(f"選び方の詳しい解説とおすすめはこちら → {url}articles/{theme['id']}.html")
+    elif url:
         block.append(f"紹介アイテムの一覧はこちら → {url}#{theme['id']}")
     block += lines
     if cfg.get("amazon_tag") and any("amazon.co.jp" in l for l in lines):
@@ -239,12 +242,15 @@ section:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 h2{font-size:1.15rem;margin:0 0 12px}.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0;padding-top:0}
 .name{font-weight:700}.comment{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}.btns a{display:inline-block;padding:8px 16px;border-radius:8px;background:var(--btn);color:var(--btntext);text-decoration:none;font-size:.9rem;font-weight:600}
+.list a{display:block;padding:8px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}.list a:first-of-type{border-top:0}
+h2.sub{font-size:1.1rem;margin:28px 0 12px}
 footer{font-size:.75rem;color:var(--muted);margin-top:32px}
 """
 
 
 def build_site(cfg: dict, out_dir: Path, topics: list[dict] | None = None) -> Path:
-    """affiliate.yaml からテーマごとの商品一覧ページ（index.html）を作る。"""
+    """affiliate.yaml からテーマごとの商品一覧ページ（index.html）と、ネタごとの記事ページを作る。"""
+    from . import articles
     e = html.escape
     title = cfg.get("site_title", "紹介アイテムまとめ")
     themes = [enrich_theme(t, cfg) for t in themes_for_site(cfg, topics)]
@@ -263,16 +269,26 @@ def build_site(cfg: dict, out_dir: Path, topics: list[dict] | None = None) -> Pa
             secs.append(f'<section id="{e(t["id"])}"><h2>{e(t["name"])}</h2>{"".join(items)}</section>')
     if not secs:
         secs.append("<section><p>準備中です。</p></section>")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    made = articles.build(cfg, out_dir, topics or []) if cfg.get("articles", True) else []
+    guides = "".join(f'<a href="{e(p)}">{e(t["title"])}</a>' for t, p in made if t.get("products"))
+    trivia = "".join(f'<a href="{e(p)}">{e(t["title"])}</a>' for t, p in made if not t.get("products"))
+    arts = "".join(f'<section class="list"><h2>{h}</h2>{links}</section>'
+                   for h, links in (("買う前に読みたい「選び方」", guides), ("人に話したくなる雑学", trivia)) if links)
     notice = f"<p>{e(AMAZON_NOTICE)}</p>" if cfg.get("amazon_tag") else ""
+    robots = '<meta name="robots" content="noindex">' if cfg.get("noindex") else ""
+    base = site_url(cfg)
+    canonical = f'<link rel="canonical" href="{e(base)}">' if base else ""
+    desc = cfg.get("site_description") or "ショート動画で紹介した「選び方」と雑学を、文章とおすすめ商品でまとめています。"
     page = f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="robots" content="noindex"><style>{_CSS}</style></head>
+<title>{e(title)}</title><meta name="description" content="{e(desc)}">{canonical}{robots}<style>{_CSS}</style></head>
 <body><main><h1>{e(title)}</h1>
 <p class="pr">【PR】このページはアフィリエイト広告を利用しています。リンクから購入されると、運営者に紹介料が入ることがあります。</p>
+{arts}<h2 class="sub">テーマ別のおすすめアイテム</h2>
 <nav>{nav}</nav>{"".join(secs)}
 <footer>{notice}<p>価格・在庫は各ショップでご確認ください。</p><p><a href="privacy.html">プライバシーポリシー</a></p></footer></main></body></html>
 """
-    out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "index.html"
     out.write_text(page, encoding="utf-8")
     (out_dir / "privacy.html").write_text(_privacy_page(cfg), encoding="utf-8")

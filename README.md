@@ -103,6 +103,24 @@ channels/affiliate/affiliate.yaml ─────┴─▶ 動画のテーマに
    `channels/affiliate/` を main に push すると `https://<ユーザー名>.github.io/<リポジトリ名>/` に公開されます
 6. 新しいチャンネルの **プロフィールのリンク** にまとめページの URL を設定
 
+### 検索から人を呼ぶ（記事ページ・自動）
+ショート動画からの導線は「プロフィールのリンク」だけなので、クリックされる数には限りがあります。
+そこで `channels/affiliate/topics.yaml` のネタを**1本ずつ記事ページにして Google 検索から読まれる**ようにしています。
+
+```
+topics.yaml のネタ ──▶ 記事ページ（例:「加湿器の選び方｜失敗しないポイント3つとおすすめ」）
+                         ├─ 台本の内容を文章に（ポイント → 使うとどう変わる → こんな人に）
+                         └─ 最後に楽天・Amazon の商品リンク【PR】
+                    ──▶ sitemap.xml（Google に記事の場所を知らせる）
+```
+
+- 商品紹介動画の説明欄のリンクは、その動画の記事ページに飛ぶようになります
+- ネタを `topics.yaml` に足すと、動画と記事が**両方**増えます（1回書けば2か所で稼ぐ）
+- **やること（1回だけ）**: [Google Search Console](https://search.google.com/search-console) に
+  「URL プレフィックス」でまとめページの URL を登録し、「サイトマップ」に `sitemap.xml` を送信
+  （GitHub Pages のサブフォルダでは robots.txt が読まれないため、ここで送るのが確実です）
+- 検索に載るまでには数週間〜数か月かかります。`affiliate.yaml` の `noindex: true` で止められます
+
 ### おすすめ商品を自動で選ぶ（楽天の商品検索API・任意）
 キーを登録すると、`affiliate.yaml` の `search:` の商品が「レビューが多く評価の高い具体的な商品」に
 自動で置き換わり、リンクはあなたの楽天アフィリエイトリンクになります（まとめページは毎日更新）。
@@ -123,6 +141,7 @@ python scripts/build_affiliate_site.py              # まとめページを site
 
 ### 稼ぐためのコツ
 - **ネタと商品をセットで増やす**: `topics.yaml` にネタを足し、`affiliate.yaml` の `themes` に合う商品を足す（`keywords` がタイトル・タグに入ると自動で選ばれます）
+- 記事のタイトルは自動（「〇〇の選び方｜失敗しないポイント3つとおすすめ【年】」）。ネタに `article_title:` を書くと変えられます
 - `search:` は検索結果へのリンクで手軽ですが、**実際に良いと思う商品の個別リンクを `url:` で書く**ほうが売れやすいです
 - 「睡眠」「コーヒー」「ペット」など**買い物につながりやすいテーマ**を多めに
 
@@ -160,6 +179,7 @@ shorts/upload.py            YouTube 投稿
 scripts/get_youtube_token.py  投稿用トークン取得
 shorts/affiliate.py         アフィリエイトリンク挿入・まとめページ作成
 channels/affiliate/         アフィリエイト用チャンネルの設定・ネタ帳・商品リスト
+shorts/articles.py          ネタ帳から検索向けの記事ページと sitemap.xml を作る
 scripts/build_affiliate_site.py   まとめページを作る
 .github/workflows/affiliate-short.yml  アフィリエイト用チャンネルの毎日投稿
 .github/workflows/affiliate-site.yml   まとめページの公開（GitHub Pages）

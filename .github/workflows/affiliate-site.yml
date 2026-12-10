@@ -6,6 +6,7 @@ on:
     paths:
       - channels/affiliate/**
       - shorts/affiliate.py
+      - shorts/articles.py
       - scripts/build_affiliate_site.py
       - .github/workflows/affiliate-site.yml
   schedule:

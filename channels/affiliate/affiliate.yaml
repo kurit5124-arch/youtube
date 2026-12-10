@@ -17,6 +17,13 @@ rakuten_id: "59cb71ca.54063a36.59cb71cb.fc6d2c32"
 # 独自ドメインや別サービス（lit.link など）を使うならここに書く。
 site_url: ""
 site_title: 動画で紹介したアイテムまとめ
+site_description: ショート動画で紹介した「選び方」と雑学を、文章とおすすめ商品でまとめています。
+
+# --- 検索から人を呼ぶ記事ページ ---
+# topics.yaml のネタ（points: があるもの）を1本ずつ記事ページ（articles/〇〇.html）にして、
+# Google 検索から読まれるようにします。sitemap.xml も自動で作ります。
+articles: true
+noindex: false   # true にすると Google 検索に載せない（以前の動き）
 
 # --- おすすめ商品の自動選択（楽天の商品検索API） ---
 # Secrets に RAKUTEN_APP_ID / RAKUTEN_ACCESS_KEY があると、search: の商品を
