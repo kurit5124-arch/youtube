@@ -1,0 +1,25 @@
+# ===== 「ほっこり心理学」シリーズの設定（python main.py --channel happy） =====
+# 見た人が「幸せな気分になる」「へぇ、面白い！」と感じる心理学ネタのショート動画。
+# ネタ帳は同じフォルダの topics.yaml。日替わりで1本ずつ使います。
+
+source: topics
+topics_per_day: 1
+timezone: Asia/Tokyo
+
+# やさしく聞こえるように、女性の声で少しゆっくりめ
+voice:
+  name: ja-JP-NanamiNeural
+  rate: "+15%"
+  pitch: "+0Hz"
+
+max_seconds: 58
+scene_gap: 0.25
+bgm_dir: assets/bgm
+bgm_volume: 0.15
+
+outro_narration: 今日のあなたが、少しでも幸せになりますように。チャンネル登録もよろしくね！
+
+upload:
+  privacy: public
+  category_id: 27        # 27=教育
+  made_for_kids: false
