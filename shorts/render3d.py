@@ -32,36 +32,107 @@ WEEK = "月火水木金土日"
 CX0, CY0, CX1 = 60, 545, W - 60
 
 
+# イラスト（絵文字）→ 3D模型（moshimo/sim3d/props.js）。opt は色などの違い
+PROP_OF_EMOJI: dict[str, tuple[str, dict]] = {}
+for _k, _ems, _opt in [
+    ("scroll", "📜", {}), ("mic", "🎤", {}), ("note", "🎵🎹🎸", {}), ("crown", "👑", {}),
+    ("hardhat", "👷✊", {}), ("tv", "📺📡📻", {}), ("train", "🚄🚃🚉🚇", {}), ("plane", "✈️🛫", {}),
+    ("rocket", "🚀🛰️🌕", {}), ("ship", "🚢⚓", {}), ("car", "🚗🚌🚚🚲", {}), ("tower", "🗼🌉", {}),
+    ("building", "🏢🏨🏦🏬🏪", {}), ("castle", "🏯", {}), ("torii", "⛩️🛕", {}), ("temple", "🏛️", {}),
+    ("ballot", "🗳️", {}), ("scales", "⚖️", {}), ("kabuto", "⚔️🎖️🤼🥋", {}), ("dove", "🕊️🐦", {}),
+    ("globe", "🌍🌐", {}), ("trophy", "🏅🏆🥇⛳🏃⛷️🏊💪", {}),
+    ("ball", "⚽", {"v": "soccer"}), ("ball", "⚾", {"v": "baseball"}), ("ball", "🏀", {"v": "basket"}),
+    ("ball", "🎾", {"v": "tennis"}), ("ball", "🏉", {"v": "rugby"}),
+    ("book", "📖📚✏️", {}), ("newspaper", "📰", {}), ("gradcap", "🏫🎓", {}), ("bulb", "💡🔋", {}),
+    ("atom", "⚛️🔬", {}), ("computer", "💻📱📞🎮", {}), ("robot", "🤖", {}), ("camera", "📷🎬🎞️", {}),
+    ("cake", "🎂🍰🍫🍦🍬🍡", {}), ("gift", "🎉📅🗓️🎌🎎🎍💐👔", {}), ("bowl", "🍜🍚🍙🍛🍲🍳🍽️🍣🍕🍔🍞🍖🥚🧀", {}),
+    ("cup", "☕🍵🥛🍶🍺🍷", {}),
+    ("fruit", "🍎", {}), ("fruit", "🍊", {"c": 0xFF8C1A}), ("fruit", "🍓🍅", {"c": 0xE5383B}),
+    ("fruit", "🍌", {"c": 0xFFD43B}), ("fruit", "🍇", {"c": 0x7B2CBF}), ("fruit", "🥕", {"c": 0xFF7A1A}),
+    ("animal", "🐱🐯🦁🐵", {}), ("animal", "🐶🐴🐮🐷🐾", {"c": 0xC68B59, "ear": "ball"}),
+    ("animal", "🐼", {"c": 0xFFFFFF, "ear": "ball", "earc": 0x111111, "patch": True}),
+    ("animal", "🐻🐨", {"c": 0x8B5A2B, "ear": "ball"}), ("animal", "🐰", {"c": 0xFFFFFF, "ear": "long"}),
+    ("animal", "🐘🦒🐧🐔🦖🐢🐛🐜🐝🦋", {"c": 0x9AA5B1, "ear": "ball"}),
+    ("fish", "🐟🐙", {}), ("fish", "🐳🐬", {"c": 0x4D7CFE}), ("fish", "🎏", {"c": 0xE5383B}),
+    ("flower", "🌸", {}), ("flower", "🌻", {"c": 0xFFD43B, "cc": 0x6B3B1F}), ("flower", "🌹🌺💕💝", {"c": 0xE5383B}),
+    ("tree", "🌳🌲🌿🎋", {}), ("tree", "🎄", {"xmas": True}), ("mountain", "⛰️🗻🗾", {}),
+    ("mountain", "🌋", {"volcano": True}), ("water", "🌊💧🏞️☔🏝️♨️🌀", {}), ("fire", "🔥💥🚒", {}),
+    ("siren", "🚨👮", {}), ("heart", "💑💒", {}), ("letter", "✉️📮", {}), ("money", "💴📈", {}),
+    ("flag", "🚩", {}), ("people", "🧒👴👘", {}), ("star", "⭐🌙🌈⚡⛅", {}), ("star", "☀️", {"sun": True}),
+    ("snowman", "⛄", {}), ("pumpkin", "🎃👹", {}), ("pill", "🏥🩺💊🦷", {}), ("question", "❓🕰️", {}),
+]:
+    for _e in re.findall(r".\ufe0f?", _ems):
+        PROP_OF_EMOJI.setdefault(_e, (_k, _opt))
+
+# 巻物・画面などに書く言葉が見つからないときに使う絵文字ごとの言葉
+WORD_PROPS = {"scroll", "tv", "book", "newspaper", "computer"}
+
+
+# 絵文字より先に見る言葉（文の主役になりやすい言葉）
+PROP_KEYWORDS: list[tuple[str, str]] = [
+    ("歌合戦", "mic"), ("歌手", "mic"), ("即位", "crown"), ("天皇", "crown"), ("皇太子", "crown"), ("戴冠", "crown"),
+    ("憲法", "scroll"), ("条約", "scroll"), ("宣言", "scroll"), ("勅", "scroll"), ("新嘗", "bowl"), ("収穫", "bowl"),
+    ("新幹線", "train"), ("開業", "train"), ("ロケット", "rocket"), ("打ち上げ", "rocket"), ("人工衛星", "rocket"),
+    ("飛行機", "plane"), ("空港", "plane"), ("五輪", "trophy"), ("オリンピック", "trophy"), ("優勝", "trophy"),
+    ("テレビ", "tv"), ("ラジオ", "tv"), ("地震", "siren"), ("噴火", "mountain"), ("台風", "water"),
+]
+
+
+def prop_for(scene: Scene) -> dict:
+    """シーンの言葉から3D模型を選ぶ。"""
+    text = scene.text + scene.subtext
+    if scene.kind == "outro":
+        return {"key": "trophy", "word": "", "opt": {}}
+    em = scene.emoji or illust.pick_one(text, fallback="❓")
+    key, opt = PROP_OF_EMOJI.get(em) or PROP_OF_EMOJI.get(em.replace("\ufe0f", "")) or ("question", {})
+    kw = next(((k, p) for k, p in PROP_KEYWORDS if k in text), None)
+    if kw:
+        key, opt = kw[1], ({"volcano": True} if kw[0] == "噴火" else {})
+        em = ""
+    word = ""
+    if key in WORD_PROPS:
+        word = (kw[0] if kw else "") or next((k for k, e in illust.KEYWORDS if k in text and e == em), "")
+        if word:
+            # 前後の漢字・カタカナもつなげる（憲法 → 大日本帝国憲法）
+            m = re.search(r"[\u4e00-\u9fff\u30a0-\u30ffー]*" + re.escape(word) + r"[\u4e00-\u9fff\u30a0-\u30ffー]*", text)
+            if m and len(m.group(0)) <= 8:
+                word = m.group(0)
+        if not word:
+            m = re.search(r"「(.+?)」", text)
+            word = m.group(1)[:6] if m else ""
+    return {"key": key, "word": word, "opt": opt}
+
+
 def _outlined(d: ImageDraw.ImageDraw, xy, text, font, fill=(255, 255, 255), stroke=(20, 16, 50), sw=10, anchor="mm"):
     d.text(xy, text, font=font, fill=fill, anchor=anchor, stroke_width=sw, stroke_fill=stroke)
 
 
-def draw_overlay(plan: VideoPlan, scene: Scene, font_path: str, accent) -> Image.Image:
-    """背景なし（透明）の文字レイヤー。"""
+def draw_header(plan: VideoPlan, font_path: str, accent) -> Image.Image:
+    """画面上の見出し（ずっと同じ）。"""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     navy = (20, 16, 50)
-
-    # 見出し（上）
     _outlined(d, (W // 2, 250), plan.header, ImageFont.truetype(font_path, 92), sw=12)
     sub_font = ImageFont.truetype(font_path, 62)
     sw_ = sub_font.getlength(plan.subheader) + 80
     d.rounded_rectangle([W / 2 - sw_ / 2, 330, W / 2 + sw_ / 2, 425], radius=48, fill=accent, outline=(255, 255, 255), width=5)
     d.text((W // 2, 378), plan.subheader, font=sub_font, fill=navy, anchor="mm")
+    return img
+
+
+def draw_overlay(plan: VideoPlan, scene: Scene, font_path: str, accent) -> Image.Image:
+    """背景なし（透明）の文字カード。見出しは draw_header。"""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    navy = (20, 16, 50)
 
     if scene.kind == "hook":
-        # カレンダーを見せるのでカードは出さない。主人公の下に大きな文字
-        f = ImageFont.truetype(font_path, 120)
-        lines = [l for l in scene.text.split("\n") if l] or [scene.text]
-        y = 1600 - (len(lines) - 1) * 70
-        for line in lines:
-            _outlined(d, (W // 2, y), line, f, fill=accent, sw=14)
-            y += 140
-        if scene.label:
-            lf = ImageFont.truetype(font_path, 58)
-            lw = lf.getlength(scene.label) + 70
-            d.rounded_rectangle([W / 2 - lw / 2, 1395, W / 2 + lw / 2, 1485], radius=45, fill=(255, 79, 163), outline=(255, 255, 255), width=5)
-            d.text((W // 2, 1440), scene.label, font=lf, fill=(255, 255, 255), anchor="mm")
+        # カレンダーを見せるのでカードは出さない。カレンダーの下に「3択クイズに挑戦！」
+        lf = ImageFont.truetype(font_path, 64)
+        txt = (scene.label or "3択クイズ") + "に挑戦！"
+        lw = lf.getlength(txt) + 90
+        d.rounded_rectangle([W / 2 - lw / 2, 1135, W / 2 + lw / 2, 1235], radius=50, fill=(255, 79, 163), outline=(255, 255, 255), width=6)
+        d.text((W // 2, 1185), txt, font=lf, fill=(255, 255, 255), anchor="mm")
         return img
 
     # カードの高さは中身で決める
@@ -89,11 +160,6 @@ def draw_overlay(plan: VideoPlan, scene: Scene, font_path: str, accent) -> Image
         for line in lines:
             d.text((W // 2, y), line, font=font, fill=(25, 25, 35), anchor="mm")
             y += lh
-        if scene.emoji:
-            em = illust.image(scene.emoji, 130, angle=-10)
-            if em:
-                img.alpha_composite(em, (int(CX1 - em.width + 25), int(CY0 - em.height / 2 - 5)))
-                d = ImageDraw.Draw(img)
         size = 62
         while size > 38:
             cf = ImageFont.truetype(font_path, size)
@@ -118,11 +184,6 @@ def draw_overlay(plan: VideoPlan, scene: Scene, font_path: str, accent) -> Image
                 d.text((box[0] + 55, y0 + row_h / 2), ch, font=cf, fill=(25, 25, 35), anchor="lm")
     else:
         top_y, bottom_y = CY0 + 75, cy1 - 55
-        if scene.emoji:
-            em = illust.image(scene.emoji, 150, angle=-8)
-            if em:
-                img.alpha_composite(em, (int(CX1 - em.width + 25), int(CY0 - em.height / 2 - 5)))
-                d = ImageDraw.Draw(img)
         if scene.subtext:
             hf, hl, hlh = render.fit_text(scene.text, font_path, CX1 - CX0 - 100, 170, start=76, minimum=42)
             sf, sl, slh = render.fit_text(scene.subtext, font_path, CX1 - CX0 - 110,
@@ -145,8 +206,8 @@ def draw_overlay(plan: VideoPlan, scene: Scene, font_path: str, accent) -> Image
                 y += lh
 
     if scene.countdown:
-        # 主人公の顔にかからないよう右よせ
-        cx, cy, r = 880, 1330, 92
+        # カードの右上（下の3Dの主人公と模型にかからないように）
+        cx, cy, r = CX1 - 70, CY0 - 10, 88
         d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=accent, outline=(255, 255, 255), width=8)
         d.text((cx, cy), str(scene.countdown), font=ImageFont.truetype(font_path, 124), fill=navy, anchor="mm")
     return img
@@ -185,19 +246,19 @@ def _node_env() -> dict:
     return env
 
 
-def render_3d(params: dict, total: float, workdir: Path, scale: float = 1.0) -> Path:
+def render_3d(params: dict, total: float, workdir: Path, scale: float = 1.0, fps: int = FPS) -> Path:
     w, h = int(W * scale) // 2 * 2, int(H * scale) // 2 * 2
-    key = hashlib.sha1(json.dumps([params, round(total, 3), w, h], sort_keys=True).encode()
-                       + (SIM / "scenes.js").read_bytes() + (SIM / "character.js").read_bytes()).hexdigest()[:12]
+    key = hashlib.sha1(json.dumps([params, round(total, 3), w, h, fps], sort_keys=True).encode()
+                       + b"".join((SIM / f).read_bytes() for f in ("scenes.js", "character.js", "props.js"))).hexdigest()[:12]
     out = workdir / f"studio_{key}"
-    n = max(1, round(total * FPS))
+    n = max(1, round(total * fps))
     if out.exists() and len(list(out.glob("*.jpg"))) >= n:
         print(f"[3d] キャッシュを使います {out}")
         return out
     shutil.rmtree(out, ignore_errors=True)
     print(f"[3d] スタジオを書き出し中（{n}コマ {w}x{h}）… 数十分かかることがあります")
     subprocess.run(["node", str(SIM / "render.js"), "studio", json.dumps(params, ensure_ascii=False),
-                    f"{total:.3f}", str(FPS), str(out), str(w), str(h)], check=True, env=_node_env())
+                    f"{total:.3f}", str(fps), str(out), str(w), str(h)], check=True, env=_node_env())
     return out
 
 
@@ -224,9 +285,23 @@ def build(plan: VideoPlan, audios: list[tuple[Path, float]], cfg: dict, workdir:
             off = 0.6 if s.reveal else 0.0
             talk = max(0.3, d - gap - (0.9 if s.reveal else 0.0))
             seg["talk"] = [round(t0 + off, 3), round(t0 + off + talk, 3)]
+        if seg["k"] != "hook":
+            seg["prop"] = prop_for(s)
         segs.append(seg)
+    # 同じ問題（問題→カウント→正解）は同じ模型に
+    for s, seg in zip(plan.scenes, segs):
+        if s.group:
+            first = next(g for g, sc in zip(segs, plan.scenes) if sc.group == s.group)
+            seg["prop"] = first["prop"]
+    # はじまりは「今日は何の日」の模型を先に見せる
+    obs = next((g for g in segs if g["k"] == "item" and "prop" in g), None)
+    if obs:
+        segs[0]["prop"] = obs["prop"]
+    fps = int(cfg.get("render3d_fps", 60))
     params = {"date": _date_params(plan), "accent": list(accent), "segs": segs}
-    frames_dir = render_3d(params, total, workdir, float(cfg.get("render3d_scale", 1.0)))
+    print("[3d] 模型: " + " / ".join(f"{sc.text[:10]}→{g['prop']['key']}" for sc, g in zip(plan.scenes, segs)
+                                       if "prop" in g and not sc.countdown and not sc.reveal))
+    frames_dir = render_3d(params, total, workdir, float(cfg.get("render3d_scale", 1.0)), fps)
 
     # 声をつなげる（各場面の長さにそろえる）
     track = np.zeros(int(total * SR) + SR, dtype=np.float32)
@@ -237,36 +312,79 @@ def build(plan: VideoPlan, audios: list[tuple[Path, float]], cfg: dict, workdir:
     wav = workdir / "voice_all.f32"
     track[: int(total * SR)].clip(-1, 1).tofile(wav)
 
+    header = draw_header(plan, font, accent)
     overlays = [draw_overlay(plan, s, font, accent) for s in plan.scenes]
     for i, o in enumerate(overlays):
         o.save(workdir / f"overlay_{i:02d}.png")
 
+    def same_card(a: Scene, b: Scene) -> bool:
+        return a.text == b.text and a.choices == b.choices and a.kind == b.kind
+
     seg = workdir / "seg_3d.mp4"
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                            "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", str(wav),
+                            "-r", str(fps), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", str(wav),
                             "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
                             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ac", "2", "-t", f"{total:.3f}", str(seg)],
                            stdin=subprocess.PIPE)
-    n = max(1, round(total * FPS))
+    n = max(1, round(total * fps))
     files = sorted(frames_dir.glob("*.jpg"))
     idx = 0
     for f in range(n):
-        tt = f / FPS
+        tt = f / fps
         while idx + 1 < len(starts) and tt >= starts[idx + 1]:
             idx += 1
         bg = Image.open(files[min(f, len(files) - 1)]).convert("RGBA")
         if bg.size != (W, H):
             bg = bg.resize((W, H), Image.LANCZOS)
-        ov = overlays[idx]
+        bg.alpha_composite(header)
         u = tt - starts[idx]
-        if idx > 0 and u < 0.2 and not plan.scenes[idx].countdown and not plan.scenes[idx - 1].countdown:
-            # 前のカードからふわっと切りかえ
-            ov = Image.blend(overlays[idx - 1], ov, u / 0.2)
-        bg.alpha_composite(ov)
+        cur, prev = plan.scenes[idx], plan.scenes[idx - 1] if idx > 0 else None
+        if cur.kind == "hook":
+            # 日めくりが終わってからラベルを出す
+            k = (u - 1.8) / 0.4
+            if k > 0:
+                bg.alpha_composite(_scaled(overlays[idx], 0.82 + 0.18 * _back_out(k), min(1.0, k * 2.5)))
+        elif prev is not None and same_card(prev, cur) and not cur.reveal:
+            bg.alpha_composite(overlays[idx])                       # カウントダウン：カードはそのまま
+        elif prev is not None and same_card(prev, cur) and u < 0.3:
+            k = u / 0.3                                             # 正解：ポンと少しふくらむ
+            mixed = Image.blend(overlays[idx - 1], overlays[idx], min(1.0, k * 2))
+            bg.alpha_composite(_scaled(mixed, 1 + 0.04 * float(np.sin(k * np.pi)), 1.0))
+        elif u < 0.4:
+            k = u / 0.4                                             # 新しいカード：ポンと出る
+            if prev is not None and k < 0.35:
+                bg.alpha_composite(_scaled(overlays[idx - 1], 1 - 0.1 * k / 0.35, 1 - k / 0.35))
+            bg.alpha_composite(_scaled(overlays[idx], 0.82 + 0.18 * _back_out(k), min(1.0, k * 2.5)))
+        else:
+            bg.alpha_composite(overlays[idx])
         enc.stdin.write(bg.convert("RGB").tobytes())
-        if f % 300 == 0:
+        if f % 600 == 0:
             print(f"[3d] 合成 {f}/{n}")
     enc.stdin.close()
     if enc.wait() != 0:
         raise RuntimeError("ffmpeg で3D動画を作れませんでした")
     return seg, total
+
+
+def _back_out(x: float) -> float:
+    x = min(1.0, max(0.0, x))
+    c = 1.7
+    return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+
+
+def _scaled(layer: Image.Image, k: float, alpha: float) -> Image.Image:
+    """カードを中心から k 倍・透明度 alpha にする。"""
+    box = layer.getbbox()
+    if not box or alpha <= 0:
+        return Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    part = layer.crop(box)
+    if abs(k - 1) > 0.002:
+        part = part.resize((max(1, int(part.width * k)), max(1, int(part.height * k))), Image.BILINEAR)
+    if alpha < 1:
+        a = part.getchannel("A").point(lambda v: int(v * alpha))
+        part.putalpha(a)
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    out.alpha_composite(part, (int(cx - part.width / 2), int(cy - part.height / 2)))
+    return out
+

@@ -8,6 +8,7 @@
 //   brain : 脳。mode: clean（老廃物が流れ出る）/ dirty（たまっていく）
 import * as THREE from './three.module.min.js';
 import { makeCharacter } from './character.js';
+import { makeProp } from './props.js';
 
 const NOISE = /* glsl */`
 vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
@@ -491,7 +492,31 @@ function studio(p) {
 
   // 主人公
   const ch = makeCharacter({});
-  ch.root.position.set(0, 1.0, 0.25); scene.add(ch.root);
+  const CHX = -0.42;
+  ch.root.position.set(CHX, 1.0, 0.25); ch.root.rotation.y = 0.18; scene.add(ch.root);
+
+  // 言葉のイメージの3D模型：光る台の上に浮かぶ
+  const PX = 0.5, PY = 1.95, PZ = 0.45;
+  const ped = new THREE.Group(); ped.position.set(PX, 0, PZ); scene.add(ped);
+  add(new THREE.CylinderGeometry(0.26, 0.36, 1.3, 40), std(0xf3f0ff, { roughness: 0.35 }), 0, 0.65, 0, ped);
+  const padM = new THREE.MeshStandardMaterial({ color: acc, emissive: acc, emissiveIntensity: 1.5 });
+  add(new THREE.CylinderGeometry(0.28, 0.28, 0.03, 40), padM, 0, 1.315, 0, ped);
+  const holoM = new THREE.MeshBasicMaterial({ color: acc, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const holo = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.3, 0.9, 40, 1, true), holoM); holo.position.y = 1.75; ped.add(holo);
+  const sparkM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const spark = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.025, 8, 60), sparkM); spark.rotation.x = Math.PI / 2; spark.position.y = 1.4; ped.add(spark);
+  const propLight = new THREE.PointLight(0xffffff, 3, 3, 1.6); propLight.position.set(PX - 0.1, PY + 0.6, PZ + 0.8); scene.add(propLight);
+  // 場面ごとの模型（同じ模型がつづく間はひとつながり）
+  const props = [];
+  for (const sg of (p.segs || [])) {
+    if (!sg.prop) continue;
+    const id = sg.prop.key + '|' + (sg.prop.word || '');
+    const last = props[props.length - 1];
+    if (last && last.id === id && Math.abs(last.b - sg.t) < 0.01) { last.b = sg.t + sg.d; continue; }
+    const pr = makeProp(sg.prop.key, sg.prop.word || '', sg.prop.opt || {});
+    pr.g.position.set(PX, PY - 0.4, PZ); pr.g.visible = false; scene.add(pr.g);
+    props.push({ id, a: sg.t, b: sg.t + sg.d, ...pr });
+  }
 
   // 光
   scene.add(new THREE.HemisphereLight(0xc8d4ff, 0x30244a, 0.9));
@@ -532,34 +557,42 @@ function studio(p) {
   const reveals = segs.filter((s) => s.k === 'reveal').map((s) => s.t + 0.55);
   const talks = segs.filter((s) => s.talk).map((s) => s.talk);
 
-  // カメラ（縦長の画面の下側に主人公、上側にカレンダー）
-  const MAIN = { pos: [0, 2.4, 5.0], look: [0, 2.86, 0] };
-  const camFor = (s, t) => {
-    const u = t - s.t;
-    if (s.k === 'hook') {
-      const k = smooth((u - 1.6) / 1.6);
-      const P = [0, 3.1 + (MAIN.pos[1] - 3.1) * k, 3.4 + (MAIN.pos[2] - 3.4) * k];
-      const L = [0, 3.25 + (MAIN.look[1] - 3.25) * k, -1.6 + (MAIN.look[2] + 1.6) * k];
-      return [P, L];
-    }
-    if (s.k === 'countdown') { const k = smooth(u / 3.2); return [[0, 2.35, 5.0 - 0.7 * k], [0, 2.86 - 0.02 * k, 0]]; }
-    if (s.k === 'reveal') { const k = smooth(u / 0.5) * (1 - smooth((u - 2.2) / 1.0)); return [[0.25 * k, 2.38, 4.4 + 0.6 * (1 - k)], MAIN.look]; }
-    if (s.k === 'outro') { const k = smooth(u / Math.max(1, s.d)); return [[0.3 * Math.sin(k * 1.5), 2.35, 5.0 - 0.6 * k], MAIN.look]; }
-    if (s.k === 'question') { const k = smooth(u / Math.max(1, s.d)); return [[0.35 - 0.7 * k, 2.4, 5.0], MAIN.look]; }
+  // カメラ（縦長の画面の下側に主人公と模型、上側にカレンダー）
+  // 場面ごとの「目標」を決め、ばねのように追いかけてなめらかに動かす
+  const MAIN = { pos: [0.04, 2.4, 5.0], look: [0.04, 2.86, 0] };
+  const PROP_CU = { pos: [PX - 0.1, PY + 0.62, PZ + 3.6], look: [PX - 0.1, PY + 0.82, PZ] }; // 模型のアップ
+  const target = (t) => {
+    const s = segAt(t), u = t - s.t, hasProp = !!s.prop;
+    if (s.k === 'hook') return u < 1.7 ? [[0, 3.1, 3.4], [0, 3.25, -1.6]] : MAIN_ALT(u);
+    if ((s.k === 'question' || s.k === 'item') && hasProp && u < 2.0) return [PROP_CU.pos, PROP_CU.look];
+    if (s.k === 'question') return [[-0.05, 2.4, 4.85], [0.0, 2.85, 0]];
+    if (s.k === 'countdown') return [[0.04, 2.38, 4.45], [0.04, 2.8, 0]];
+    if (s.k === 'reveal') return u < 2.6 ? [[0.15, 2.4, 4.35], [0.12, 2.82, 0]] : [MAIN.pos, MAIN.look];
+    if (s.k === 'outro') return [[0.04, 2.36, 4.5], [0.04, 2.82, 0]];
     return [MAIN.pos, MAIN.look];
   };
-  const Pc = new THREE.Vector3(), Lc = new THREE.Vector3(), Pp = new THREE.Vector3(), Lp = new THREE.Vector3();
+  const MAIN_ALT = () => [MAIN.pos, MAIN.look];
+  // ばね（臨界減衰）で目標を追う。最初に全体の動きを計算しておく
+  let path = null; const STEP = 1 / 120;
+  function buildPath(dur) {
+    path = []; const x = new Float64Array(6), v = new Float64Array(6); const [P0, L0] = target(0);
+    x.set([...P0, ...L0]); const w = 4.2; let tt = 0;
+    for (let i = 0; i <= Math.ceil(dur / STEP) + 2; i++) {
+      path.push(Array.from(x));
+      const [P, L] = target(tt); const goal = [...P, ...L];
+      for (let k = 0; k < 4; k++) { const h = STEP / 4; for (let j = 0; j < 6; j++) { const a = w * w * (goal[j] - x[j]) - 2 * w * v[j]; v[j] += a * h; x[j] += v[j] * h; } }
+      tt += STEP;
+    }
+  }
+  const Pc = new THREE.Vector3(), Lc = new THREE.Vector3();
+  const camAt = (t) => { const f = t / STEP, i = Math.min(path.length - 2, Math.floor(f)), r = f - i; return path[i].map((a, j) => a + (path[i + 1][j] - a) * r); };
 
   return {
     scene, camera,
     update(t, dur) {
       const s = segAt(t);
-      // ひとつ前の場面のカメラから 0.45 秒でなめらかにつなぐ
-      const [P, L] = camFor(s, t);
-      Pc.set(...P); Lc.set(...L);
-      const i = segs.indexOf(s);
-      const bl = i > 0 && s.k !== 'countdown' && segs[i - 1].k !== 'countdown' ? smooth((t - s.t) / 0.45) : 1;
-      if (bl < 1) { const [P0, L0] = camFor(segs[i - 1], t); Pp.set(...P0); Lp.set(...L0); Pc.lerpVectors(Pp, Pc, bl); Lc.lerpVectors(Lp, Lc, bl); }
+      if (!path) buildPath(dur);
+      const C = camAt(t); Pc.set(C[0], C[1], C[2]); Lc.set(C[3], C[4], C[5]);
       // 正解のしゅんかんに少しゆれる
       let shake = 0.008;
       for (const r of reveals) if (t >= r && t < r + 0.5) shake += 0.05 * (1 - (t - r) / 0.5);
@@ -600,8 +633,31 @@ function studio(p) {
         conf.instanceMatrix.needsUpdate = true;
       }
 
+      // 模型：あらわれる（ポンとふくらむ）→ ゆっくり回る → 正解でジャンプして一回転 → しぼんで次へ
+      const backOut = (x) => { x = Math.min(1, Math.max(0, x)); const c1 = 1.9; return 1 + (c1 + 1) * (x - 1) ** 3 + c1 * (x - 1) ** 2; };
+      let anyProp = 0;
+      for (const pr of props) {
+        const inK = backOut((t - pr.a - 0.05) / 0.55), outK = 1 - smooth((t - (pr.b - 0.3)) / 0.3);
+        const k = t < pr.a ? 0 : Math.min(inK, outK);
+        pr.g.visible = k > 0.002;
+        if (!pr.g.visible) continue;
+        anyProp = Math.max(anyProp, Math.min(1, k));
+        let spin = 0, jump = 0;
+        for (const r of reveals) if (r >= pr.a && r < pr.b) { const q = (t - r) / 0.9; if (q > 0 && q < 1.4) { spin += Math.PI * 2 * smooth(q); jump += Math.sin(Math.min(1, q) * Math.PI) * 0.35; } }
+        const cdw = s.k === 'countdown' ? Math.sin(t * 14) * 0.06 : 0;
+        pr.g.scale.setScalar(Math.max(0.001, k));
+        pr.g.position.set(PX, PY - 0.4 + Math.sin(t * 1.4) * 0.05 + jump, PZ);
+        pr.g.rotation.set(0, -0.35 + Math.sin(t * 0.6) * 0.55 + spin, cdw);
+        pr.anim(t);
+        if (t - pr.a < 0.9) { const q = (t - pr.a) / 0.9; spark.scale.setScalar(0.5 + q * 1.4); sparkM.opacity = (1 - q) * 0.9; }
+      }
+      if (!props.some((pr) => t - pr.a >= 0 && t - pr.a < 0.9)) sparkM.opacity = 0;
+      holoM.opacity = 0.05 + 0.1 * anyProp + 0.03 * Math.sin(t * 4);
+      padM.emissiveIntensity = 1.0 + 1.5 * anyProp + 2 * flash;
+
       const talking = talks.some(([a, b]) => t >= a && t <= b);
       ch.update(t, { standing: true, base_y: 1.0, talking, actions, fatigue: 0 });
+      ch.root.position.x = CHX;
     },
   };
 }

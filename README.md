@@ -183,6 +183,9 @@ python make_moshimo.py moshimo/episodes/ep01_nemuranai.yaml --preview 0 40  # 0�
 もしもシリーズの3D主人公が、スタジオでクイズを出します。日めくりカレンダーが今日の日付にめくれ、
 問題では考えこみ、カウントダウンではドキドキし、正解でバンザイ（紙ふぶき）、最後に手をふっておじぎします。
 文字カード（問題・選択肢・正解）は3D映像の上に重ねます。
+問題の言葉は3Dの模型になって主人公の横に浮かびます（憲法→巻物、歌合戦→マイク、即位→王冠など54種類。
+`moshimo/sim3d/props.js`、言葉との対応は `shorts/render3d.py` の `PROP_KEYWORDS` と `PROP_OF_EMOJI`）。
+カメラは場面ごとの目標をばねのように追いかけるので、切りかわりもなめらか。60fps で書き出します（`render3d_fps`）。
 
 ```bash
 npm install -g playwright && npx playwright install chromium   # 初回だけ（Node.js が必要）
@@ -191,7 +194,7 @@ python main.py --date 2026-11-23 --wikitext-file tests/fixtures/11月23日.wiki 
 ```
 
 - いつも3Dにしたいときは `config.yaml` に `render3d: true`
-- 3Dの書き出しは 1コマ0.4〜0.8秒ほど（60秒の動画で10〜20分）。早くしたいときは `render3d_scale: 0.67`（720x1280で描いて拡大）
+- 3Dの書き出しは 1コマ0.4〜0.8秒ほど（60fpsで60秒の動画なら30〜40分）。早くしたいときは `render3d_scale: 0.67`（720x1280で描いて拡大）
 - 3Dの場面は `moshimo/sim3d/scenes.js` の `studio`、動きは `moshimo/sim3d/character.js`
 
 ## カスタマイズ
