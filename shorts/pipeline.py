@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import render, tts
+from . import render, tts, tvshow
 from .models import VideoPlan
 
 
@@ -44,15 +44,13 @@ def build_video(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_sile
     # 2) スライド画像 + シーンごとの動画
     segs = []
     for i, (s, (a, dur)) in enumerate(zip(plan.scenes, audios)):
-        img = workdir / f"scene_{i:02d}.png"
-        render.draw_scene(plan, s, i, len(plan.scenes), font, img)
         seg = workdir / f"seg_{i:02d}.mp4"
         if s.speaker and plan.presenter:
-            # しゃべっている人の口を動かす
-            img_o = workdir / f"scene_{i:02d}_open.png"
-            render.draw_scene(plan, s, i, len(plan.scenes), font, img_o, mouth_open=True)
-            render.render_talking(img, img_o, a, dur, max(0.3, dur - gap), seg)
+            # テレビショッピング風：1コマずつ動きをつけて描く
+            tvshow.render_scene(plan, s, font, a, dur, max(0.3, dur - gap), seg, workdir, plan.seed * 100 + i)
         else:
+            img = workdir / f"scene_{i:02d}.png"
+            render.draw_scene(plan, s, i, len(plan.scenes), font, img)
             render.render_segment(img, a, dur, seg, zoom=0.0 if s.choices else 0.06)
         segs.append(seg)
 

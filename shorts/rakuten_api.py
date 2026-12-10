@@ -99,7 +99,15 @@ def pick(keyword: str, affiliate_id: str, referer: str = "", exclude: set[str] |
     if not good:
         return None
     it = good[0]
+    # 商品画像（formatVersion=2 は文字列の並び、1 は {"imageUrl": ...} の並び）
+    imgs = it.get("mediumImageUrls") or []
+    image = imgs[0] if imgs else ""
+    if isinstance(image, dict):
+        image = image.get("imageUrl", "")
+    if image:
+        image = re.sub(r"\?_ex=\d+x\d+", "?_ex=400x400", image)
     return {
+        "image": image,
         "code": str(it.get("itemCode")),
         "name": short_name(str(it.get("itemName", ""))),
         "url": it.get("affiliateUrl") or it.get("itemUrl"),

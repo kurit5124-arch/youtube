@@ -20,6 +20,8 @@ class Scene:
     emoji: str = ""              # このシーンのイラスト
     subtext: str = ""            # text の下に小さめに出す説明
     speaker: str = ""            # しゃべる人（host / guest）。空ならナレーション
+    expr: str = ""               # アシスタントの表情（surprised / happy / love）
+    images: list[str] = field(default_factory=list)  # 商品写真（ローカルのファイル）
 
 
 @dataclass
