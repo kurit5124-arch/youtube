@@ -193,7 +193,7 @@ python main.py --source today --3d                              # 今日の分�
 python main.py --date 2026-11-23 --wikitext-file tests/fixtures/11月23日.wiki --3d   # 試し
 ```
 
-- いつも3Dにしたいときは `config.yaml` に `render3d: true`
+- 今日は何の日クイズは、毎日の自動実行も含めて3D版で作ります（`config.yaml` の `today: render3d: true`。2D版に戻すなら false）
 - 3Dの書き出しは 1コマ0.4〜0.8秒ほど（60fpsで60秒の動画なら30〜40分）。早くしたいときは `render3d_scale: 0.67`（720x1280で描いて拡大）
 - 3Dの場面は `moshimo/sim3d/scenes.js` の `studio`、動きは `moshimo/sim3d/character.js`
 

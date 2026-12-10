@@ -60,7 +60,10 @@ def main() -> int:
         plan = sources.make_plan(source, date, cfg, cdir, args.topic_index, args.slot)
     if not args.no_affiliate:
         affiliate.apply(plan, affiliate.load(cdir))
-    print(f"[plan] {plan.title}")
+    # 今日は何の日クイズは 3D 版で作る（config.yaml の today.render3d）
+    if cfg.get("today", {}).get("render3d") and plan.header.startswith("今日は何の日"):
+        cfg["render3d"] = True
+    print(f"[plan] {plan.title}" + ("（3D）" if cfg.get("render3d") else ""))
     for s in plan.scenes:
         print(f"   - [{s.label}] {s.narration}")
 

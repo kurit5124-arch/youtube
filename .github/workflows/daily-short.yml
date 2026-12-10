@@ -2,8 +2,8 @@ name: 毎日ショート動画を作って投稿
 
 on:
   schedule:
-    # 時刻は UTC。実行開始から投稿まで数分〜20分ほどかかる
-    - cron: "40 21 * * *"   # 朝  6:40 (日本時間) → 7時ごろ「今日は何の日クイズ」
+    # 時刻は UTC。3D版のクイズは書き出しに1時間ほどかかるので早めに始める
+    - cron: "40 19 * * *"   # 朝  4:40 (日本時間) → 6〜7時ごろ「今日は何の日クイズ」（3D）
     # 雑学は YouTube には投稿しない（scripts/print_trivia.py でチャットに届ける）
   workflow_dispatch:
     inputs:
@@ -28,7 +28,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 150   # 3Dの書き出しに時間がかかる
     env:
       TZ: Asia/Tokyo
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -50,6 +50,15 @@ jobs:
       - name: Python ライブラリを入れる
         run: pip install -r requirements.txt
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 3D用のブラウザ（Playwright + Chromium）を入れる
+        run: |
+          npm install -g playwright@1.49.1
+          npx -y playwright@1.49.1 install --with-deps chromium
+
       - name: 動画を作る（＋投稿）
         env:
           IN_SOURCE: ${{ inputs.source }}
@@ -62,7 +71,7 @@ jobs:
           ARGS=()
           # 定期実行はスケジュールごとに中身を決める
           case "$SCHEDULE" in
-            "40 21 * * *") ARGS+=(--source today) ;;
+            "40 19 * * *") ARGS+=(--source today) ;;
           esac
           [ -n "$IN_SOURCE" ] && ARGS+=(--source "$IN_SOURCE")
           [ -n "$IN_SLOT" ] && ARGS+=(--slot "$IN_SLOT")

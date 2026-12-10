@@ -25,6 +25,7 @@ outro_narration: 明日もお楽しみに！チャンネル登録よろしくお
 
 today:
   format: quiz           # quiz = 3択「何年？」クイズ / list = 出来事の紹介
+  render3d: true         # 3D版（動く主人公・日めくり・言葉の3D模型）で作る。false で今までの2D版
   quiz_max_chars: 36     # クイズの問題文の最大文字数
   quiz_max_seconds: 100  # クイズ動画の最大秒数（3問＋祝日・記念日の紹介が入るように長め）
   observance_max_chars: 70  # 「今日は何の日」の説明の最大文字数
