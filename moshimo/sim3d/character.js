@@ -3,6 +3,8 @@
 // 動き（actions）は時間で重なり合いながら切りかわる:
 //   type（タイピング・いつもの動き） yawn（あくび） rub（目をこする） nod（居眠りでカクッ）
 //   look（時計の方を見る） sip（コーヒーを飲む） fear（きょろきょろ怖がる） stretch（のび）
+//   立っているとき（standing）: wave（手をふる） think（あごに手） point（上を指さす）
+//   nervous（ドキドキ） cheer（バンザイ＋ジャンプ） bow（おじぎ）  talking: 口がパクパク
 // fatigue（0〜1）: 眠さ。まぶたが下がり、背中が丸まり、頭がふらつき、くまが濃くなる。
 import * as THREE from './three.module.min.js';
 
@@ -15,7 +17,8 @@ function weight(t, start, dur, fade = 0.35) {
   return Math.min(ease((t - start) / fade), ease((start + dur - t) / fade));
 }
 
-export const ACTION_LEN = { yawn: 2.6, rub: 2.2, nod: 1.8, look: 2.0, sip: 2.6, fear: 2.4, stretch: 2.6 };
+export const ACTION_LEN = { yawn: 2.6, rub: 2.2, nod: 1.8, look: 2.0, sip: 2.6, fear: 2.4, stretch: 2.6,
+  wave: 2.2, think: 3.0, point: 2.4, nervous: 3.0, cheer: 2.4, bow: 1.8 };
 
 export function makeCharacter(opts = {}) {
   const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, ...o });
@@ -136,7 +139,7 @@ export function makeCharacter(opts = {}) {
       if (w.sip && a.s > 0) { const lift = Math.sin(Math.min(1, w.sip_p * 1.2) * Math.PI); const k = w.sip; sx += (-1.3 - 0.55 * lift - sx) * k; sz += (-0.35 - sz) * k; ex += (-1.6 - 0.5 * lift - ex) * k; }
       if (w.fear) { const k = w.fear; sx += (-0.6 - sx) * k; ex += (-2.0 - ex) * k; sz += (a.s * 0.25 - sz) * k; }
       a.shoulder.rotation.set(sx, 0, sz);
-      a.elbow.rotation.set(ex, 0, 0);
+      a.elbow.rotation.set(ex, 0, a.ez || 0);
     }
     // コーヒーカップは飲むときだけ右手にくっつく
     if (mug) {
@@ -145,6 +148,8 @@ export function makeCharacter(opts = {}) {
       arms[1].hand.getWorldPosition(tmp);
       mug.position.lerpVectors(mug.userData.home, tmp.add(new THREE.Vector3(0, 0.02, 0.06)), ease(k * 1.6));
     }
+    // 立っている（クイズのスタジオ）
+    if (st.standing) standPose(t, st, w);
     // 寝ている（ベッドで横になる）
     if (st.sleeping) {
       neck.rotation.set(0.05, 0.25, 0); mouth.scale.set(0.8, 0.5 + 0.25 * Math.max(0, Math.sin(t * 1.1)), 0.6);
@@ -152,6 +157,58 @@ export function makeCharacter(opts = {}) {
       for (const a of arms) { a.shoulder.rotation.set(-0.15, 0, a.s * 0.15); a.elbow.rotation.set(-0.3, 0, 0); }
       for (const l of legs) { l.hip.rotation.x = Math.PI / 2; l.knee.rotation.x = -Math.PI / 2; } // 足をのばす
     } else spine.scale.set(1, 1, 1);
+  }
+
+  // 立ちポーズ。上の座りポーズを上書きする
+  function standPose(t, st, w) {
+    const breathe = Math.sin(t * 1.6);
+    for (const l of legs) { l.hip.rotation.x = Math.PI / 2; l.knee.rotation.x = -Math.PI / 2; }
+    const g = (k) => w[k] || 0, P = (k) => w[k + '_p'] || 0;
+    // 背中・首
+    spine.rotation.x = -0.02 + 0.03 * breathe * 0.3 + 0.75 * Math.sin(Math.min(1, P('bow') * 1.15) * Math.PI) * g('bow') - 0.12 * g('cheer');
+    spine.rotation.z = Math.sin(t * 0.8) * 0.03 + 0.06 * Math.sin(t * 2.2) * g('wave');
+    let nx = 0.02 + Math.sin(t * 0.7) * 0.03, ny = Math.sin(t * 0.45) * 0.12, nz = Math.sin(t * 0.6) * 0.04;
+    nx -= 0.3 * g('point') + 0.18 * g('think') + 0.12 * g('nervous') + 0.2 * g('cheer');
+    nz += 0.22 * g('think') + 0.12 * g('wave');
+    ny += 0.25 * g('think') - 0.2 * g('point') * 0;
+    if (g('nervous')) ny += Math.sin(t * 7) * 0.12 * g('nervous');
+    if (g('cheer')) nz += Math.sin(t * 9) * 0.12 * g('cheer');
+    neck.rotation.set(nx, ny * (1 - g('nervous') * 0.3), nz);
+    // ジャンプ（バンザイ）
+    const jump = g('cheer') * Math.abs(Math.sin(P('cheer') * Math.PI * 3)) * 0.28;
+    root.position.y = (st.base_y ?? 1.0) + jump + 0.01 * breathe;
+    // 目・まゆ・口
+    const blink = (t % 3.3) < 0.12 ? 1 : 0;
+    let closed = Math.max(0.05, blink);
+    closed = Math.max(closed, 0.55 * g('cheer')); // にっこり
+    closed *= 1 - 0.9 * g('nervous');
+    for (const e of eyes) {
+      e.lid.rotation.x = -1.25 + (1.25 + 1.62) * Math.min(1, closed);
+      e.bag.material.opacity = 0;
+      e.brow.rotation.z = e.s * (-0.25 * g('nervous') + 0.18 * g('think') * e.s);
+      e.brow.position.y = 0.095 + 0.03 * g('nervous') + 0.025 * g('cheer') + 0.015 * g('point');
+      e.pupil.position.x = 0.012 * g('think') + Math.sin(t * 0.7) * 0.004;
+      e.pupil.position.y = 0.014 * (g('think') + g('point'));
+    }
+    const talk = st.talking ? 0.12 + 0.28 * Math.abs(Math.sin(t * 13)) * (0.6 + 0.4 * Math.sin(t * 3.1)) : 0;
+    const open = Math.max(talk, 0.75 * g('cheer'), 0.25 * g('nervous') * (0.6 + 0.4 * Math.sin(t * 20)));
+    mouth.scale.set(1.5 + 0.3 * open - 0.6 * g('think'), 0.35 + 1.4 * open, 0.6);
+    // 腕
+    for (const a of arms) {
+      const R = a.s > 0;
+      let sx = -0.08 + 0.03 * breathe, sz = a.s * 0.13, ex = -0.25, ez = 0;
+      const mix = (k, tx, tz, te, tez = 0) => { sx += (tx - sx) * k; sz += (tz - sz) * k; ex += (te - ex) * k; ez += (tez - ez) * k; };
+      if (st.talking && !Object.keys(w).length) { sx += -0.25 * (R ? 1 : 0.6) * (0.5 + 0.5 * Math.sin(t * 2.4 + a.s)); ex -= 0.5; }
+      if (R && g('wave')) mix(g('wave'), -0.2, a.s * 2.55, -0.3 + 0.0, a.s * (0.45 + 0.45 * Math.sin(t * 11)));
+      if (g('think')) R ? mix(g('think'), -1.45, -0.42, -2.25) : mix(g('think'), -0.95, 0.55, -1.35);
+      if (R && g('point')) mix(g('point'), -2.55, a.s * 0.22, -0.05);
+      if (!R && g('point')) mix(g('point'), -0.2, a.s * 0.2, -0.3);
+      if (g('nervous')) mix(g('nervous'), -0.85 + Math.sin(t * 18) * 0.04, -a.s * 0.32, -1.25);
+      if (g('cheer')) mix(g('cheer'), -0.35 + Math.sin(t * 9 + a.s) * 0.12, a.s * 2.75, -0.15);
+      if (g('bow')) mix(g('bow'), -0.25, a.s * 0.05, -0.1);
+      a.shoulder.rotation.set(sx, 0, sz);
+      a.elbow.rotation.set(ex, 0, ez);
+    }
   }
 
   return { root, head, update };

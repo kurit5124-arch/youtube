@@ -178,6 +178,22 @@ python make_moshimo.py moshimo/episodes/ep01_nemuranai.yaml --preview 0 40  # 0�
   - `brain`：3Dの脳。`mode: clean`（老廃物が流れ出る）/ `dirty`（たまっていく）
   - 必要なもの：Node.js と Playwright（Chromium）。1コマ約0.5秒なので、10秒の3D場面で2〜3分かかります。一度作ったものは使い回します
 
+## 7. 今日は何の日クイズの3D版
+
+もしもシリーズの3D主人公が、スタジオでクイズを出します。日めくりカレンダーが今日の日付にめくれ、
+問題では考えこみ、カウントダウンではドキドキし、正解でバンザイ（紙ふぶき）、最後に手をふっておじぎします。
+文字カード（問題・選択肢・正解）は3D映像の上に重ねます。
+
+```bash
+npm install -g playwright && npx playwright install chromium   # 初回だけ（Node.js が必要）
+python main.py --source today --3d                              # 今日の分を3Dで作る
+python main.py --date 2026-11-23 --wikitext-file tests/fixtures/11月23日.wiki --3d   # 試し
+```
+
+- いつも3Dにしたいときは `config.yaml` に `render3d: true`
+- 3Dの書き出しは 1コマ0.4〜0.8秒ほど（60秒の動画で10〜20分）。早くしたいときは `render3d_scale: 0.67`（720x1280で描いて拡大）
+- 3Dの場面は `moshimo/sim3d/scenes.js` の `studio`、動きは `moshimo/sim3d/character.js`
+
 ## カスタマイズ
 
 - **`config.yaml`** … 声（女性/男性）、話す速さ、最大秒数、紹介する出来事の数、公開設定 など
@@ -199,6 +215,7 @@ python make_moshimo.py moshimo/episodes/ep01_nemuranai.yaml --preview 0 40  # 0�
 main.py                     実行の入口
 config.yaml / topics.yaml   設定とネタ帳
 polls.yaml / poll_state.json  多数決のお題帳と、前回の動画・結果の記録
+shorts/render3d.py   # 今日は何の日クイズの3D版（3Dスタジオ＋文字カード）
 shorts/poll.py              多数決（コメント集計・台本作り）
 make_moshimo.py             もしもシリーズの動画を作る入口
 moshimo/                    もしもシリーズのアニメーション（anim.py 絵 / shots.py 場面 / build.py 組み立て / episodes/ 各話 / sim3d/ 3D）

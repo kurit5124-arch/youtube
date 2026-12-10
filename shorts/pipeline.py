@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import render, tts
+from . import render, render3d, tts
 from .models import VideoPlan
 
 
@@ -40,14 +40,18 @@ def build_video(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_sile
         for i in reversed(drop):
             del plan.scenes[i], audios[i]
 
-    # 2) スライド画像 + シーンごとの動画
-    segs = []
-    for i, (s, (a, dur)) in enumerate(zip(plan.scenes, audios)):
-        img = workdir / f"scene_{i:02d}.png"
-        render.draw_scene(plan, s, i, len(plan.scenes), font, img)
-        seg = workdir / f"seg_{i:02d}.mp4"
-        render.render_segment(img, a, dur, seg, zoom=0.0 if s.choices else 0.06)
-        segs.append(seg)
+    # 2) 映像。3D版はスタジオの3D映像に文字カードを重ねて1本で作る
+    if cfg.get("render3d"):
+        seg, _ = render3d.build(plan, audios, cfg, workdir, font, gap)
+        segs = [seg]
+    else:
+        segs = []
+        for i, (s, (a, dur)) in enumerate(zip(plan.scenes, audios)):
+            img = workdir / f"scene_{i:02d}.png"
+            render.draw_scene(plan, s, i, len(plan.scenes), font, img)
+            seg = workdir / f"seg_{i:02d}.mp4"
+            render.render_segment(img, a, dur, seg, zoom=0.0 if s.choices else 0.06)
+            segs.append(seg)
 
     # 3) 結合・BGM・プログレスバー
     total = sum(d for _, d in audios)

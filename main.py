@@ -35,6 +35,8 @@ def main() -> int:
     ap.add_argument("--upload", action="store_true", help="YouTube にアップロードする")
     ap.add_argument("--allow-silent", action="store_true", help="音声合成できないとき無音で続行（動作確認用）")
     ap.add_argument("--no-affiliate", action="store_true", help="説明欄にアフィリエイトリンクを入れない")
+    ap.add_argument("--3d", dest="render3d", action="store_true",
+                    help="3Dのスタジオ（動く主人公・日めくり）で作る。Node.js と Playwright が必要")
     ap.add_argument("--out", default="output", help="出力フォルダ")
     ap.add_argument("--wikitext-file", help="Wikipedia を取りに行かずにこのファイルを使う（動作確認用）")
     args = ap.parse_args()
@@ -48,6 +50,8 @@ def main() -> int:
     tz = ZoneInfo(cfg.get("timezone", "Asia/Tokyo"))
     date = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(tz).date()
     source = args.source or cfg.get("source", "auto")
+    if args.render3d:
+        cfg["render3d"] = True
 
     if args.wikitext_file:
         plan = sources.plan_today(date, cfg, Path(args.wikitext_file).read_text(encoding="utf-8"))

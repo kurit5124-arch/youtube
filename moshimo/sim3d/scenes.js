@@ -378,5 +378,233 @@ function brain(p) {
   };
 }
 
-export const SCENES = { earth, room, brain, car };
+
+// ------------------------------------------------------------------ クイズのスタジオ（縦長）
+// params: date {month, day, weekday, prev_day, prev_weekday}, accent [r,g,b]
+//         segs [{t: 始まり秒, d: 長さ, k: hook/item/question/countdown/reveal/outro, talk: [始, 終] }]
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+  return tx;
+}
+const JP_FONT = '"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans",sans-serif';
+function calendarPage(month, day, weekday) {
+  return canvasTex(512, 600, (g, w, h) => {
+    g.fillStyle = '#fffdf7'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#e8473f'; g.fillRect(0, 0, w, 150);
+    g.fillStyle = '#ffffff'; g.font = `900 96px ${JP_FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(`${month}月`, w / 2, 80);
+    const sun = weekday === '日' || weekday === '祝';
+    g.fillStyle = sun ? '#e8473f' : weekday === '土' ? '#2f6fe0' : '#23232d';
+    g.font = `900 300px ${JP_FONT}`; g.fillText(String(day), w / 2, 345);
+    g.font = `700 64px ${JP_FONT}`; g.fillText(`${weekday}曜日`, w / 2, 530);
+    g.strokeStyle = '#e6e0d2'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);
+  });
+}
+
+function studio(p) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 9 / 16, 0.05, 120);
+  const acc = new THREE.Color(...(p.accent || [255, 214, 10]).map((v) => v / 255));
+  scene.background = new THREE.Color(0x0d1030);
+  scene.fog = new THREE.Fog(0x0d1030, 9, 26);
+  const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, ...o });
+  const add = (geo, mat, x = 0, y = 0, z = 0, parent = scene) => {
+    const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+  };
+
+  // 床と丸いステージ
+  const floor = add(new THREE.PlaneGeometry(60, 60), std(0x1b1840, { roughness: 0.35, metalness: 0.3 }));
+  floor.rotation.x = -Math.PI / 2;
+  add(new THREE.CylinderGeometry(1.7, 1.8, 0.14, 64), std(0xf3f0ff, { roughness: 0.4 }), 0, 0.07, 0);
+  const ringM = new THREE.MeshStandardMaterial({ color: acc, emissive: acc, emissiveIntensity: 1.2 });
+  const ring = add(new THREE.TorusGeometry(1.76, 0.035, 12, 96), ringM, 0, 0.14, 0); ring.rotation.x = Math.PI / 2;
+
+  // 奥の壁：グラデーションとネオンのアーチ
+  const wallTex = canvasTex(256, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a1f6b'); gr.addColorStop(0.6, '#1a1648'); gr.addColorStop(1, '#0f0d2c');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(255,255,255,0.05)';
+    for (let y = 0; y < h; y += 16) for (let x = (y / 16) % 2 ? 8 : 0; x < w; x += 16) g.fillRect(x, y, 3, 3);
+  });
+  add(new THREE.PlaneGeometry(26, 14), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.9 }), 0, 6, -5).castShadow = false;
+  const neon = [];
+  const neonCols = [0xff4fa3, 0x41d9ff, acc.getHex()];
+  for (let i = 0; i < 3; i++) {
+    const m = new THREE.MeshStandardMaterial({ color: neonCols[i], emissive: neonCols[i], emissiveIntensity: 1.5 });
+    const a = add(new THREE.TorusGeometry(2.6 + i * 0.55, 0.05, 10, 120, Math.PI), m, 0, 0.0, -4.6 + i * 0.05);
+    a.castShadow = false; neon.push(a);
+  }
+  // 縦の光の柱
+  const bars = [];
+  for (let i = 0; i < 8; i++) {
+    const x = (i - 3.5) * 1.6; const m = new THREE.MeshBasicMaterial({ color: i % 2 ? 0x41d9ff : 0xff4fa3, transparent: true, opacity: 0.5 });
+    const b = add(new THREE.BoxGeometry(0.08, 12, 0.08), m, x, 6, -4.9); b.castShadow = false; bars.push(b);
+  }
+
+  // カレンダー（日めくり）
+  const d = p.date || { month: 1, day: 1, weekday: '月', prev_day: 31, prev_weekday: '日' };
+  const cal = new THREE.Group(); cal.position.set(0, 3.25, -1.6); scene.add(cal);
+  const CW = 1.3, CH = 1.52;
+  add(new THREE.BoxGeometry(CW + 0.08, CH + 0.08, 0.16), std(0x7a4a2c), 0, 0, -0.1, cal);
+  add(new THREE.BoxGeometry(CW + 0.12, 0.14, 0.24), std(0x2b2b33, { metalness: 0.6, roughness: 0.3 }), 0, CH / 2 + 0.05, 0, cal);
+  const today = add(new THREE.PlaneGeometry(CW, CH), new THREE.MeshStandardMaterial({ map: calendarPage(d.month, d.day, d.weekday), roughness: 0.8 }), 0, 0, 0.0, cal);
+  today.castShadow = false;
+  const hinge = new THREE.Group(); hinge.position.set(0, CH / 2, 0.012); cal.add(hinge);
+  const prevM = new THREE.MeshStandardMaterial({ map: calendarPage(d.prev_month ?? d.month, d.prev_day, d.prev_weekday), roughness: 0.8, side: THREE.DoubleSide, transparent: true });
+  const prev = add(new THREE.PlaneGeometry(CW, CH), prevM, 0, -CH / 2, 0, hinge); prev.castShadow = false;
+  const calLight = new THREE.PointLight(0xfff2dd, 4, 6, 1.6); calLight.position.set(0, 3.4, 0.2); scene.add(calLight);
+
+  // 浮かぶ「？」と立体
+  const qTex = canvasTex(256, 256, (g, w, h) => {
+    g.font = `900 220px ${JP_FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.lineWidth = 18; g.strokeStyle = '#1a1648'; g.strokeText('?', w / 2, h / 2 + 10);
+    g.fillStyle = '#ffffff'; g.fillText('?', w / 2, h / 2 + 10);
+  });
+  const qs = [];
+  const r_ = rand(11);
+  for (let i = 0; i < 7; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: qTex, color: new THREE.Color().setHSL(r_(), 0.8, 0.7), transparent: true }));
+    const side = i % 2 ? 1 : -1;
+    sp.position.set(side * (1.6 + r_() * 1.4), 1.0 + r_() * 4.2, -2.5 + r_() * 1.5);
+    const sc = 0.45 + r_() * 0.4; sp.scale.set(sc, sc, sc); sp.userData = { y: sp.position.y, ph: r_() * 6, sc };
+    scene.add(sp); qs.push(sp);
+  }
+  const shapes = [];
+  const geos = [new THREE.IcosahedronGeometry(0.28, 0), new THREE.TorusGeometry(0.22, 0.08, 12, 30), new THREE.OctahedronGeometry(0.28), new THREE.BoxGeometry(0.34, 0.34, 0.34)];
+  for (let i = 0; i < 8; i++) {
+    const c = new THREE.Color().setHSL((i * 0.13 + 0.05) % 1, 0.75, 0.6);
+    const m = add(geos[i % 4], std(c, { roughness: 0.25, metalness: 0.3, emissive: c, emissiveIntensity: 0.15 }),
+      (i % 2 ? 1 : -1) * (2.0 + r_() * 1.6), 0.6 + r_() * 5.0, -3.4 + r_() * 1.6);
+    m.userData = { y: m.position.y, ph: r_() * 6, sp: 0.4 + r_() * 0.8 }; shapes.push(m);
+  }
+
+  // スポットライトの光の筋（動く）
+  const beams = [];
+  for (const [x, col] of [[-3.2, 0xff4fa3], [3.2, 0x41d9ff], [0, 0xffffff]]) {
+    const g = new THREE.Group(); g.position.set(x, 8.5, -2.5); scene.add(g);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(1.1, 9, 32, 1, true),
+      new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: x === 0 ? 0.06 : 0.1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    cone.position.y = -4.5; g.add(cone); beams.push({ g, x, cone });
+  }
+
+  // 主人公
+  const ch = makeCharacter({});
+  ch.root.position.set(0, 1.0, 0.25); scene.add(ch.root);
+
+  // 光
+  scene.add(new THREE.HemisphereLight(0xc8d4ff, 0x30244a, 0.9));
+  const key = new THREE.SpotLight(0xffffff, 60, 20, 0.5, 0.6, 1.4);
+  key.position.set(1.8, 6.5, 4.5); key.target.position.set(0, 1.4, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+  scene.add(key); scene.add(key.target);
+  const fill = new THREE.DirectionalLight(0xbfd0ff, 0.8); fill.position.set(-4, 3, 5); scene.add(fill);
+  const rim = new THREE.PointLight(0xff6fb7, 6, 8, 1.5); rim.position.set(-1.5, 3, -1.5); scene.add(rim);
+  const rim2 = new THREE.PointLight(0x41d9ff, 6, 8, 1.5); rim2.position.set(1.5, 3, -1.5); scene.add(rim2);
+
+  // 紙ふぶき
+  const N = 260;
+  const conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.07, 0.11), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.6 }), N);
+  conf.frustumCulled = false; scene.add(conf);
+  const cr = rand(5), cdat = [];
+  const palette = [0xff4fa3, 0x41d9ff, 0xffd60a, 0x7cf29c, 0xffffff, acc.getHex()];
+  for (let i = 0; i < N; i++) {
+    const side = i % 2 ? 1 : -1;
+    cdat.push({ x: side * (1.2 + cr() * 0.6), y: 0.3, vx: -side * (0.6 + cr() * 2.2), vy: 6 + cr() * 4, vz: (cr() - 0.3) * 2.4,
+                rs: [cr() * 9, cr() * 9, cr() * 9], ph: cr() * 6 });
+    conf.setColorAt(i, new THREE.Color(palette[i % palette.length]));
+  }
+  const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3();
+
+  const segs = p.segs || [{ t: 0, d: 6, k: 'hook' }];
+  // 場面の種類 → 主人公の動き
+  const actions = [];
+  for (const s of segs) {
+    const A = (doo, off = 0.15, len) => actions.push({ do: doo, at: s.t + off, ...(len ? { len } : {}) });
+    if (s.k === 'hook') A('wave', 1.4, 2.4);
+    else if (s.k === 'item') A('point', 0.2, Math.min(2.8, s.d - 0.2));
+    else if (s.k === 'question') A('think', 0.6, Math.max(2.0, s.d - 0.6));
+    else if (s.k === 'countdown') A('nervous', 0.0, s.d);
+    else if (s.k === 'reveal') A('cheer', 0.55, 2.4);
+    else if (s.k === 'outro') { A('wave', 0.2, Math.min(2.4, s.d * 0.55)); A('bow', Math.max(0.6, s.d - 2.0), 1.8); }
+  }
+  const segAt = (t) => { let c = segs[0]; for (const s of segs) if (t >= s.t) c = s; return c; };
+  const reveals = segs.filter((s) => s.k === 'reveal').map((s) => s.t + 0.55);
+  const talks = segs.filter((s) => s.talk).map((s) => s.talk);
+
+  // カメラ（縦長の画面の下側に主人公、上側にカレンダー）
+  const MAIN = { pos: [0, 2.4, 5.0], look: [0, 2.86, 0] };
+  const camFor = (s, t) => {
+    const u = t - s.t;
+    if (s.k === 'hook') {
+      const k = smooth((u - 1.6) / 1.6);
+      const P = [0, 3.1 + (MAIN.pos[1] - 3.1) * k, 3.4 + (MAIN.pos[2] - 3.4) * k];
+      const L = [0, 3.25 + (MAIN.look[1] - 3.25) * k, -1.6 + (MAIN.look[2] + 1.6) * k];
+      return [P, L];
+    }
+    if (s.k === 'countdown') { const k = smooth(u / 3.2); return [[0, 2.35, 5.0 - 0.7 * k], [0, 2.86 - 0.02 * k, 0]]; }
+    if (s.k === 'reveal') { const k = smooth(u / 0.5) * (1 - smooth((u - 2.2) / 1.0)); return [[0.25 * k, 2.38, 4.4 + 0.6 * (1 - k)], MAIN.look]; }
+    if (s.k === 'outro') { const k = smooth(u / Math.max(1, s.d)); return [[0.3 * Math.sin(k * 1.5), 2.35, 5.0 - 0.6 * k], MAIN.look]; }
+    if (s.k === 'question') { const k = smooth(u / Math.max(1, s.d)); return [[0.35 - 0.7 * k, 2.4, 5.0], MAIN.look]; }
+    return [MAIN.pos, MAIN.look];
+  };
+  const Pc = new THREE.Vector3(), Lc = new THREE.Vector3(), Pp = new THREE.Vector3(), Lp = new THREE.Vector3();
+
+  return {
+    scene, camera,
+    update(t, dur) {
+      const s = segAt(t);
+      // ひとつ前の場面のカメラから 0.45 秒でなめらかにつなぐ
+      const [P, L] = camFor(s, t);
+      Pc.set(...P); Lc.set(...L);
+      const i = segs.indexOf(s);
+      const bl = i > 0 && s.k !== 'countdown' && segs[i - 1].k !== 'countdown' ? smooth((t - s.t) / 0.45) : 1;
+      if (bl < 1) { const [P0, L0] = camFor(segs[i - 1], t); Pp.set(...P0); Lp.set(...L0); Pc.lerpVectors(Pp, Pc, bl); Lc.lerpVectors(Lp, Lc, bl); }
+      // 正解のしゅんかんに少しゆれる
+      let shake = 0.008;
+      for (const r of reveals) if (t >= r && t < r + 0.5) shake += 0.05 * (1 - (t - r) / 0.5);
+      camera.position.set(Pc.x + Math.sin(t * 1.7) * shake + Math.sin(t * 37) * (shake - 0.008), Pc.y + Math.sin(t * 2.3 + 1) * shake + Math.cos(t * 41) * (shake - 0.008), Pc.z);
+      camera.lookAt(Lc);
+
+      // 日めくり：前の日のページがめくれて今日になる
+      const fk = smooth((t - 0.5) / 0.9);
+      hinge.rotation.x = -fk * Math.PI * 0.92; prevM.opacity = 1 - smooth((t - 1.0) / 0.4);
+      prev.visible = prevM.opacity > 0.01;
+      cal.rotation.y = Math.sin(t * 0.5) * 0.06; cal.position.y = 3.25 + Math.sin(t * 1.1) * 0.03;
+
+      // 光の演出
+      let flash = 0;
+      for (const r of reveals) if (t >= r) flash = Math.max(flash, Math.exp(-(t - r) * 2.2));
+      const cd = s.k === 'countdown' ? Math.exp(-((t - s.t) % 1) * 5) : 0; // 1秒ごとに脈打つ
+      ringM.emissiveIntensity = 1.0 + 3 * flash + 2 * cd + 0.3 * Math.sin(t * 3);
+      neon.forEach((n, j) => { n.material.emissiveIntensity = 1.2 + 0.6 * Math.sin(t * 2 + j * 1.3) + 3 * flash; });
+      bars.forEach((b, j) => { b.material.opacity = 0.25 + 0.25 * Math.max(0, Math.sin(t * 2.5 - j * 0.7)) + 0.4 * flash; });
+      beams.forEach((b, j) => { b.g.rotation.z = (b.x === 0 ? 0 : Math.sin(t * 0.7 + j * 2) * 0.35 + (b.x > 0 ? 0.25 : -0.25)); b.cone.material.opacity = (b.x === 0 ? 0.05 : 0.09) + 0.15 * flash; });
+      key.intensity = 60 + 50 * flash;
+      for (const q of qs) { const u = q.userData; q.position.y = u.y + Math.sin(t * 0.9 + u.ph) * 0.15; q.material.rotation = Math.sin(t * 0.8 + u.ph) * 0.25; const sc = u.sc * (1 + 0.5 * flash); q.scale.set(sc, sc, sc); }
+      for (const m of shapes) { const u = m.userData; m.position.y = u.y + Math.sin(t * u.sp + u.ph) * 0.2; m.rotation.set(t * u.sp, t * u.sp * 0.7 + u.ph, 0); }
+
+      // 紙ふぶき（いちばん最近の正解発表から）
+      let rt = -1; for (const r of reveals) if (t >= r) rt = t - r;
+      conf.visible = rt >= 0 && rt < 3.6;
+      if (conf.visible) {
+        for (let n = 0; n < N; n++) {
+          const c = cdat[n]; const tt = Math.max(0, rt - (n % 13) * 0.012);
+          const drag = 1.6, f = (1 - Math.exp(-drag * tt)) / drag; // 空気の抵抗
+          const x = c.x + c.vx * f + Math.sin(tt * 3 + c.ph) * 0.15 * tt;
+          const y = c.y + c.vy * f - 3.0 * tt + 0.0;
+          const z = 0.5 + c.vz * f;
+          E.set(c.rs[0] * tt + c.ph, c.rs[1] * tt, c.rs[2] * tt); Q.setFromEuler(E);
+          M4.compose(V.set(x, Math.max(0.16, y), z), Q, S.set(1, 1, 1)); conf.setMatrixAt(n, M4);
+        }
+        conf.instanceMatrix.needsUpdate = true;
+      }
+
+      const talking = talks.some(([a, b]) => t >= a && t <= b);
+      ch.update(t, { standing: true, base_y: 1.0, talking, actions, fatigue: 0 });
+    },
+  };
+}
+
+export const SCENES = { earth, room, brain, car, studio };
 export { THREE };
