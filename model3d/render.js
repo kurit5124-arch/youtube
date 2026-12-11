@@ -32,7 +32,7 @@ const server = http.createServer((req, res) => {
   const browser = await chromium.launch(opts);
   const page = await browser.newPage({ viewport: { width, height } });
   page.on("pageerror", (e) => console.error("[3d] page error:", e.message));
-  page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.error("[3d] console:", m.text().slice(0, 600)); });
+  page.on("console", (m) => { if (m.type() === "error" || (m.type() === "warning" && !m.text().includes("GPU stall"))) console.error("[3d] console:", m.text().slice(0, 600)); });
   await page.goto(`http://127.0.0.1:${port}/${job.model || "cat"}.html?size=${size}&w=${width}&h=${height}`);
   await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
 
