@@ -3,6 +3,7 @@
 impact … 大きな文字が出るときの「ドン」
 whoosh … 場面が切り替わるときの「シュッ」
 pop    … 選択肢やボタンが出るときの「ポン」
+gavel  … 判決の場面と投票で鳴る木づち「カン！カン！」（チャンネルの決め音）
 """
 from __future__ import annotations
 
@@ -38,7 +39,21 @@ def _pop() -> np.ndarray:
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 25) * 0.6
 
 
-MAKERS = {"impact": _impact, "whoosh": _whoosh, "pop": _pop}
+def _gavel() -> np.ndarray:
+    """裁判官の木づち「カン！カン！」（チャンネルの決め音）。"""
+    one_n = int(0.18 * SR)
+    t = np.arange(one_n) / SR
+    rng = np.random.default_rng(4)
+    knock = (np.sin(2 * np.pi * 1250 * t) * 0.6 + np.sin(2 * np.pi * 2100 * t) * 0.3
+             + rng.normal(0, 1, one_n) * 0.25) * np.exp(-t * 38)
+    out = np.zeros(int(0.5 * SR))
+    for start in (0.0, 0.22):
+        i = int(start * SR)
+        out[i:i + one_n] += knock
+    return out * 0.9
+
+
+MAKERS = {"impact": _impact, "whoosh": _whoosh, "pop": _pop, "gavel": _gavel}
 
 
 def path(name: str, folder: Path) -> Path:

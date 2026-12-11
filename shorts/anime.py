@@ -25,6 +25,7 @@ THEMES = [
     ((120, 214, 255), (88, 120, 255), (224, 244, 255), (255, 92, 141)),
     ((255, 170, 205), (190, 110, 255), (255, 232, 245), (60, 60, 200)),
     ((160, 235, 170), (40, 170, 140), (232, 255, 236), (255, 120, 40)),
+    ((70, 86, 160), (26, 34, 80), (96, 114, 194), (240, 186, 50)),   # 4: チャンネルの色（紺と金）
 ]
 INK = (24, 24, 32)
 RED = (230, 57, 70)
@@ -293,7 +294,9 @@ class SceneAnimator:
         self.plan, self.s, self.idx, self.total, self.fp, self.dur = plan, scene, idx, total, font_path, dur
         self.narrator = narrator
         rng = random.Random(plan.seed)
-        self.theme = THEMES[rng.randrange(len(THEMES))]
+        pick = rng.randrange(4)
+        self.theme = THEMES[plan.palette] if plan.palette is not None and plan.palette < len(THEMES) else THEMES[pick]
+        self.mascot_on = bool(getattr(plan, "palette", None) == 4)  # チャンネルの色のときはハンケツくんも出す
         strong = scene.kind in ("hook", "verdict") or scene.reveal
         self.bgs = [_speed_lines(self.theme, plan.seed * 100 + idx * 7 + k, 1.6 if strong else 1.0)
                     for k in range(3)]
@@ -339,7 +342,8 @@ class SceneAnimator:
         td = ImageDraw.Draw(tag)
         td.rectangle([14, 18, w + 14, 108], fill=INK)
         td.rectangle([4, 8, w + 4, 98], fill=col)
-        td.text((w // 2 + 4, 53), self.s.label, font=f, fill=(255, 255, 255), anchor="mm")
+        light = (col[0] * 299 + col[1] * 587 + col[2] * 114) / 1000 > 170
+        td.text((w // 2 + 4, 53), self.s.label, font=f, fill=INK if light else (255, 255, 255), anchor="mm")
         k = _ease_back(t / 0.3)
         x = {"left": 60 + w / 2, "right": W - 60 - w / 2}.get(self.role, W / 2)
         _paste_scaled(img, tag, x - (1 - k) * (600 if self.role == "left" else -600 if self.role == "right" else 0),
@@ -407,6 +411,7 @@ class SceneAnimator:
                 else:
                     ccx, ccy = W / 2, (box[1] + box[3]) / 2
                     _paste_scaled(img, layer, ccx * (1 - k) + W * k / 2, ccy * (1 - k) + H * k / 2, k)
+        self._avatar(img, t, talk)
         big = self.art.get("big")
         if self.art.get("cta_mini"):
             t_cta = max(0.0, self._word_time("チャンネル", 0.6) - 0.35)
@@ -442,17 +447,43 @@ class SceneAnimator:
             out = out.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
         return out
 
+    def _mascot_expr(self) -> str:
+        if self.s.choices:
+            return "happy"
+        if self.idx == 0:
+            return "shock"
+        bg = (self.art or {}).get("bg")
+        if bg == "courtroom":
+            return "serious"
+        if any(c.get("expr") in ("angry", "sad") for c in (self.art or {}).get("cast", [])):
+            return "worried"
+        return "neutral"
+
+    def _avatar(self, img: Image.Image, t: float, talk: float) -> None:
+        """解説役ハンケツくんのアイコン（字幕の右上。声に合わせて口が動く）。"""
+        if not self.mascot_on:
+            return
+        k = 1.0 if self.idx == 0 else _ease_back((t - 0.05) / 0.3)
+        if k <= 0:
+            return
+        im = illust.mascot(self._mascot_expr(), talk > 0.25, (t + 0.7) % 3.1 < 0.12)
+        bob = math.sin(t * 5) * 4 - talk * 8
+        _paste_scaled(img, im, W - 160, 462 + bob, 0.72 * k)
+
     def sfx_events(self) -> list[tuple[str, float]]:
         """この場面で鳴らす効果音（名前, 秒）。"""
         ev: list[tuple[str, float]] = []
         if self.idx > 0:
             ev.append(("whoosh", 0.0))
         if self.art.get("big"):
-            ev.append(("impact", 0.0 if self.idx == 0 else 0.25))
+            court = self.art.get("bg") == "courtroom" and self.mascot_on
+            ev.append(("gavel" if court else "impact", 0.0 if self.idx == 0 else 0.25))
         if self.art.get("cta_mini"):
             ev.append(("pop", self._word_time("登録", 0.75)))
         if self.s.choices:
             ev += [("pop", 0.5), ("pop", 0.75)]
+            if self.mascot_on:
+                ev.append(("gavel", self._word_time("任せた", 0.85) - 0.3 if self.block else self.dur * 0.85))
         return ev
 
     def _word_time(self, word: str, fallback: float) -> float:
@@ -547,6 +578,7 @@ class SceneAnimator:
             self._hook(img, d, t, talk)
         elif s.choices:
             self._choices(img, d, t, talk)
+            self._avatar(img, t, talk)
         elif s.kind == "outro":
             self._outro(img, d, t, talk)
         else:
@@ -682,7 +714,7 @@ def render_segment(plan: VideoPlan, scene: Scene, idx: int, total: int, font_pat
     inputs = ["-i", str(audio)]
     fc = "[1:a]apad,aresample=44100,aformat=channel_layouts=stereo[v0]"
     mix = ["[v0]"]
-    events = anim.sfx_events() if (cfg or {}).get("sfx", True) and scene.art else []
+    events = anim.sfx_events() if (cfg or {}).get("sfx", True) and (scene.art or (scene.choices and anim.mascot_on)) else []
     for k, (name, at) in enumerate(events):
         from . import sfx
         inputs += ["-i", str(sfx.path(name, out.parent))]

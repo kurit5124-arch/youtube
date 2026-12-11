@@ -11,6 +11,7 @@ from .models import Scene, VideoPlan
 
 
 EARLY_CTA = "チャンネル登録と高評価して見てね！"
+CATCHPHRASE = "判決は、キミに任せたのだ！"   # 毎回の締めの決めぜりふ
 
 
 def _s(text: str) -> str:
@@ -32,7 +33,7 @@ def plan_story(st: dict, date: dt.date) -> VideoPlan:
         if sc.get("choices"):
             narr = _s(sc["narration"])
             if not end_cta:  # 投票で終わる。最後の一言で最初の問いに戻る（ループ）
-                narr += "コメントで教えてね！"
+                narr += CATCHPHRASE
             scenes.append(Scene(kind="case", label=sc.get("label", "あなたはどう思う？"), text=sc["text"],
                                 choices=[f"A {sc['choices'][0]}", f"B {sc['choices'][1]}"],
                                 narration=narr))
@@ -50,6 +51,7 @@ def plan_story(st: dict, date: dt.date) -> VideoPlan:
     return VideoPlan(header=st.get("header", st["title"]), subheader=st.get("subheader", ""), scenes=scenes,
                      title=st.get("youtube_title", st["title"]), description=st.get("description", ""),
                      tags=tags, seed=date.toordinal() + len(st["title"]), style="anime",
+                     palette=st.get("palette", 4),  # 4 = チャンネルの色（紺と金）＋ハンケツくん
                      bgm=st.get("bgm", ""), category_id=st.get("category_id"))
 
 

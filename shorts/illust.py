@@ -335,3 +335,72 @@ def shadow(width: int) -> Image.Image:
 
 def bob(t: float, k: int) -> float:
     return math.sin(t * 3 + k * 1.7) * 6
+
+
+# ---------------------------------------------------------------- チャンネルのオリジナルキャラ「ハンケツくん」
+NAVY = (32, 44, 96)
+GOLD = (240, 186, 50)
+
+
+@lru_cache(maxsize=64)
+def mascot(expr: str = "neutral", talking: bool = False, blink: bool = False) -> Image.Image:
+    """解説役のハンケツくん（胸から上、300x300 の丸いアイコン）。
+
+    黒い法服・白いえり・丸めがね・金の天秤バッジ・頭のアンテナ毛がトレードマーク。
+    """
+    S = 300
+    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse([4, 4, S - 4, S - 4], fill=GOLD, outline=INK, width=8)          # 金の丸わく
+    d.ellipse([18, 18, S - 18, S - 18], fill=(250, 244, 226))
+    inner = Image.new("L", (S, S), 0)
+    ImageDraw.Draw(inner).ellipse([18, 18, S - 18, S - 18], fill=255)
+    body = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    b = ImageDraw.Draw(body)
+    b.rounded_rectangle([50, 210, 250, 330], radius=60, fill=(28, 28, 34), outline=INK, width=6)  # 法服
+    b.polygon([(118, 210), (150, 262), (182, 210)], fill=(255, 255, 255), outline=INK)          # えり
+    b.ellipse([186, 238, 222, 274], fill=GOLD, outline=INK, width=4)                            # バッジ
+    b.line([(204, 246), (204, 266)], fill=INK, width=3)
+    b.line([(194, 250), (214, 250)], fill=INK, width=3)
+    b.ellipse([70, 50, 230, 214], fill=SKIN, outline=INK, width=6)                             # 顔
+    b.chord([66, 40, 234, 170], 180, 360, fill=NAVY, outline=INK, width=6)                     # 紺の髪
+    b.polygon([(72, 112), (110, 82), (150, 104), (190, 80), (228, 112), (228, 100), (72, 100)], fill=NAVY)
+    b.line([(150, 48), (164, 28)], fill=NAVY, width=9)                                         # アンテナ毛
+    b.ellipse([156, 18, 176, 38], fill=GOLD, outline=INK, width=3)
+    for x in (118, 182):                                                                       # 丸めがね
+        b.ellipse([x - 26, 120, x + 26, 168], fill=(255, 255, 255), outline=INK, width=5)
+    b.line([(144, 142), (156, 142)], fill=INK, width=5)
+    ex, ey = (118, 182), 144
+    if blink:
+        for x in ex:
+            b.line([(x - 12, ey), (x + 12, ey)], fill=INK, width=5)
+    elif expr == "happy":
+        for x in ex:
+            b.arc([x - 13, ey - 10, x + 13, ey + 10], 200, 340, fill=INK, width=5)
+    elif expr == "shock":
+        for x in ex:
+            b.ellipse([x - 9, ey - 9, x + 9, ey + 9], fill=INK)
+        for k in range(3):
+            b.line([(96 + k * 22, 66), (96 + k * 22, 96)], fill=(90, 110, 220), width=4)
+    else:
+        for x in ex:
+            b.ellipse([x - 7, ey - 9, x + 7, ey + 9], fill=INK)
+    brow = {"serious": [((96, 110), (136, 116)), ((164, 116), (204, 110))],
+            "worried": [((98, 116), (136, 106)), ((164, 106), (202, 116))]}.get(expr)
+    if brow:
+        for a, c in brow:
+            b.line([a, c], fill=INK, width=6)
+    mx, my = 150, 190
+    if talking:
+        b.ellipse([mx - 18, my - 10, mx + 18, my + 18], fill=(150, 40, 50), outline=INK, width=4)
+    elif expr == "happy":
+        b.chord([mx - 22, my - 14, mx + 22, my + 16], 0, 180, fill=(150, 40, 50), outline=INK, width=4)
+    elif expr == "shock":
+        b.ellipse([mx - 12, my - 8, mx + 12, my + 16], fill=(120, 30, 40), outline=INK, width=4)
+    elif expr == "worried":
+        b.line([(mx - 18, my + 4), (mx - 6, my - 2), (mx + 6, my + 4), (mx + 18, my - 2)], fill=INK, width=5)
+    else:
+        b.line([(mx - 16, my + 2), (mx + 16, my + 2)], fill=INK, width=5)
+    img.paste(body, (0, 0), Image.composite(body.getchannel("A"), Image.new("L", (S, S), 0), inner))
+    ImageDraw.Draw(img).ellipse([4, 4, S - 4, S - 4], outline=INK, width=8)
+    return img
