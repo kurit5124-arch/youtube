@@ -144,6 +144,7 @@ python scripts/build_affiliate_site.py              # まとめページを site
   - ミツバチ `model3d: bee` … `intro` 飛んでくる / `talk` / `jar` ハチミツのびん / `spoon` スプーン / `warn` 首を振って× / `outro` 飛び去る
   - ペンギン `model3d: penguin` … `intro` よちよち現れる / `talk` / `sun` 太陽で暑がる / `xray` 体が透けて長い脚が見える / `swim` 高速で泳ぐ / `outro` 去っていく
   - 犬 `model3d: dog` … `intro` トコトコ現れる / `talk` / `nose` 虫めがねで鼻紋 / `pant` ハァハァ・肉球に汗 / `sniff` においをかぐ / `outro` 去っていく
+  - キツネ `model3d: fox` + `model3d_full: true` … 雪の夜の森ごと画面いっぱいに描くリアル寄りの3D（毛皮シェル＋メタボール体）。`intro` 歩いて現れる / `talk` / `pounce` 北東へジャンプして雪に突っ込む / `violet` しっぽの付け根にスミレ / `climb` 木に登る / `outro` 去っていく。毛の描画が重いので 540x960 で描いて拡大します（1コマ約0.6秒）
   初回だけ `cd model3d && npm install && npx playwright install chromium` が必要です（無いときは絵文字イラストで代用）
 - **`assets/bgm/`** … BGM。プログラムで作曲したオリジナル曲が3曲入っていて、日替わりで使われます。`python scripts/make_bgm.py` で作り直せます。好きな曲（著作権フリーのもの）の mp3 を置けば追加できます
 - **`shorts/render.py`** … 色・レイアウト（`PALETTES` で配色を追加）

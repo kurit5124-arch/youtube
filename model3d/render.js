@@ -25,12 +25,15 @@ const server = http.createServer((req, res) => {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const port = server.address().port;
   const size = job.size || 900, fps = job.fps || 30;
+  // fullscreen: 背景まで3Dで描く縦長の画面（端をぼかさない）
+  const width = job.width || size, height = job.height || size, full = !!job.fullscreen;
   const opts = { args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] };
   if (process.env.CHROMIUM_PATH) opts.executablePath = process.env.CHROMIUM_PATH;
   const browser = await chromium.launch(opts);
-  const page = await browser.newPage({ viewport: { width: size, height: size } });
+  const page = await browser.newPage({ viewport: { width, height } });
   page.on("pageerror", (e) => console.error("[3d] page error:", e.message));
-  await page.goto(`http://127.0.0.1:${port}/${job.model || "cat"}.html?size=${size}`);
+  page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.error("[3d] console:", m.text().slice(0, 600)); });
+  await page.goto(`http://127.0.0.1:${port}/${job.model || "cat"}.html?size=${size}&w=${width}&h=${height}`);
   await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
 
   let count = 0;
@@ -40,8 +43,9 @@ const server = http.createServer((req, res) => {
     const n = Math.max(1, Math.round(sc.duration * fps));
     for (let f = 0; f < n; f++) {
       const m = sc.mouth && sc.mouth.length ? sc.mouth[Math.min(f, sc.mouth.length - 1)] : 0;
-      const data = await page.evaluate(([a, t, T, m]) => {
+      const data = await page.evaluate(([a, t, T, m, full]) => {
         window.renderFrame(a, t, T, m);
+        if (full) return document.querySelector("canvas").toDataURL("image/jpeg", 0.92);
         // 描画範囲の端（下・左右）をふんわり透明にして、動画に重ねたとき四角い切れ目が見えないようにする
         const src = document.querySelector("canvas");
         const out = window.__fadeCanvas || (window.__fadeCanvas = document.createElement("canvas"));
@@ -60,8 +64,8 @@ const server = http.createServer((req, res) => {
         h.addColorStop(0.94, "rgba(0,0,0,1)"); h.addColorStop(1, "rgba(0,0,0,0)");
         g.fillStyle = h; g.fillRect(0, 0, W, H);
         return out.toDataURL("image/png");
-      }, [sc.action, f / fps, sc.duration, m]);
-      fs.writeFileSync(path.join(sc.out, `f_${String(f).padStart(5, "0")}.png`), Buffer.from(data.split(",")[1], "base64"));
+      }, [sc.action, f / fps, sc.duration, m, full]);
+      fs.writeFileSync(path.join(sc.out, `f_${String(f).padStart(5, "0")}.${full ? "jpg" : "png"}`), Buffer.from(data.split(",")[1], "base64"));
       count++;
     }
     console.log(`[3d] ${sc.action}: ${n}コマ`);

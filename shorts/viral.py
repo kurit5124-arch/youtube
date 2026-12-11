@@ -141,18 +141,36 @@ def _draw_rich(img, runs, font_path, center_y, max_w, size, hi, stroke, min_size
 
 
 # ------------------------------------------------------------ 背景・固定部分
-def _base(plan: VideoPlan, th: dict, font_path: str) -> Image.Image:
-    top, bottom = th["bg"]
-    img = Image.new("RGB", (W, H))
+def _shade() -> Image.Image:
+    """画面いっぱいの3Dの上に文字を読みやすくするため、上と下だけ暗くする透明レイヤー。"""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     px = ImageDraw.Draw(img)
     for y in range(H):
-        t = y / (H - 1)
-        px.line([(0, y), (W, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(top, bottom)))
-    img = img.convert("RGBA")
-    # 中央のスポットライト
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse([W / 2 - 430, 760 - 430, W / 2 + 430, 760 + 430], fill=th["glow"] + (110,))
-    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(120)))
+        a = 0.0
+        if y < 620:
+            a = 200 * (1 - y / 620) ** 1.4
+        elif y > 1230:
+            a = 215 * ((y - 1230) / (H - 1230)) ** 1.2
+        if a > 0:
+            px.line([(0, y), (W, y)], fill=(0, 0, 0, int(a)))
+    return img
+
+
+def _base(plan: VideoPlan, th: dict, font_path: str, full: bool = False) -> Image.Image:
+    if full:  # 背景は3D側。上下を暗くした透明レイヤーに文字を書く
+        img = _shade()
+    else:
+        top, bottom = th["bg"]
+        img = Image.new("RGB", (W, H))
+        px = ImageDraw.Draw(img)
+        for y in range(H):
+            t = y / (H - 1)
+            px.line([(0, y), (W, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(top, bottom)))
+        img = img.convert("RGBA")
+        # 中央のスポットライト
+        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(glow).ellipse([W / 2 - 430, 760 - 430, W / 2 + 430, 760 + 430], fill=th["glow"] + (110,))
+        img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(120)))
 
     # シリーズ名の帯
     d = ImageDraw.Draw(img)
@@ -237,6 +255,7 @@ def _boom(path: Path) -> None:
 # ------------------------------------------------------------ 3Dモデル
 MODEL_DIR = Path(__file__).resolve().parent.parent / "model3d"
 MODEL_PX, MODEL_Y = 1000, 540  # 画面に置く大きさと上端の位置
+FULL_W, FULL_H = 540, 960       # 画面いっぱいの3Dを描く解像度（毛の描画が重いので半分で描いて拡大）
 
 
 def _mouth_curve(words, n_frames: int, lead: float) -> list[float]:
@@ -268,9 +287,12 @@ def _render_3d(plan: VideoPlan, jobs, workdir: Path, lead: float) -> dict[int, P
                        "mouth": _mouth_curve(words, n, lead) if (s.anim or "talk") not in ("purr",) else []})
         dirs[i] = d
     job = workdir / "model3d_job.json"
-    job.write_text(json.dumps({"model": plan.model3d, "size": MODEL_PX, "fps": FPS, "scenes": scenes}), encoding="utf-8")
+    spec = {"model": plan.model3d, "size": MODEL_PX, "fps": FPS, "scenes": scenes}
+    if plan.model3d_full:
+        spec.update(fullscreen=True, width=FULL_W, height=FULL_H)
+    job.write_text(json.dumps(spec), encoding="utf-8")
     try:
-        subprocess.run(["node", str(MODEL_DIR / "render.js"), str(job)], check=True, timeout=1800)
+        subprocess.run(["node", str(MODEL_DIR / "render.js"), str(job)], check=True, timeout=5400)
     except Exception as e:  # noqa: BLE001
         print(f"[warn] 3Dの描画に失敗したのでイラストで代用します: {e}")
         return {}
@@ -283,7 +305,8 @@ def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bo
     font_path = _font(cfg.get("font"))
     gap = float(cfg.get("scene_gap", 0.2))
     lead = 0.25  # 「ドン」のあとに声が始まるまで
-    base = _base(plan, th, font_path)
+    full = bool(plan.model3d and plan.model3d_full)
+    base = _base(plan, th, font_path, full)
     boom = workdir / "boom.wav"
     _boom(boom)
 
@@ -309,12 +332,12 @@ def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bo
     for i, (s, audio, seg_dur, dur, words) in enumerate(jobs):
         layer = _scene_layer(base, s, th, font_path, with_emoji=i not in model_dirs)
         caps = _chunks(s.narration, words, dur)
-        cap_y = 1470 if model_dirs else 1390
+        cap_y = 1560 if full else 1470 if model_dirs else 1390
         frames = []
         use3d = i in model_dirs
         if use3d:  # 背景は1枚、字幕は透明な別レイヤー（猫の上に重ねる）
             bgp = workdir / f"bg_{i:02d}.png"
-            layer.convert("RGB").save(bgp)
+            (layer if full else layer.convert("RGB")).save(bgp)
         for k, (t0, text) in enumerate(caps):
             img = Image.new("RGBA", (W, H), (0, 0, 0, 0)) if use3d else layer.copy()
             _draw_rich(img, _runs(text, "「", "」"), font_path, cap_y, W - 80, 118, th["hi"], 0.12,
@@ -331,7 +354,18 @@ def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bo
         n = max(1, int(seg_dur * FPS))
         enc = ["-map", "[v]", "-map", "1:a", "-t", f"{seg_dur:.3f}", "-c:v", "libx264", "-preset", "veryfast",
                "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(seg)]
-        if i in model_dirs:
+        if i in model_dirs and full:
+            # 3D（背景ごと）を拡大して敷き、その上にタイトル・字幕の透明レイヤーを重ねる
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+                            "-i", str(audio), "-framerate", str(FPS), "-i", str(model_dirs[i] / "f_%05d.jpg"),
+                            "-loop", "1", "-framerate", str(FPS), "-i", str(bgp),
+                            "-filter_complex",
+                            f"[2:v]scale={W}:{H}:flags=lanczos,unsharp=5:5:0.6,noise=alls=5:allf=t,"
+                            f"vignette=PI/5,format=rgba[m];"
+                            f"[3:v]format=rgba[ov];[m][ov]overlay=0:0[bm];"
+                            f"[0:v]fps={FPS},format=rgba[cap];[bm][cap]overlay=0:0:eof_action=repeat,format=yuv420p[v]",
+                            *enc], check=True)
+        elif i in model_dirs:
             # 背景（タイトル・字幕）の上に3Dの猫を重ねる。カメラの動きは3D側でつける
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                             "-i", str(audio), "-framerate", str(FPS), "-i", str(model_dirs[i] / "f_%05d.png"),

@@ -1,0 +1,472 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  犯人のキツネ（リアル版）。毛はシェル法（毛の層を何枚も重ねる）で描き、
+  雪の夜の森を画面いっぱいに描く（背景も3D）。render.js が1コマずつ renderFrame() を呼んで画像にする。
+  ?w=720&h=1280 で縦長に描く。
+-->
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const q = new URLSearchParams(location.search);
+const WIDTH = Number(q.get("w") || q.get("size") || 720), HEIGHT = Number(q.get("h") || q.get("size") || 1280);
+const SHELLS = Number(q.get("shells") || 12);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(WIDTH, HEIGHT);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05060b);
+scene.fog = new THREE.FogExp2(0x070912, 0.075);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.25;
+const camera = new THREE.PerspectiveCamera(30, WIDTH / HEIGHT, 0.1, 80);
+
+// ---------------- ライト（月明かりの青い逆光＋手前の暖かいスポット＋犯人っぽい赤い光）
+scene.add(new THREE.HemisphereLight(0x2a3550, 0x0a0806, 0.6));
+const moon = new THREE.DirectionalLight(0x9db8ff, 2.2);
+moon.position.set(-4, 7, -6); moon.castShadow = true;
+moon.shadow.mapSize.set(2048, 2048); moon.shadow.camera.left = -6; moon.shadow.camera.right = 6;
+moon.shadow.camera.top = 6; moon.shadow.camera.bottom = -6; moon.shadow.bias = -0.0005; moon.shadow.radius = 4;
+scene.add(moon);
+const key = new THREE.SpotLight(0xffd8b0, 60, 18, Math.PI / 7, 0.7, 1.6);
+key.position.set(2.5, 5.5, 5.5); key.target.position.set(0, 0.9, 0); key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024); scene.add(key, key.target);
+const rim = new THREE.PointLight(0xff2030, 22, 9, 1.6); rim.position.set(2.6, 2.0, -2.2); scene.add(rim);
+
+// ---------------- 毛（シェル法）
+// 体は「骨の位置に球を並べて溶け合わせる」メタボールで、継ぎ目のない1つの形にする。
+// 色は球ごとに 赤茶 / クリーム / 黒 の重みを持たせ、境目をなめらかに混ぜる。毛は体の表面に層を重ねて生やす。
+import { MarchingCubes } from "three/addons/objects/MarchingCubes.js";
+const FUR_COLORS = { r: new THREE.Color(0xb8501a), w: new THREE.Color(0xeee3d2), d: new THREE.Color(0x1c120c) };
+const HASH = `
+  float h31(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+`;
+const furCache = new Map();
+const FACE = { uFace: { value: new THREE.Vector3(0, 9, 0) }, uFaceR: { value: 0.1 } };  // 顔のまわりは毛を短く
+/** 毛の材質。shell 0 が地肌、1..SHELLS が毛の層。len は local 単位の毛の長さ、dens は毛の細かさ */
+function furMat(shell, len, dens, solidColor = null) {
+  const k = [shell, len, dens, solidColor].join("/");
+  if (furCache.has(k)) return furCache.get(k);
+  const m = new THREE.MeshStandardMaterial({ color: solidColor ?? 0xffffff, roughness: 0.92, vertexColors: solidColor === null });
+  const h = shell / SHELLS;
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, FACE, { uShell: { value: h }, uLen: { value: len }, uDens: { value: dens },
+      cR: { value: FUR_COLORS.r }, cW: { value: FUR_COLORS.w }, cD: { value: FUR_COLORS.d } });
+    sh.vertexShader = "uniform float uShell; uniform float uLen; uniform vec3 uFace; uniform float uFaceR; varying vec3 vObj;\n" + sh.vertexShader.replace("#include <begin_vertex>",
+      `#include <begin_vertex>
+       vObj = position;
+       float L = uLen;
+       #ifdef USE_COLOR
+         vec3 cw = max(color.rgb, vec3(1e-4)); cw /= (cw.r + cw.g + cw.b);
+         L *= 1.0 - 0.6 * cw.b;                                                   // 黒い足先は短い毛
+         L *= mix(0.22, 1.0, smoothstep(uFaceR * 0.55, uFaceR * 1.25, distance(position, uFace)));  // 顔は短い毛
+       #endif
+       transformed += normalize(normal) * L * uShell;
+       transformed += vec3(0.0, -0.45, -0.6) * L * uShell * uShell;  // 毛は後ろ下向きに流れる`);
+    sh.fragmentShader = "uniform float uShell; uniform float uDens; uniform vec3 cR; uniform vec3 cW; uniform vec3 cD; varying vec3 vObj;\n" + HASH +
+      sh.fragmentShader.replace("#include <color_fragment>", solidColor === null ? `
+       vec3 wgt = max(vColor, vec3(1e-4)); wgt /= (wgt.r + wgt.g + wgt.b);
+       diffuseColor.rgb = cR * wgt.r + cW * wgt.g + cD * wgt.b;` : "")
+      .replace("#include <map_fragment>", `
+       vec3 cell = floor(vObj * uDens);
+       float hl = h31(cell), hv = h31(cell + 17.0);
+       float rr = length(fract(vObj * uDens) - 0.5);                // 毛の断面（先ほど細く）
+       if (uShell > 0.0 && (hl < uShell || rr > 0.55 * (1.0 - uShell * 0.7))) discard;
+       diffuseColor.rgb *= mix(0.38, 1.12, uShell) * (0.8 + 0.4 * hv);`);
+  };
+  m.customProgramCacheKey = () => "fur" + k;
+  furCache.set(k, m);
+  return m;
+}
+const sph = (r = 1, s = 48) => new THREE.SphereGeometry(r, s, Math.round(s * 0.75));
+const solid = (geo, mat, parent, pos = [0, 0, 0], scale = [1, 1, 1], rot = [0, 0, 0]) => {
+  const m = new THREE.Mesh(geo, mat); m.position.set(...pos); m.scale.set(...scale); m.rotation.set(...rot);
+  m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+};
+/** 普通の形に毛を生やす（耳・足先など） */
+function furry(geo, color, parent, pos, scale, rot = [0, 0, 0], len = 0.03, dens = 260) {
+  const g = new THREE.Group(); g.position.set(...pos); g.rotation.set(...rot); parent.add(g);
+  const ms = Math.max(...scale);
+  for (let i = 0; i <= SHELLS; i++) {
+    const m = new THREE.Mesh(geo, furMat(i, len / ms, dens * ms, color));
+    m.scale.set(...scale); m.castShadow = i === 0; m.receiveShadow = i === 0; g.add(m);
+  }
+  return g;
+}
+
+// ---------------- 骨組み（見えない。ここに球を並べて体を作る）
+const fox = new THREE.Group(); scene.add(fox);
+const body = new THREE.Group(); body.position.y = 0.95; fox.add(body);
+const neck = new THREE.Group(); neck.position.set(0, 0.12, 0.52); body.add(neck);
+const head = new THREE.Group(); head.position.set(0, 0.36, 0.14); neck.add(head);
+const jaw = new THREE.Group(); jaw.position.set(0, -0.085, 0.1); head.add(jaw);
+const legs = [];
+for (const [x, z, front] of [[-0.11, 0.42, 1], [0.11, 0.42, 1], [-0.13, -0.42, 0], [0.13, -0.42, 0]]) {
+  const hip = new THREE.Group(); hip.position.set(x, -0.1, z); body.add(hip);
+  const knee = new THREE.Group(); knee.position.set(0, -0.4, front ? 0.02 : -0.06); hip.add(knee);
+  legs.push({ hip, knee, front, side: x < 0 ? -1 : 1 });
+}
+const tail = []; let tp = body;
+for (let i = 0; i < 9; i++) {
+  const seg = new THREE.Group(); seg.position.set(0, 0, i === 0 ? -0.62 : -0.15); tp.add(seg); tail.push(seg); tp = seg;
+}
+
+// ---------------- メタボールの体
+const HALF = 1.7, RES = Number(q.get("res") || 112);
+const MC_CENTER = new THREE.Vector3(0, 1.0, -0.35);
+const mcs = [];
+const mc = new MarchingCubes(RES, furMat(0, 0, 0), false, true, 90000);
+mc.position.copy(MC_CENTER); mc.scale.setScalar(HALF); mc.castShadow = true; mc.receiveShadow = true;
+fox.add(mc); mcs.push(mc);
+const FUR_LEN = 0.05 / HALF, FUR_DENS = 230 * HALF;
+for (let i = 1; i <= SHELLS; i++) {
+  const m = new THREE.Mesh(mc.geometry, furMat(i, FUR_LEN, FUR_DENS));
+  m.position.copy(MC_CENTER); m.scale.setScalar(HALF); m.frustumCulled = false; fox.add(m);
+}
+mc.material = furMat(0, FUR_LEN, FUR_DENS); mc.frustumCulled = false;
+const ONE = { r: new THREE.Color(1, 0, 0), w: new THREE.Color(0, 1, 0), d: new THREE.Color(0, 0, 1) };
+const _v = new THREE.Vector3(), _inv = new THREE.Matrix4();
+/** bone の local 位置 p に、半径 r（ワールド単位）・色 c の球を置く */
+function ball(bone, p, r, c = "r") {
+  _v.set(...p).applyMatrix4(bone.matrixWorld).applyMatrix4(_inv);   // → fox の座標
+  _v.sub(MC_CENTER).divideScalar(2 * HALF).addScalar(0.5);          // → 0..1
+  const rn = r / (2 * HALF);
+  mc.addBall(_v.x, _v.y, _v.z, 92 * rn * rn, 12, ONE[c]);
+}
+/** a→b の線に沿って球を並べる（半径 ra→rb） */
+function limb(bone, a, b, ra, rb, n, c = "r", cb = null) {
+  for (let i = 0; i <= n; i++) {
+    const k = i / n;
+    ball(bone, [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k], ra + (rb - ra) * k, cb && k > 0.5 ? cb : c);
+  }
+}
+function buildBody() {
+  fox.updateMatrixWorld(true);
+  _inv.copy(fox.matrixWorld).invert();
+  mc.reset();
+  // 胴（細くて長い）・胸の白・おしり
+  limb(body, [0, 0.0, 0.45], [0, 0.03, -0.5], 0.2, 0.19, 6);
+  limb(body, [0, -0.1, 0.5], [0, -0.17, 0.28], 0.12, 0.09, 2, "w");
+  // 首（細め）・のどの白
+  limb(neck, [0, 0.0, 0.0], [0, 0.3, 0.1], 0.14, 0.1, 3);
+  ball(neck, [0, 0.14, 0.12], 0.08, "w");
+  // 頭（丸い頭 → 細長い鼻先）・ほおの白
+  ball(head, [0, 0.02, -0.03], 0.115);
+  ball(head, [-0.06, -0.055, 0.04], 0.06, "w"); ball(head, [0.06, -0.055, 0.04], 0.06, "w");
+  limb(head, [0, -0.03, 0.08], [0, -0.05, 0.3], 0.075, 0.04, 4);
+  ball(head, [0, -0.075, 0.17], 0.05, "w");
+  // 下あご
+  limb(jaw, [0, 0, 0.0], [0, 0, 0.17], 0.04, 0.025, 3, "w");
+  // 足（太もも → 細いすね。ひざから下は黒）
+  for (const l of legs) {
+    limb(l.hip, [0, 0.05, 0], [0, -0.36, 0], l.front ? 0.085 : 0.115, 0.055, 4);
+    limb(l.knee, [0, 0, 0], [0, -0.42, 0.02], 0.046, 0.04, 5, "d");
+    ball(l.knee, [0, -0.47, 0.06], 0.05, "d");
+  }
+  // しっぽ（ふさふさ、先は白）
+  tail.forEach((s, i) => {
+    const r = 0.075 + Math.sin(((i + 0.5) / 9) * Math.PI) * 0.095;
+    ball(s, [0, 0, -0.08], r, i >= 7 ? "w" : "r");
+  });
+  // 顔の位置（毛を短くする場所）
+  _v.set(0, -0.02, 0.12).applyMatrix4(head.matrixWorld).applyMatrix4(_inv).sub(MC_CENTER).divideScalar(HALF);
+  FACE.uFace.value.copy(_v); FACE.uFaceR.value = 0.24 / HALF;
+  mc.update();
+}
+
+// 色
+const DARK = 0x1c120c, CREAM = 0xeee3d2;
+// 耳（大きくとがった耳。裏は黒、内側は白い毛）
+const ears = [];
+for (const s of [-1, 1]) {
+  const ear = new THREE.Group(); ear.position.set(0.075 * s, 0.1, -0.04); ear.rotation.set(-0.2, 0, -0.32 * s); head.add(ear);
+  furry(new THREE.ConeGeometry(1, 2, 24, 1), DARK, ear, [0, 0.085, 0], [0.055, 0.08, 0.025], [0, 0, 0], 0.01, 320);
+  furry(new THREE.ConeGeometry(1, 2, 24, 1), CREAM, ear, [0, 0.075, 0.018], [0.038, 0.062, 0.01], [0, 0, 0], 0.014, 260);
+  ears.push({ ear, s });
+}
+// 鼻と口の中
+const noseMat = new THREE.MeshPhysicalMaterial({ color: 0x0b0909, roughness: 0.25, clearcoat: 0.8, clearcoatRoughness: 0.2 });
+solid(sph(1, 24), noseMat, head, [0, -0.05, 0.335], [0.03, 0.024, 0.026]);
+solid(sph(1, 20), new THREE.MeshStandardMaterial({ color: 0x3a0d12, roughness: 0.6 }), head, [0, -0.095, 0.2], [0.035, 0.012, 0.11]);
+// 目（琥珀色、縦長の瞳、暗闇で光る）
+const eyeMat = new THREE.MeshPhysicalMaterial({ color: 0xffa21a, emissive: 0xff7a00, emissiveIntensity: 0.6, roughness: 0.05, clearcoat: 1 });
+const pupilMat = new THREE.MeshStandardMaterial({ color: 0x020202, roughness: 0.1 });
+const glowTex = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, "rgba(255,255,230,1)"); gr.addColorStop(0.25, "rgba(255,190,90,0.55)"); gr.addColorStop(1, "rgba(255,120,0,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+})();
+const eyes = [];
+for (const s of [-1, 1]) {
+  const e = new THREE.Group(); e.position.set(0.07 * s, 0.04, 0.152); e.rotation.set(0, 0.5 * s, 0); head.add(e);
+  solid(sph(1, 24), eyeMat, e, [0, 0, 0], [0.032, 0.024, 0.02], [0, 0, -0.3 * s]);
+  solid(sph(1, 16), pupilMat, e, [0, 0, 0.016], [0.006, 0.02, 0.01]);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffc070, transparent: true,
+    blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.0, fog: false }));
+  glow.scale.set(0.2, 0.2, 1); glow.position.z = 0.025; e.add(glow);
+  eyes.push({ e, glow });
+}
+const RED = 0xb8501a;
+
+// ---------------- 雪の森
+const snowMat = new THREE.MeshStandardMaterial({ color: 0xdfe8f5, roughness: 0.85 });
+const groundGeo = new THREE.PlaneGeometry(40, 40, 160, 160);
+{ const p = groundGeo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i);
+    p.setZ(i, Math.sin(x * 0.9) * 0.05 + Math.cos(y * 1.3 + x * 0.4) * 0.04 + Math.sin(x * 3.1 + y * 2.7) * 0.012); }
+  groundGeo.computeVertexNormals(); }
+const ground = new THREE.Mesh(groundGeo, snowMat); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const barkMat = new THREE.MeshStandardMaterial({ color: 0x1a120c, roughness: 0.95 });
+const pineMat = new THREE.MeshStandardMaterial({ color: 0x0c1a12, roughness: 0.9 });
+const snowCapMat = new THREE.MeshStandardMaterial({ color: 0xcfdcef, roughness: 0.8 });
+let rs = 99; const rnd = () => ((rs = (rs * 16807) % 2147483647) / 2147483647);
+for (let i = 0; i < 46; i++) {
+  const a = rnd() * Math.PI * 2, d = 4.5 + rnd() * 14;
+  const x = Math.cos(a) * d, z = -Math.abs(Math.sin(a) * d) - 2 + (rnd() < 0.25 ? 6 : 0);
+  if (Math.abs(x) < 2.5 && z > -4) continue;
+  const h = 4 + rnd() * 5, tr = new THREE.Group(); tr.position.set(x, 0, z); scene.add(tr);
+  solid(new THREE.CylinderGeometry(0.12, 0.2, h, 10), barkMat, tr, [0, h / 2, 0]);
+  for (let k = 0; k < 4; k++) {
+    const cr = 1.3 - k * 0.27, cy = h * 0.35 + k * h * 0.17;
+    solid(new THREE.ConeGeometry(cr, h * 0.3, 12), pineMat, tr, [0, cy, 0]);
+    solid(new THREE.ConeGeometry(cr * 0.92, h * 0.08, 12), snowCapMat, tr, [0, cy + h * 0.06, 0]);
+  }
+}
+// 登る木（climb のときだけ）
+const climbTree = new THREE.Group(); climbTree.position.set(0.9, 0, 0.1); scene.add(climbTree);
+const barkTex = (() => {
+  const c = document.createElement("canvas"); c.width = 128; c.height = 512; const g = c.getContext("2d");
+  g.fillStyle = "#2a1c12"; g.fillRect(0, 0, 128, 512);
+  for (let i = 0; i < 220; i++) { g.strokeStyle = `rgba(${10 + rnd() * 30},${8 + rnd() * 20},${5 + rnd() * 12},0.9)`; g.lineWidth = 1 + rnd() * 3;
+    const x = rnd() * 128; g.beginPath(); g.moveTo(x, rnd() * 512); g.lineTo(x + (rnd() - 0.5) * 8, rnd() * 512); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+solid(new THREE.CylinderGeometry(0.34, 0.42, 9, 32), new THREE.MeshStandardMaterial({ map: barkTex, roughness: 0.95, bumpMap: barkTex, bumpScale: 2 }), climbTree, [0, 4.5, 0]);
+solid(new THREE.CylinderGeometry(0.06, 0.09, 1.6, 8), barkMat, climbTree, [-0.7, 3.3, 0.1], [1, 1, 1], [0, 0, 1.0]);
+// 方位磁針（pounce のとき雪の上に光る）
+const compass = new THREE.Group(); compass.position.set(0, 0.04, 0.2); scene.add(compass);
+const compassTex = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d");
+  g.strokeStyle = "rgba(120,220,255,0.95)"; g.lineWidth = 8; g.beginPath(); g.arc(256, 256, 230, 0, Math.PI * 2); g.stroke();
+  g.lineWidth = 3; g.beginPath(); g.arc(256, 256, 200, 0, Math.PI * 2); g.stroke();
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; g.beginPath();
+    g.moveTo(256 + Math.sin(a) * 200, 256 - Math.cos(a) * 200); g.lineTo(256 + Math.sin(a) * (i % 4 ? 185 : 165), 256 - Math.cos(a) * (i % 4 ? 185 : 165)); g.stroke(); }
+  g.fillStyle = "rgba(120,220,255,0.95)"; g.font = "bold 64px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  [["N", 0], ["E", 90], ["S", 180], ["W", 270]].forEach(([l, d]) => { const a = (d * Math.PI) / 180; g.fillText(l, 256 + Math.sin(a) * 120, 256 - Math.cos(a) * 120); });
+  g.fillStyle = "rgba(255,80,80,1)"; g.font = "bold 58px sans-serif";
+  g.fillText("NE", 256 + Math.sin(Math.PI / 4) * 140, 256 - Math.cos(Math.PI / 4) * 140);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const compassDisc = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: compassTex, transparent: true, depthWrite: false, fog: false }));
+compassDisc.rotation.x = -Math.PI / 2; compass.add(compassDisc);
+// スミレの花と香りの粒（violet のとき）
+const violets = new THREE.Group(); scene.add(violets);
+const petalMat = new THREE.MeshStandardMaterial({ color: 0x7a3cff, emissive: 0x4a12c0, emissiveIntensity: 0.9, roughness: 0.5, side: THREE.DoubleSide });
+const centerMat = new THREE.MeshStandardMaterial({ color: 0xffe066, emissive: 0xaa8800, emissiveIntensity: 0.6 });
+const flowers = [];
+for (let i = 0; i < 9; i++) {
+  const f = new THREE.Group(); violets.add(f);
+  for (let k = 0; k < 5; k++) { const p = solid(sph(1, 12), petalMat, f, [Math.cos((k / 5) * Math.PI * 2) * 0.05, Math.sin((k / 5) * Math.PI * 2) * 0.05, 0], [0.05, 0.035, 0.008]);
+    p.rotation.z = (k / 5) * Math.PI * 2; }
+  solid(sph(1, 10), centerMat, f, [0, 0, 0.01], [0.018, 0.018, 0.012]);
+  f.userData = { a: (i / 9) * Math.PI * 2 + rnd(), r: 0.35 + rnd() * 0.3, y: 0.05 + rnd() * 0.3 };
+  flowers.push(f);
+}
+const sparkGeo = new THREE.BufferGeometry(); const SP = 160;
+sparkGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(SP * 3), 3));
+const sparkMat = new THREE.PointsMaterial({ color: 0xc89bff, size: 0.05, map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+const sparks = new THREE.Points(sparkGeo, sparkMat); scene.add(sparks);
+const sparkSeed = Array.from({ length: SP }, () => [rnd(), rnd(), rnd()]);
+// 雪の粒（舞い落ちる雪と、飛び込んだときの雪しぶき）
+const flakeGeo = new THREE.BufferGeometry(); const FL = 900;
+flakeGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(FL * 3), 3));
+const flakeSeed = Array.from({ length: FL }, () => [rnd() * 14 - 7, rnd() * 7, rnd() * 12 - 9, rnd()]);
+const flakes = new THREE.Points(flakeGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.035, map: glowTex, transparent: true, depthWrite: false, opacity: 0.9 }));
+scene.add(flakes);
+const burstGeo = new THREE.BufferGeometry(); const BU = 260;
+burstGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(BU * 3), 3));
+const burstSeed = Array.from({ length: BU }, () => [rnd() * Math.PI * 2, 0.6 + rnd() * 1.8, 1.5 + rnd() * 3]);
+const burst = new THREE.Points(burstGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.06, map: glowTex, transparent: true, depthWrite: false }));
+scene.add(burst);
+
+// ---------------- 動き
+const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+const lerp = (a, b, k) => a + (b - a) * k;
+function blinkAt(t) { const p = t % 3.9; return p < 0.13 ? Math.sin((p / 0.13) * Math.PI) : 0; }
+
+function pose() {  // 毎コマ初期姿勢に戻す
+  fox.position.set(0, 0, 0); fox.rotation.set(0, 0, 0);
+  body.position.set(0, 0.95, 0); body.rotation.set(0, 0, 0);
+  neck.rotation.set(0, 0, 0); head.rotation.set(0, 0, 0); jaw.rotation.set(0, 0, 0);
+  for (const l of legs) { l.hip.rotation.set(0, 0, 0); l.knee.rotation.set(0, 0, 0); }
+  tail.forEach((s, i) => { s.rotation.y = 0; s.rotation.x = i === 0 ? 0.55 : -0.06; });
+  for (const { ear, s } of ears) ear.rotation.set(-0.15, 0, -0.32 * s);
+}
+function walk(t, speed, amt = 1) {  // 歩く（対角の足が同時に動く）
+  legs.forEach((l, i) => {
+    const ph = t * speed + (i === 0 || i === 3 ? 0 : Math.PI);
+    l.hip.rotation.x = Math.sin(ph) * 0.45 * amt;
+    l.knee.rotation.x = (l.front ? 1 : -1) * Math.max(0, -Math.cos(ph)) * 0.6 * amt;
+  });
+  body.position.y = 0.95 + Math.abs(Math.sin(t * speed)) * 0.025 * amt;
+  body.rotation.z = Math.sin(t * speed) * 0.02 * amt;
+  neck.rotation.x = Math.sin(t * speed * 2) * 0.03 * amt;
+}
+function hideProps() {
+  climbTree.visible = false; compass.visible = false; violets.visible = false; sparks.visible = false; burst.visible = false;
+}
+
+/**
+ * action: intro（森の奥から歩いてきて、こちらを見る）/ talk（しゃべる）/ pounce（北東を向いて雪にダイブ）
+ *         violet（しっぽの付け根からスミレの香り）/ climb（木に登る）/ outro（森の奥へ去る）
+ */
+window.renderFrame = (action, t, T, mouthOpen) => {
+  pose(); hideProps();
+  let open = mouthOpen, glow = 0.35, squint = 0;
+  let cam = { x: 1.6, y: 1.25, z: 4.6, lx: 0, ly: 0.95, lz: 0 };
+
+  // ふだんの動き：呼吸、しっぽゆらゆら、耳ぴくぴく
+  const br = Math.sin(t * 2.4) * 0.008; body.scale.set(1 + br, 1 + br, 1);
+  tail.forEach((s, i) => { s.rotation.y = Math.sin(t * 1.6 - i * 0.5) * 0.09; });
+  for (const { ear, s } of ears) ear.rotation.z = -0.32 * s + Math.max(0, Math.sin(t * 0.9 + s * 2)) ** 8 * 0.25 * s;
+  head.rotation.y = Math.sin(t * 0.5) * 0.06;
+
+  if (action === "intro") {
+    const k = ease(t / 2.6);
+    fox.position.set(lerp(-3.6, 0, k), 0, lerp(-3.0, 0, k));
+    fox.rotation.y = lerp(1.5, 1.2, k);
+    if (t < 2.6) walk(t, 7.5, 1 - ease((t - 2.2) / 0.4));
+    const look = ease((t - 2.5) / 0.6);
+    neck.rotation.y = -0.45 * look; head.rotation.y = -0.12 * look; neck.rotation.x = -0.1 * look;
+    glow = 0.2 + 1.3 * ease((t - 2.9) / 0.25) - 0.7 * ease((t - 3.4) / 0.6);     // こちらを見た瞬間に目が光る
+    cam = { x: lerp(2.6, 1.4, ease(t / T)), y: 1.2, z: lerp(6.4, 4.6, ease(t / T)), lx: lerp(-1.2, 0, k), ly: 0.95, lz: 0 };
+  } else if (action === "talk") {
+    fox.rotation.y = 1.15; neck.rotation.y = -0.45; head.rotation.y = -0.12 + Math.sin(t * 0.7) * 0.05;
+    neck.rotation.x = -0.12 - open * 0.04;
+    glow = 0.5;
+    const k = ease(t / T);
+    cam = { x: lerp(1.7, 1.3, k), y: 1.5, z: lerp(3.2, 2.7, k), lx: 0.3, ly: 1.2, lz: 0.45 };
+  } else if (action === "pounce") {
+    compass.visible = true;
+    compassDisc.material.opacity = ease(t / 0.8) * (1 - ease((t - 5.5) / 1.0));
+    const turn = ease((t - 0.8) / 1.2);
+    fox.rotation.y = lerp(1.2, (3 * Math.PI) / 4, turn);       // 北東（NE。方位磁針の N は奥）を向く
+    if (t > 0.8 && t < 2.0) walk(t, 6, 0.5);
+    neck.rotation.x = 0.25 * ease((t - 1.6) / 0.6); ears.forEach(({ ear }) => (ear.rotation.x = -0.4 * ease((t - 1.6) / 0.6)));
+    const crouch = ease((t - 2.0) / 0.7) * (1 - ease((t - 2.9) / 0.15));
+    body.position.y = 0.95 - 0.25 * crouch;
+    legs.forEach((l) => { l.hip.rotation.x = (l.front ? -0.35 : 0.6) * crouch; l.knee.rotation.x = (l.front ? 0.7 : -1.0) * crouch; });
+    const jump = Math.min(1, Math.max(0, (t - 2.9) / 1.0));   // 高くジャンプして…
+    if (jump > 0) {
+      const dist = 1.5, dir = (3 * Math.PI) / 4;
+      fox.position.x = Math.sin(dir) * dist * jump; fox.position.z = Math.cos(dir) * dist * jump;
+      fox.position.y = Math.sin(jump * Math.PI) * 1.3 - (jump >= 1 ? 0.45 : 0);
+      body.rotation.x = lerp(-0.5, 1.25, ease(jump));          // 頭から雪に突っこむ
+      legs.forEach((l) => { l.hip.rotation.x = l.front ? -1.2 * jump : 0.9; l.knee.rotation.x = 0; });
+      tail.forEach((s, i) => { if (i) s.rotation.x = -0.12; });
+    }
+    burst.visible = t > 3.9;
+    if (burst.visible) {
+      const bt = t - 3.9, p = burstGeo.attributes.position;
+      burstSeed.forEach(([a, sp, up], i) => {
+        p.setXYZ(i, Math.sin((3 * Math.PI) / 4) * 1.7 + Math.cos(a) * sp * bt, Math.max(0, up * bt - 4.9 * bt * bt) + 0.05,
+          Math.cos((3 * Math.PI) / 4) * 1.7 + Math.sin(a) * sp * bt);
+      });
+      p.needsUpdate = true; burst.material.opacity = 1 - ease((bt - 0.8) / 1.2);
+    }
+    glow = 0.6; open = jump > 0.6 ? 0 : open;
+    const k = ease(t / T);
+    cam = { x: lerp(3.0, 3.4, k), y: lerp(2.6, 2.3, k), z: lerp(5.8, 5.2, k), lx: lerp(0.2, 0.8, k), ly: 0.7, lz: lerp(0.0, -0.7, k) };
+  } else if (action === "violet") {
+    violets.visible = true; sparks.visible = true;
+    fox.rotation.y = 2.0;                                     // しっぽをカメラに向ける
+    neck.rotation.y = -0.85; head.rotation.y = -0.45; neck.rotation.x = -0.1;  // 振り返ってこちらを見る
+    tail.forEach((s, i) => { s.rotation.x = (i === 0 ? 0.9 : -0.1) ; s.rotation.y = Math.sin(t * 2.2 - i * 0.5) * 0.18; });
+    const base = new THREE.Vector3(); tail[0].updateWorldMatrix(true, false); tail[0].getWorldPosition(base);
+    flowers.forEach((f, i) => {
+      const u = f.userData, b = ease((t - 0.4 - i * 0.18) / 0.5);
+      f.visible = b > 0; f.scale.setScalar(b * 1.4);
+      f.position.set(base.x + Math.cos(u.a + t * 0.3) * u.r, base.y - 0.1 + u.y + Math.sin(t * 2 + i) * 0.03, base.z + Math.sin(u.a + t * 0.3) * u.r);
+      f.lookAt(camera.position);
+    });
+    const p = sparkGeo.attributes.position;
+    sparkSeed.forEach(([a, b, c], i) => {
+      const f = (t * 0.25 + c) % 1;
+      p.setXYZ(i, base.x + Math.cos(a * 6.28 + f * 4) * (0.15 + f * 0.6), base.y + f * 1.6, base.z + Math.sin(a * 6.28 + f * 4) * (0.15 + f * 0.6));
+    });
+    p.needsUpdate = true; sparkMat.opacity = ease(t / 0.8);
+    squint = 0.45; glow = 0.4;
+    const k = ease(t / T);
+    cam = { x: lerp(-1.9, -1.6, k), y: 1.35, z: lerp(4.2, 3.7, k), lx: -0.85, ly: 1.05, lz: 0.2 };
+  } else if (action === "climb") {
+    climbTree.visible = true;
+    const run = ease(t / 0.9), up = Math.max(0, t - 0.9);
+    fox.rotation.y = lerp(0.35, Math.PI / 2, run);           // 木の方を向いて…
+    if (t < 0.9) { walk(t, 9, 1); fox.position.x = lerp(-0.6, 0.2, run); }
+    else {
+      // 幹にしがみついて、するすると登る
+      fox.position.set(0.9 - 0.42, 0.25 + up * 0.55, 0.1);
+      body.rotation.x = -1.35;
+      legs.forEach((l, i) => {
+        const ph = up * 9 + (i % 2 ? Math.PI : 0) + (l.front ? 0 : Math.PI / 2);
+        l.hip.rotation.x = -0.7 + Math.sin(ph) * 0.5; l.knee.rotation.x = (l.front ? 0.6 : -0.6) + Math.cos(ph) * 0.3;
+      });
+      neck.rotation.x = 0.55; neck.rotation.y = 0.6 * ease((up - 2.5) / 0.5); head.rotation.y = 0.3 * ease((up - 2.5) / 0.5); // 途中で振り返る
+      tail.forEach((s, i) => { s.rotation.x = i === 0 ? 0.1 : 0.06; s.rotation.y = Math.sin(t * 3 - i * 0.6) * 0.12; });
+    }
+    glow = 0.7;
+    const fy = 0.25 + up * 0.55;
+    cam = { x: -2.6, y: Math.max(1.3, fy + 0.7), z: 6.0, lx: 0.5, ly: Math.max(1.0, fy + 0.6), lz: 0.1 };
+  } else if (action === "outro") {
+    const k = ease((t - Math.max(0, T - 3.0)) / 2.6);
+    fox.rotation.y = lerp(1.15, Math.PI + 0.5, ease((t - Math.max(0, T - 3.0)) / 0.8));
+    fox.position.set(-Math.sin(0.5) * 4.5 * k * -1, 0, -4.5 * k);
+    if (k > 0.01) walk(t, 7.5, 1);
+    neck.rotation.y = k < 0.01 ? -0.45 : 0; head.rotation.y = k < 0.01 ? -0.12 : 0;
+    glow = k < 0.01 ? 0.6 : 0.6 * (1 - k);
+    cam = { x: 1.4, y: 1.25, z: lerp(4.6, 5.2, k), lx: 0.4 * k, ly: 0.9, lz: -1.5 * k };
+  }
+
+  // 目
+  const b = blinkAt(t + 0.3);
+  for (const { e, glow: g } of eyes) {
+    const c = Math.min(1, Math.max(squint, b));
+    e.scale.y = 1 - c * 0.85; g.material.opacity = Math.max(0, glow) * (1 - c);
+  }
+  eyeMat.emissiveIntensity = 0.4 + Math.max(0, glow) * 1.2;
+  jaw.rotation.x = open * 0.45;
+
+  // 舞い落ちる雪
+  const fp = flakeGeo.attributes.position;
+  flakeSeed.forEach(([x, y, z, s], i) => {
+    const yy = (y - t * (0.35 + s * 0.3)) % 7; fp.setXYZ(i, x + Math.sin(t * 0.8 + s * 20) * 0.15, yy < 0 ? yy + 7 : yy, z);
+  });
+  fp.needsUpdate = true;
+
+  buildBody();
+  // カメラ（ゆっくり手持ちっぽく揺らす）
+  camera.position.set(cam.x + Math.sin(t * 0.7) * 0.03, cam.y + Math.sin(t * 0.9) * 0.02, cam.z);
+  camera.lookAt(cam.lx, cam.ly, cam.lz);
+  renderer.render(scene, camera);
+  return true;
+};
+window.ready = true;
+</script>
+</body>
+</html>

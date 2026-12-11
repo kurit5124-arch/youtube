@@ -40,5 +40,6 @@ class VideoPlan:
     style: str = ""              # 見た目（"" = いつもの / "noir" = 犯人の自白風）
     bgm: str = ""                # この動画だけ使う BGM ファイル（空なら bgm_dir から日替わり）
     bgm_volume: float | None = None
-    headline: str = ""
-    model3d: str = ""            # 3Dモデルのアニメーションを入れる（model3d/<名前>.html。例: cat）""           # style: viral のとき画面上部に出しっぱなしにするタイトル（{ }で強調）
+    headline: str = ""           # style: viral のとき画面上部に出しっぱなしにするタイトル（{ }で強調）
+    model3d: str = ""            # 3Dモデルのアニメーションを入れる（model3d/<名前>.html。例: cat）
+    model3d_full: bool = False   # True なら背景ごと3Dで画面いっぱいに描く（例: fox）

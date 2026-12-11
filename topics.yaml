@@ -554,3 +554,36 @@
   outro_emoji: 🔍
   youtube_title: 【自白】犬が隠してきた3つの秘密 #shorts
   tags: [犬, 雑学, 動物, 自白, 犯人, shorts]
+
+- title: キツネの自白
+  header: 【犯人の自白】
+  headline: "キツネが隠してきた\n{3つの秘密}"
+  label: 自白
+  emoji: 🦊
+  style: viral_noir
+  model3d: fox        # 雪の森ごと3Dで描くリアル寄りのキツネ（model3d/fox.html）
+  model3d_full: true  # 背景も3Dで画面いっぱいに描く
+  voice: {name: ja-JP-KeitaNeural, rate: "+5%", pitch: "-22Hz", filter: "aecho=0.8:0.5:40:0.18,lowpass=f=6500"}
+  bgm: assets/bgm_special/suspense.mp3
+  bgm_volume: 0.4
+  hook: 俺はキツネだ。……雪の下のネズミを、なぜ一発で仕留められるのか。その秘密を「白状」しよう。
+  points:
+    - text: キツネは北東に向かって跳ぶと狩りが成功しやすい
+      label: 秘密①
+      anim: pounce
+      narration: 雪の下のネズミに飛びかかるとき……俺たちは「北東」を向いて跳ぶと、成功率が約7割。ほかの向きだと2割ほどしかない。地球の「磁場」を感じているのでは、と言われている。
+      emoji: 🧭
+    - text: しっぽの付け根からスミレの香り
+      label: 秘密②
+      anim: violet
+      narration: このしっぽの付け根には、「スミレ腺」という秘密の腺がある。そこからは……「スミレの花」のような香りがするんだ。
+      emoji: 💜
+    - text: 木に登るキツネもいる
+      label: 秘密③
+      anim: climb
+      narration: そして俺の親戚、「ハイイロギツネ」は……イヌの仲間なのに、鋭いツメで「木に登る」。追っ手から逃げるとき、上にいるとは誰も思わない。
+      emoji: 🌲
+  outro: ……これで全部だ。次の犯人が知りたければ、「チャンネル登録」しておけ。
+  outro_emoji: 🔍
+  youtube_title: 【自白】キツネが隠してきた3つの秘密 #shorts
+  tags: [キツネ, 雑学, 動物, 自白, 犯人, shorts]
