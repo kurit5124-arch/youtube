@@ -23,6 +23,8 @@ class Scene:
     top: str = ""                # style: viral_band で画面上の黒帯に出す「つかみ」の一文（{ }で強調）
     photo: str = ""              # style: viral_band で中央に出す写真（assets/photos/...）
     credit: str = ""             # 写真の作者・ライセンス（画面の下に小さく出す）
+    clips: list[str] = field(default_factory=list)  # style: viral_clip で流す動画（"ファイル@開始-終了" 秒）
+    quip: str = ""               # style: viral_clip でナレーションのあとに言うツッコミ（字幕は黄色）
 
 
 @dataclass

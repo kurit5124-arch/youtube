@@ -283,7 +283,8 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
     hook = t.get("hook", f"{title}、知ってた？")
     scenes = [Scene(kind="hook", label=t.get("label", "雑学"), text=t.get("hook_text", title), emoji=main_em,
                     narration=_sentence(hook), anim=t.get("hook_anim", "intro"),
-                    top=t.get("hook_top", ""), photo=t.get("hook_photo", ""), credit=t.get("hook_credit", ""))]
+                    top=t.get("hook_top", ""), photo=t.get("hook_photo", ""), credit=t.get("hook_credit", ""),
+                    clips=list(t.get("hook_clips") or []), quip=t.get("hook_quip", ""))]
     point_ems = []
     for n, p in enumerate(t["points"], 1):
         if isinstance(p, dict):
@@ -296,19 +297,23 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
         lab = p.get("label") if isinstance(p, dict) and p.get("label") else f"{t.get('point_label', 'その')}{n}"
         scenes.append(Scene(kind="item", label=lab, text=text, emoji=em, narration=_sentence(narr),
                             anim=(p.get("anim") if isinstance(p, dict) else None) or "talk",
-                            **({k: p.get(k, "") for k in ("top", "photo", "credit")} if isinstance(p, dict) else {})))
+                            **({k: p.get(k, "") for k in ("top", "photo", "credit", "quip")} if isinstance(p, dict) else {}),
+                            clips=list(p.get("clips") or []) if isinstance(p, dict) else []))
     scenes.append(Scene(kind="outro", label=t.get("outro_label", "SEE YOU"),
                         text=t.get("outro_text", "チャンネル登録\nしてね！"), emoji=t.get("outro_emoji", "🙌"),
                         anim=t.get("outro_anim", "outro"),
                         top=t.get("outro_top", ""), photo=t.get("outro_photo", ""), credit=t.get("outro_credit", ""),
+                        clips=list(t.get("outro_clips") or []),
                         narration=t.get("outro", cfg.get("outro_narration", "明日もお楽しみに！チャンネル登録よろしくお願いします。"))))
 
     tags = t.get("tags", ["雑学", "shorts"])
     desc = t.get("description") or "\n".join(
         [f"{title}を紹介します。", ""] + [f"■ {s.text}" for s in scenes if s.kind == "item"] +
         ["", "イラスト：Noto Emoji（Google / SIL Open Font License）"] +
-        (["写真："] + [f"・{c}" for c in dict.fromkeys(s.credit for s in scenes if s.credit)]
-         if any(s.credit for s in scenes) else []) +
+        (["映像・写真："] + [f"・{c}" for c in dict.fromkeys(
+            [s.credit for s in scenes if s.credit] + list(t.get("credits") or []))]
+         if any(s.credit for s in scenes) or t.get("credits") else []) +
+        ([f"音楽：{t['bgm_credit']}"] if t.get("bgm_credit") else []) +
         ["", " ".join("#" + x for x in tags)])
     return VideoPlan(header=t.get("header", "知ってた？"), subheader=title, scenes=scenes,
                      title=t.get("youtube_title", f"【雑学】{title} #shorts"),

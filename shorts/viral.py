@@ -43,7 +43,15 @@ THEMES = {
     # 上下が黒い帯・真ん中に写真（伸びている雑学ショートで一番多い形。上の帯に「つかみ」の一文）
     "viral_band": {"bg": ((0, 0, 0), (0, 0, 0)), "glow": (0, 0, 0), "hi": (255, 221, 0),
                    "tag_bg": (210, 20, 30), "tag_ink": (255, 255, 255), "badge": (210, 20, 30), "band": True},
+    # 上にタイトル固定・真ん中に動画（実際の映像を数秒ごとに切り替える）。伸びている動物雑学チャンネルの形
+    "viral_clip": {"bg": ((0, 0, 0), (0, 0, 0)), "glow": (0, 0, 0), "hi": (255, 221, 0), "title_hi": (255, 50, 50),
+                   "tag_bg": (255, 221, 0), "tag_ink": (10, 10, 10), "badge": (255, 60, 60), "clip": True},
 }
+
+# viral_clip の画面割り（1080x1920）
+CLIP_Y, CLIP_H = 470, 900       # 動画を置く位置と高さ
+CLIP_SHOT = 2.6                 # 1カットの長さ（秒）。これくらいで次の映像に切り替える
+CLIP_CAP_Y = 1590               # 字幕の中心
 
 # viral_band の画面割り（1080x1920）
 BAND_PHOTO_Y, BAND_PHOTO_H = 640, 760   # 写真を置く位置と高さ
@@ -398,6 +406,122 @@ def _band_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir
     return seg
 
 
+# ------------------------------------------------------------ viral_clip（実際の映像）
+def _parse_clip(spec: str) -> tuple[Path, float, float]:
+    """'assets/clips/a.mp4@3-9.5' → (パス, 3.0, 9.5)。範囲がなければ全体。"""
+    path, _, rng = spec.partition("@")
+    p = Path(path)
+    if rng:
+        a, _, b = rng.partition("-")
+        return p, float(a or 0), float(b) if b else _probe_len(p)
+    return p, 0.0, _probe_len(p)
+
+
+def _probe_len(p: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def _clip_video(scene, seg_dur: float, workdir: Path, i: int) -> Path | None:
+    """シーンの長さぶん、指定の動画を CLIP_SHOT 秒ずつ切り替えてつなげる（1080 x CLIP_H、音なし）。"""
+    specs = [_parse_clip(c) for c in scene.clips]
+    specs = [(p, a, b) for p, a, b in specs if p.exists() and b - a > 0.5]
+    if not specs:
+        return None
+    shots, t, k, used = [], 0.0, 0, {}
+    while t < seg_dur - 0.05:
+        p, a, b = specs[k % len(specs)]
+        start = used.get(k % len(specs), a)  # 同じ映像を2回使うときは続きから
+        if b - start < 1.0:
+            start = a
+        d = min(CLIP_SHOT, seg_dur - t, b - start)
+        shots.append((p, start, d))
+        used[k % len(specs)] = start + d
+        t += d
+        k += 1
+    vf = (f"scale={W}:{CLIP_H}:force_original_aspect_ratio=increase,crop={W}:{CLIP_H},"
+          f"fps={FPS},setsar=1,eq=contrast=1.05:saturation=1.12")
+    parts = []
+    for j, (p, a, d) in enumerate(shots):
+        out = workdir / f"shot_{i:02d}_{j:02d}.mp4"
+        # カットの頭で少しだけ寄った画から戻す（「パッ」と切り替わる感じ）
+        z = f"scale=w='iw*(1+0.06*max(0,1-t/0.25))':h=-2:eval=frame,crop={W}:{CLIP_H}"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", str(p),
+                        "-vf", vf + "," + z, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                        "-pix_fmt", "yuv420p", str(out)], check=True)
+        parts.append(out)
+    lst = workdir / f"shots_{i:02d}.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
+    out = workdir / f"clip_{i:02d}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-c", "copy", str(out)], check=True)
+    return out
+
+
+def _clip_layer(plan: VideoPlan, scene, th, font_path: str) -> Image.Image:
+    """上のタイトル（出しっぱなし）・番号・クレジット。動画の場所は透明。"""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ImageDraw.Draw(img).rectangle([0, CLIP_Y, W, CLIP_Y + CLIP_H], fill=(0, 0, 0, 0))
+    title = plan.headline or plan.subheader
+    # タイトル: 黄色＋{ }の中は赤、黒フチ（伸びているチャンネルの定番）
+    _draw_rich(img, _runs(title, "{", "}"), font_path, 270, W - 60, 118, th["title_hi"], 0.12,
+               min_size=76, max_lines=2, fill=th["hi"])
+    d = ImageDraw.Draw(img)
+    if scene.label and scene.kind == "item":
+        bf = ImageFont.truetype(font_path, 48)
+        bw = bf.getlength(scene.label) + 56
+        d.rounded_rectangle([28, CLIP_Y + 26, 28 + bw, CLIP_Y + 100], radius=37, fill=th["badge"],
+                            outline=(255, 255, 255), width=5)
+        d.text((28 + bw / 2, CLIP_Y + 63), scene.label, font=bf, fill=(255, 255, 255), anchor="mm")
+    if scene.credit:
+        cf = ImageFont.truetype(font_path, 22)
+        d.text((W - 20, CLIP_Y + CLIP_H + 10), scene.credit, font=cf, fill=(140, 140, 140), anchor="ra")
+    return img
+
+
+def _clip_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead) -> Path:
+    video = _clip_video(s, seg_dur, workdir, i)
+    if video is None:  # 動画がなければ写真版で代用
+        return _band_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead)
+    lp = workdir / f"cliplayer_{i:02d}.png"
+    _clip_layer(plan, s, th, font_path).save(lp)
+    full = s.narration + s.quip
+    caps = _chunks(full, words, dur)
+    plain = lambda x: re.sub(r"[\s、。！？!?…「」『』（）()・〜ー]", "", x)
+    quip_from = len(plain(s.narration))
+    frames, pos = [], 0
+    for k, (t0, text) in enumerate(caps):
+        is_quip = bool(s.quip) and pos >= quip_from
+        pos += len(plain(text))
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        # ふつうの字幕は白（「」は黄色）、ツッコミは全部黄色
+        runs = [(text.replace("「", "").replace("」", ""), True)] if is_quip else _runs(text, "「", "」")
+        _draw_rich(img, runs, font_path, CLIP_CAP_Y, W - 70, 106, th["hi"], 0.12, min_size=70, max_lines=2)
+        p = workdir / f"scene_{i:02d}_{k:02d}.png"
+        img.save(p)
+        start = 0.0 if k == 0 else lead + t0
+        end = lead + caps[k + 1][0] if k + 1 < len(caps) else seg_dur
+        frames.append((p, max(0.1, end - start)))
+    lst = workdir / f"frames_{i:02d}.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\nduration {d:.3f}\n" for p, d in frames)
+                   + f"file '{frames[-1][0].resolve()}'\n", encoding="utf-8")
+    seg = workdir / f"seg_{i:02d}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-i", str(audio), "-i", str(video), "-loop", "1", "-framerate", str(FPS), "-i", str(lp),
+                    "-filter_complex",
+                    f"color=c=black:s={W}x{H}:r={FPS}[bk];[2:v]setpts=PTS-STARTPTS[cv];"
+                    f"[bk][cv]overlay=0:{CLIP_Y}:eof_action=repeat[a];[3:v]format=rgba[ly];[a][ly]overlay=0:0[b];"
+                    f"[0:v]fps={FPS},format=rgba[cap];[b][cap]overlay=0:0:eof_action=repeat,format=yuv420p[v]",
+                    "-map", "[v]", "-map", "1:a", "-t", f"{seg_dur:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(seg)], check=True)
+    print(f"[time]   {seg_dur:5.1f}秒  [{s.label}] 字幕{len(caps)}枚  映像{len(s.clips)}本")
+    return seg
+
+
 # ------------------------------------------------------------ 本体
 def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bool = False) -> Path:
     th = THEMES.get(plan.style, THEMES["viral"])
@@ -413,13 +537,20 @@ def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bo
     jobs = []
     for i, s in enumerate(plan.scenes):
         voice = workdir / f"voice_{i:02d}.mp3"
-        dur, words = tts.synthesize_words(s.narration, voice, cfg, allow_silent)
+        dur, words = tts.synthesize_words(s.narration + s.quip, voice, cfg, allow_silent)
         seg_dur = lead + dur + gap
         audio = workdir / f"audio_{i:02d}.wav"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(boom), "-i", str(voice),
                         "-filter_complex", f"[1]adelay={int(lead * 1000)}[v];[0][v]amix=inputs=2:normalize=0:duration=longest,"
                         f"apad,atrim=0:{seg_dur:.3f}", "-ar", "44100", "-ac", "2", str(audio)], check=True)
         jobs.append((s, audio, seg_dur, dur, words))
+
+    if th.get("clip"):
+        segs = [_clip_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead)
+                for i, (s, audio, seg_dur, dur, words) in enumerate(jobs)]
+        total = sum(j[2] for j in jobs)
+        print(f"[time] 合計 {total:.1f}秒")
+        return _finish(plan, cfg, th, segs, total, out)
 
     if th.get("band"):
         segs = [_band_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead)
