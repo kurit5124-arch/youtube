@@ -7,7 +7,7 @@
 # - 説明文に「報道をもとにした要約」「当事者への誹謗中傷禁止」を必ず入れる
 #
 # 伸びているショートの型を当てはめる
-#   1) 最初の1秒で「数字＋疑問」  2) 3〜7秒ごとに場面を切り替える
+#   1) 最初の1秒で結論を言う（#11〜「結論、無罪。でも〜」）または「数字＋疑問」  2) 3〜7秒ごとに場面を切り替える
 #   3) 表情のある人物で感情を見せる  4) 賛否両論でコメントを誘う
 #   5) シリーズ名と番号で「次も見たい」を作る  6) 最後の一言が最初につながる（ループ）
 #   7) 最初の場面は 1 フレーム目から全部見せる（スワイプ中に見える絵が勝負）
@@ -954,19 +954,20 @@
 - title: 死刑判決から58年後の無罪
   header: 納得できない判決
   subheader: '実話ファイル #11'
-  youtube_title: '【実話】死刑判決から58年…やり直しの裁判で無罪になった男性 #shorts'
+  youtube_title: '【結論：無罪】死刑判決から58年…やり直しの裁判で無罪になった男性 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 死刑判決を受けた男性が、58年後に無罪になった。こんなことがありました。
+    narration: 結論、無罪。でもそれは、死刑判決から58年後のことでした。
     art:
       bg: net
-      big: 58年後に無罪！？
+      big: 結論：無罪
       big_y: 1010
       cast:
       - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      big_color: [80, 200, 255]
   - label: 1966年 静岡県
     narration: 1966年、静岡県で一家4人が殺害される事件が起き、元プロボクサーの男性が逮捕されました。
     art:
@@ -1049,19 +1050,20 @@
 - title: 音楽教室の演奏に著作権料？
   header: 納得できない判決
   subheader: '実話ファイル #12'
-  youtube_title: '【実話】音楽教室でも著作権料？生徒の演奏に最高裁の判断 #shorts'
+  youtube_title: '【結論：生徒はタダ】音楽教室でも著作権料？生徒の演奏に最高裁の判断 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 音楽教室で練習するだけで、著作権料を払わないといけない？
+    narration: 結論、生徒の演奏はタダ。でも先生の演奏には、著作権料がかかります。
     art:
       bg: school
-      big: 練習でも！？
+      big: 結論：生徒はタダ
       big_y: 1010
       cast:
       - {who: child, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 🎹}
       - {who: mother, expr: worried, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      big_color: [80, 200, 255]
   - label: 始まり
     narration: JASRACは、音楽教室での演奏からも、著作権の使用料を集める方針を決めました。
     art:
@@ -1145,19 +1147,20 @@
 - title: 強制された不妊手術
   header: 納得できない判決
   subheader: '実話ファイル #13'
-  youtube_title: '【実話】障害を理由に強制された不妊手術…最高裁が国に賠償命令 #shorts'
+  youtube_title: '【結論：違憲】障害を理由に強制された不妊手術…最高裁が国に賠償命令 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 障害などを理由に、子どもを産めなくする手術が強制されていた。日本の話です。
+    narration: 結論、憲法違反。強制された不妊手術で、国に賠償が命じられました。
     art:
       bg: net
-      big: 手術を強制！？
+      big: 結論：違憲
       big_y: 1010
       cast:
       - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      big_color: [80, 200, 255]
   - label: 旧優生保護法
     narration: 1948年から1996年まで、旧優生保護法のもとで、障害などを理由に不妊手術が行われていました。
     art:
@@ -1230,19 +1233,20 @@
 - title: 痴漢で有罪、最高裁で逆転無罪
   header: 納得できない判決
   subheader: '実話ファイル #14'
-  youtube_title: '【実話】電車で痴漢と言われ有罪に…最高裁で逆転無罪 #shorts'
+  youtube_title: '【結論：無罪】電車で痴漢と言われ有罪に…最高裁で逆転無罪 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 電車で痴漢だと言われ、1審も2審も有罪。でも最高裁で、まさかの逆転。
+    narration: 結論、無罪。でも1審も2審も、有罪だったんです。
     art:
       bg: railway
-      big: 逆転無罪！？
+      big: 結論：無罪
       big_y: 1010
       cast:
       - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      big_color: [80, 200, 255]
   - label: 2006年 東京
     narration: 2006年、東京の電車の中で痴漢をしたとして、大学教授の男性が逮捕されました。男性は無実を訴えました。
     art:
@@ -1318,19 +1322,20 @@
 - title: 茶色い髪を黒く染めろ
   header: 納得できない判決
   subheader: '実話ファイル #15'
-  youtube_title: '【実話】茶色い髪を黒く染めろと指導…学校に行けなくなった生徒の裁判 #shorts'
+  youtube_title: '【結論：指導は適法】茶色い髪を黒く染めろと指導…学校に行けなくなった生徒の裁判 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 生まれつき茶色い髪を、黒く染めろと何度も言われた。これって許される？
+    narration: 結論、髪の指導は違法じゃない。でも府は、33万円の賠償を命じられました。
     art:
       bg: school
-      big: 黒く染めろ！？
+      big: 結論：指導は適法
       big_y: 1010
       cast:
       - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: mother, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
+      big_color: [80, 200, 255]
   - label: 大阪府立高校
     narration: 大阪府立高校の女子生徒が、生まれつきだと訴える茶色い髪を、黒く染めるよう繰り返し指導され、学校に行けなくなりました。
     art:
@@ -1413,19 +1418,20 @@
 - title: 同性どうしの結婚は認められない？
   header: 納得できない判決
   subheader: '実話ファイル #16'
-  youtube_title: '【実話】同性どうしは結婚できない…これって憲法違反？ #shorts'
+  youtube_title: '【結論：違憲】同性どうしは結婚できない…これって憲法違反？ #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 同性どうしのカップルは、日本では結婚できない。これって憲法違反？
+    narration: 結論、憲法違反。同性どうしが結婚できないのはおかしい、と裁判所が判断しました。
     art:
       bg: home
-      big: 結婚できない！？
+      big: 結論：違憲
       big_y: 1010
       cast:
       - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: man2, expr: worried, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      big_color: [80, 200, 255]
   - label: 日本の法律
     narration: 日本の法律では、結婚できるのは、男性と女性の組み合わせだけです。
     art:
@@ -1509,19 +1515,20 @@
 - title: ソフトを作っただけで逮捕
   header: 納得できない判決
   subheader: '実話ファイル #17'
-  youtube_title: '【実話】ソフトを作っただけで逮捕…ウィニー開発者の裁判 #shorts'
+  youtube_title: '【結論：無罪】ソフトを作っただけで逮捕…ウィニー開発者の裁判 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 便利なソフトを作っただけで、逮捕された。そんなことがありました。
+    narration: 結論、無罪。でも開発者は、ソフトを作っただけで逮捕されていました。
     art:
       bg: home
-      big: 作っただけで逮捕！？
+      big: 結論：無罪
       big_y: 1010
       cast:
       - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 💻}
       - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: ❗}
+      big_color: [80, 200, 255]
   - label: 2004年
     narration: 2004年、ファイル共有ソフト、ウィニーを開発した男性が、著作権法違反を手助けしたとして逮捕されました。
     art:
@@ -1604,19 +1611,20 @@
 - title: 違憲なのに選挙はやり直さない
   header: 納得できない判決
   subheader: '実話ファイル #18'
-  youtube_title: '【実話】選挙は憲法違反…でもやり直さない？一票の格差の判決 #shorts'
+  youtube_title: '【結論：違憲】選挙は憲法違反…でもやり直さない？一票の格差の判決 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 選挙は憲法違反。でも、やり直しはしない。そんな判決がありました。
+    narration: 結論、憲法違反。なのに、選挙はやり直さないことになりました。
     art:
       bg: net
-      big: 違憲なのに！？
+      big: 結論：違憲
       big_y: 1010
       cast:
       - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      big_color: [80, 200, 255]
   - label: 一票の格差
     narration: 住んでいる場所によって、一票の重さが違う。これを、一票の格差と言います。
     art:
@@ -1700,19 +1708,20 @@
 - title: 病気を理由に一生隔離
   header: 納得できない判決
   subheader: '実話ファイル #19'
-  youtube_title: '【実話】病気を理由に一生隔離…国の責任を認めた判決 #shorts'
+  youtube_title: '【結論：国の責任】病気を理由に一生隔離…国の責任を認めた判決 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 治る病気なのに、一生施設に閉じ込められた。日本で本当にあった話です。
+    narration: 結論、国の責任。治る病気なのに、患者を一生隔離していました。
     art:
       bg: net
-      big: 一生隔離！？
+      big: 結論：国の責任
       big_y: 1010
       cast:
       - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      big_color: [80, 200, 255]
   - label: 隔離
     narration: ハンセン病の患者は、法律によって療養所に隔離され、家族とも引き離されてきました。
     art:
@@ -1784,19 +1793,20 @@
 - title: 先生には残業代が出ない？
   header: 納得できない判決
   subheader: '実話ファイル #20'
-  youtube_title: '【実話】先生には残業代が出ない…これって納得できる？ #shorts'
+  youtube_title: '【結論：残業代ゼロ】先生には残業代が出ない…これって納得できる？ #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 毎日遅くまで働いても、先生には残業代が出ない。これって納得できますか？
+    narration: 結論、残業代はゼロ。毎日遅くまで働く先生の訴えは、退けられました。
     art:
       bg: school
-      big: 残業代ゼロ！？
+      big: 結論：残業代ゼロ
       big_y: 1010
       cast:
       - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: man2, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
+      big_color: [80, 200, 255]
   - label: 給特法
     narration: 公立学校の先生には、給特法という法律で、残業代のかわりに給料の4%が上乗せされるだけです。
     art:
@@ -1877,19 +1887,20 @@
 - title: 両親が結婚していないと日本国籍がとれない？
   header: 納得できない判決
   subheader: '実話ファイル #21'
-  youtube_title: '【実話】両親が結婚していないと日本国籍がとれない…最高裁が違憲判断 #shorts'
+  youtube_title: '【結論：違憲】両親が結婚していないと日本国籍がとれない…最高裁が違憲判断 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 父親は日本人。でも両親が結婚していないと、日本国籍がとれない。そんな決まりがありました。
+    narration: 結論、憲法違反。両親が結婚しているかどうかで、国籍に差をつけていました。
     art:
       bg: home
-      big: 国籍がとれない！？
+      big: 結論：違憲
       big_y: 1010
       cast:
       - {who: mother, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: child, expr: sad, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💧}
+      big_color: [80, 200, 255]
   - label: かつての国籍法
     narration: 日本人の父と外国人の母の子で、生まれた後に父に認知された子どもは、両親が結婚しないと日本国籍がとれませんでした。
     art:
@@ -1964,19 +1975,20 @@
 - title: サイトに置いたプログラムで逮捕
   header: 納得できない判決
   subheader: '実話ファイル #22'
-  youtube_title: '【実話】サイトに置いたプログラムで有罪？最高裁で逆転無罪 #shorts'
+  youtube_title: '【結論：無罪】サイトに置いたプログラムで有罪？最高裁で逆転無罪 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 自分のサイトにプログラムを置いただけで、犯罪？最後は最高裁で逆転。
+    narration: 結論、無罪。でも2審では、罰金10万円の有罪でした。
     art:
       bg: home
-      big: 置いただけで犯罪！？
+      big: 結論：無罪
       big_y: 1010
       cast:
       - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 💻}
       - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: ❗}
+      big_color: [80, 200, 255]
   - label: 始まり
     narration: ウェブデザイナーの男性が、見た人のパソコンで仮想通貨を作るプログラムを、自分のサイトに置きました。
     art:
@@ -2059,19 +2071,20 @@
 - title: 津波で犠牲、学校の責任は？
   header: 実話ファイル
   subheader: '実話ファイル #23'
-  youtube_title: '【実話】津波で74人の児童が犠牲…学校の責任を認めた判決 #shorts'
+  youtube_title: '【結論：学校の責任】津波で74人の児童が犠牲…学校の責任を認めた判決 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 大震災の津波で、多くの子どもが犠牲になった。学校に責任はあったのか。
+    narration: 結論、学校の責任。津波で74人の子どもが犠牲になった裁判です。
     art:
       bg: school
-      big: 学校の責任は？
+      big: 結論：学校の責任
       big_y: 1010
       cast:
       - {who: woman, expr: sad, x: 0.25, scale: 0.9, y: 1830, fx: ''}
       - {who: man, expr: sad, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: ''}
+      big_color: [80, 200, 255]
   - label: 2011年 石巻市
     narration: 2011年の東日本大震災で、宮城県石巻市の大川小学校では、津波で児童74人が犠牲になりました。
     art:
@@ -2153,19 +2166,20 @@
 - title: 海外に住むと選挙で投票できない？
   header: 納得できない判決
   subheader: '実話ファイル #24'
-  youtube_title: '【実話】海外に住む日本人は投票できない…最高裁が違憲判断 #shorts'
+  youtube_title: '【結論：違憲】海外に住む日本人は投票できない…最高裁が違憲判断 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 海外に住んでいるだけで、選挙で投票できない。これって憲法違反？
+    narration: 結論、憲法違反。海外に住む日本人は、選挙で投票できなかったんです。
     art:
       bg: net
-      big: 投票できない！？
+      big: 結論：違憲
       big_y: 1010
       cast:
       - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      big_color: [80, 200, 255]
   - label: かつての制度
     narration: かつて海外に住む日本人は、国政選挙で投票できず、その後も比例代表にしか投票できませんでした。
     art:
@@ -2249,19 +2263,20 @@
 - title: 過労死で罰金50万円
   header: 納得できない判決
   subheader: '実話ファイル #25'
-  youtube_title: '【実話】新入社員が過労で亡くなり…会社への罰金は50万円 #shorts'
+  youtube_title: '【結論：罰金50万円】新入社員が過労で亡くなり…会社への罰金は50万円 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 新入社員が過労で亡くなった。会社への罰金は、たった50万円。納得できますか？
+    narration: 結論、罰金50万円。新入社員が過労で亡くなった会社への判決です。
     art:
       bg: net
-      big: 罰金50万円！？
+      big: 結論：罰金50万円
       big_y: 1010
       cast:
       - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: man, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
+      big_color: [80, 200, 255]
   - label: 2015年
     narration: 2015年、大手広告会社の新入社員の女性が、長時間労働のすえに、自ら命を絶ちました。
     art:
@@ -2343,19 +2358,20 @@
 - title: DNA鑑定の誤りで17年半
   header: 納得できない判決
   subheader: '実話ファイル #26'
-  youtube_title: '【実話】DNA鑑定の誤りで17年半…やり直しの裁判で無罪になった男性 #shorts'
+  youtube_title: '【結論：無罪】DNA鑑定の誤りで17年半…やり直しの裁判で無罪になった男性 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 間違ったDNA鑑定で、17年半も刑務所に入れられた男性がいます。
+    narration: 結論、無罪。でも男性は、17年半も刑務所に入れられていました。
     art:
       bg: net
-      big: 17年半！？
+      big: 結論：無罪
       big_y: 1010
       cast:
       - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      big_color: [80, 200, 255]
   - label: 1990年 栃木県
     narration: 1990年、栃木県足利市で、幼い女の子が殺害される事件が起き、男性が逮捕されました。
     art:
@@ -2438,19 +2454,20 @@
 - title: 生活保護の引き下げは違法？
   header: 納得できない判決
   subheader: '実話ファイル #27'
-  youtube_title: '【実話】生活保護費の引き下げは違法…最高裁の判断 #shorts'
+  youtube_title: '【結論：違法】生活保護費の引き下げは違法…最高裁の判断 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 国が決めた生活保護費の引き下げ。最高裁は、違法だと判断しました。
+    narration: 結論、違法。国が決めた生活保護費の引き下げに、最高裁が待ったをかけました。
     art:
       bg: home
-      big: 引き下げは違法！？
+      big: 結論：違法
       big_y: 1010
       cast:
       - {who: elder_woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      big_color: [80, 200, 255]
   - label: 引き下げ
     narration: 国は2013年から、物価の下落などを理由に、生活保護費を最大10%引き下げました。
     art:
@@ -2523,19 +2540,20 @@
 - title: 海外に住むと国民審査ができない？
   header: 納得できない判決
   subheader: '実話ファイル #28'
-  youtube_title: '【実話】海外に住むと最高裁裁判官の国民審査ができない…違憲判決 #shorts'
+  youtube_title: '【結論：違憲】海外に住むと最高裁裁判官の国民審査ができない…違憲判決 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 最高裁の裁判官を辞めさせるかどうかの投票。海外に住むとできなかった。
+    narration: 結論、憲法違反。海外に住む人は、最高裁裁判官の国民審査ができませんでした。
     art:
       bg: net
-      big: 投票できない！？
+      big: 結論：違憲
       big_y: 1010
       cast:
       - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
       - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      big_color: [80, 200, 255]
   - label: 国民審査
     narration: 選挙のときに、最高裁の裁判官を辞めさせるかどうかを国民が決める、国民審査があります。
     art:
@@ -2607,19 +2625,20 @@
 - title: 郵便局のミスでも国は賠償しない？
   header: 納得できない判決
   subheader: '実話ファイル #29'
-  youtube_title: '【実話】郵便局のミスで損害…でも国は賠償しない？最高裁が違憲判断 #shorts'
+  youtube_title: '【結論：違憲】郵便局のミスで損害…でも国は賠償しない？最高裁が違憲判断 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 郵便局のミスで大損害。でも法律で、国は賠償しないことになっていた。
+    narration: 結論、憲法違反。郵便局のミスでも、国が賠償しない法律がありました。
     art:
       bg: street
-      big: 賠償しない！？
+      big: 結論：違憲
       big_y: 1010
       cast:
       - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 📮}
       - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: ❗}
+      big_color: [80, 200, 255]
   - label: ミス
     narration: 裁判所からの大切な郵便を、郵便局員が誤って私書箱に入れたため、届くのが遅れました。
     art:
