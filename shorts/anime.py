@@ -350,18 +350,11 @@ class SceneAnimator:
                       500, 1.0, angle=-4 if self.role != "right" else 4)
 
     # --- イラストの場面
-    def _illust_frame(self, i: int, env: float) -> Image.Image:
-        t = i / FPS
-        recon = self.art.get("recon")
-        if recon:  # 出来事を 3D で再現（人物のイラストは出さない）
-            from . import scene3d
-            img = scene3d.frame(recon, t, self.dur)
-        else:
-            img = self.bg_art.copy()
-        talk = env * (1 if t < self.dur - 0.2 else 0)
-        speaker = None if recon else self.art.get("speaker")
-        for k, c in enumerate([] if recon else self.cast):
-            enter = 1.0 if self.idx == 0 else _ease_back((t - k * 0.12) / 0.35)
+    def _stage(self, t: float, talk: float, speaker, enter_anim: bool = True) -> Image.Image:
+        """背景＋人物の「引きの絵」。"""
+        img = self.bg_art.copy()
+        for k, c in enumerate(self.cast):
+            enter = 1.0 if (self.idx == 0 or not enter_anim) else _ease_back((t - k * 0.12) / 0.35)
             if enter <= 0:
                 continue
             speaking = speaker == k and talk > 0.25
@@ -382,8 +375,130 @@ class SceneAnimator:
             fx = self.fx.get(k)
             if fx is not None:
                 _paste_scaled(img, fx, cx + w * 0.38, feet - h - hop + 60 + math.sin(t * 6) * 8, enter * 0.9)
-        if self.front_art is not None and not recon:
+        if self.front_art is not None:
             img.alpha_composite(self.front_art)
+        return img
+
+    # --- いろいろなカット（伸びている漫画動画チャンネルのように、場面ごとに見せ方を変える）
+    def _shot(self) -> str:
+        if self.art.get("shot"):
+            return self.art["shot"]
+        if self.idx == 0 or self.art.get("recon") or not self.mascot_on:
+            return "wide"
+        scenes = self.plan.scenes
+        if self.art.get("bg") == "courtroom":
+            n = sum(1 for s in scenes[:self.idx] if (s.art or {}).get("bg") == "courtroom")
+            return "document" if n % 2 == 1 else "wide"
+        if not self.cast:
+            return "wide"
+        k = sum(1 for s in scenes[1:self.idx] if s.art and (s.art or {}).get("bg") != "courtroom"
+                and not (s.art or {}).get("recon"))
+        return ("closeup", "panels", "wide")[k % 3]
+
+    def _person_img(self, c: dict, k: int, t: float, talk: float, speaker) -> Image.Image:
+        im = illust.person(c.get("who", "man"), c.get("expr", "neutral"), speaker == k and talk > 0.25,
+                           (t + k * 1.3) % 3.4 < 0.12, False)
+        return im.transpose(Image.FLIP_LEFT_RIGHT) if c.get("flip") else im
+
+    def _shot_closeup(self, i: int, t: float, talk: float, speaker) -> Image.Image:
+        """しゃべっている人の顔のアップ。背景は集中線。"""
+        img = self.bgs[(i // 3) % 3].convert("RGBA")
+        k = speaker if speaker is not None and speaker < len(self.cast) else 0
+        c = self.cast[k]
+        im = self._person_img(c, k, t, talk, speaker)
+        sc = 2.05 * (1 + 0.15 * (1 - _ease_out(t / 0.25)))
+        hop = talk * 22 + illust.bob(t, k)
+        w, h = int(im.width * sc), int(im.height * sc)
+        fcx, fcy = W / 2, 1380
+        img.alpha_composite(im.resize((w, h), Image.BILINEAR), (int(fcx - 200 * sc), int(fcy - 210 * sc - hop)))
+        fx = self.fx.get(k)
+        if fx is not None:
+            _paste_scaled(img, fx, fcx + 170 * sc, fcy - 170 * sc + math.sin(t * 6) * 10, 1.5)
+        return img
+
+    def _shot_panels(self, i: int, t: float, talk: float, speaker) -> Image.Image:
+        """漫画のコマ割り：上は引きの絵、下はもう一人の顔のアップ。"""
+        img = Image.new("RGBA", (W, H), self.theme[1] + (255,))
+        dots = ImageDraw.Draw(img)
+        for y in range(0, H, 34):
+            for x in range((y // 34 % 2) * 17, W, 34):
+                dots.ellipse([x - 3, y - 3, x + 3, y + 3], fill=self.theme[2] + (255,))
+        stage = self._stage(t, talk, speaker, enter_anim=False)
+        p1 = stage.crop((0, 930, W, 1450)).resize((940, 452), Image.BILINEAR)
+        k2 = 1 if len(self.cast) > 1 else 0
+        c2 = self.cast[k2]
+        face = Image.new("RGBA", (940, 452), self.theme[0] + (255,))
+        im = self._person_img(c2, k2, t, talk, speaker)
+        sc = 1.45
+        hop = (talk * 16 if speaker == k2 else 0)
+        face.alpha_composite(im.resize((int(im.width * sc), int(im.height * sc)), Image.BILINEAR),
+                             (int(470 - 200 * sc), int(250 - 210 * sc - hop)))
+        fx = self.fx.get(k2)
+        if fx is not None:
+            _paste_scaled(face, fx, 470 + 150 * sc, 110, 1.1)
+        for n, (panel, cy, ang, delay, side) in enumerate(((p1, 1185, -1.5, 0.0, -1), (face, 1655, 1.5, 0.22, 1))):
+            q = _ease_out((t - delay) / 0.25) if self.idx else 1.0
+            if q <= 0:
+                continue
+            fr = Image.new("RGBA", (panel.width + 20, panel.height + 20), INK + (255,))
+            fr.alpha_composite(panel, (10, 10))
+            _paste_scaled(img, fr, W / 2 + side * (1 - q) * W, cy, 1.0, angle=ang)
+        return img
+
+    def _shot_document(self, t: float) -> Image.Image:
+        """判決文の紙。大事な言葉にマーカーが引かれ、ハンコが押される。"""
+        img = self.bg_art.filter(ImageFilter.GaussianBlur(10))
+        img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 90)))
+        pw, ph = 900, 800
+        paper = Image.new("RGBA", (pw + 24, ph + 24), (0, 0, 0, 0))
+        pd = ImageDraw.Draw(paper)
+        pd.rectangle([14, 16, pw + 18, ph + 20], fill=(0, 0, 0, 90))
+        pd.rectangle([0, 0, pw, ph], fill=(252, 248, 236), outline=INK, width=4)
+        pd.text((pw / 2, 90), "判　決", font=self.f(84), fill=INK, anchor="mm")
+        pd.text((80, 200), "主　文", font=self.f(46), fill=INK, anchor="lm")
+        for k, ln in enumerate((0.82, 0.7, 0.86)):
+            pd.rectangle([80, 520 + k * 60, 80 + (pw - 160) * ln, 540 + k * 60], fill=(200, 196, 186))
+        key = self.art.get("big") or self.s.label
+        kf = self.f(130)
+        while kf.getlength(key) > pw - 140 and kf.size > 60:
+            kf = self.f(kf.size - 8)
+        kw = kf.getlength(key)
+        m = _ease_out((t - 0.35) / 0.5)  # 蛍光マーカーが左から引かれる
+        if m > 0:
+            hl = Image.new("RGBA", paper.size, (0, 0, 0, 0))
+            ImageDraw.Draw(hl).rectangle([pw / 2 - kw / 2 - 16, 350, pw / 2 - kw / 2 - 16 + (kw + 32) * m, 430],
+                                         fill=(255, 226, 60, 190))
+            paper.alpha_composite(hl)
+        pd = ImageDraw.Draw(paper)
+        pd.text((pw / 2, 345), key, font=kf, fill=INK, anchor="mm")
+        q = _ease_out(t / 0.3) if self.idx else 1.0
+        _paste_scaled(img, paper, W / 2, 1330 + (1 - q) * 700, 1.0, angle=-2)
+        s_ = (t - 0.9) / 0.2  # ハンコ
+        if s_ > 0:
+            st = Image.new("RGBA", (260, 260), (0, 0, 0, 0))
+            sd = ImageDraw.Draw(st)
+            sd.ellipse([10, 10, 250, 250], outline=(210, 30, 30), width=14)
+            sd.text((130, 130), "判決", font=self.f(84), fill=(210, 30, 30), anchor="mm")
+            _paste_scaled(img, st, W / 2 + 270, 1560, 2.0 - 1.0 * _ease_out(s_), angle=-14)
+        return img
+
+    def _illust_frame(self, i: int, env: float) -> Image.Image:
+        t = i / FPS
+        recon = self.art.get("recon")
+        talk = env * (1 if t < self.dur - 0.2 else 0)
+        speaker = None if recon else self.art.get("speaker")
+        shot = self._shot()
+        if recon:  # 出来事を 3D で再現（人物のイラストは出さない）
+            from . import scene3d
+            img = scene3d.frame(recon, t, self.dur)
+        elif shot == "closeup":
+            img = self._shot_closeup(i, t, talk, speaker)
+        elif shot == "panels":
+            img = self._shot_panels(i, t, talk, speaker)
+        elif shot == "document":
+            img = self._shot_document(t)
+        else:
+            img = self._stage(t, talk, speaker)
         d = ImageDraw.Draw(img)
         self._header(d)
         self._label(img, t)
@@ -401,7 +516,7 @@ class SceneAnimator:
                 ld = ImageDraw.Draw(layer)
                 box = [70, top, W - 70, top + b.height + 80]
                 tail = None
-                if speaker is not None and speaker < len(self.cast):
+                if speaker is not None and speaker < len(self.cast) and shot == "wide":
                     tail = (self.cast[speaker].get("x", 0.5) * W, box[3] + 90)
                 _bubble(ld, box, tail)
                 shown = b.total if self.idx == 0 else self._typed(b, t)
@@ -412,7 +527,7 @@ class SceneAnimator:
                     ccx, ccy = W / 2, (box[1] + box[3]) / 2
                     _paste_scaled(img, layer, ccx * (1 - k) + W * k / 2, ccy * (1 - k) + H * k / 2, k)
         self._avatar(img, t, talk)
-        big = self.art.get("big")
+        big = None if shot == "document" else self.art.get("big")
         if self.art.get("cta_mini"):
             t_cta = max(0.0, self._word_time("チャンネル", 0.6) - 0.35)
             if t >= t_cta:  # 大きな文字を「チャンネル登録」ボタンに切り替える
@@ -436,6 +551,19 @@ class SceneAnimator:
             amp = 16 * (1 - min(1, (t % 0.45) / 0.45))
             out = out.transform(out.size, Image.AFFINE, (1, 0, random.uniform(-amp, amp), 0, 1, random.uniform(-amp, amp)),
                                 fillcolor=(0, 0, 0))
+        if self.idx > 0 and self.mascot_on and t < 0.22:
+            q = _ease_out(t / 0.22)
+            kind = ("slide", "flash", "zoom")[self.idx % 3]
+            if kind == "slide":
+                moved = Image.new("RGB", (W, H), self.theme[1])
+                moved.paste(out, (int((1 - q) * W * 0.6), 0))
+                out = moved
+            elif kind == "flash":
+                out = Image.blend(Image.new("RGB", (W, H), (255, 255, 255)), out, q)
+            else:
+                zz = 1.25 - 0.25 * q
+                zw, zh = int(W * zz), int(H * zz)
+                out = out.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
         # 画面が止まって見えないよう、ゆっくり寄る（大きな文字が出た瞬間は少し強く寄る）
         z = 1.0 + 0.035 * (t / max(self.dur, 0.1))
         if big:
