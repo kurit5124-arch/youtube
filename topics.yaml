@@ -632,3 +632,47 @@
   outro_emoji: 👁️
   youtube_title: 知らない方がよかった生き物の雑学3選【閲覧注意】 #shorts
   tags: [雑学, 怖い雑学, 知らない方がよかった, 生き物, 動物, shorts]
+
+# 伸びている動物雑学チャンネル（直近15本の再生数の中央値が10万〜44万回）を調べて当てはめた回
+#  - 実際の映像を2〜3秒ごとに切り替える（写真だけにしない）
+#  - 上にタイトルを出しっぱなし（黄色＋キーワードは赤）、白い字幕のあとに黄色のツッコミ
+#  - 明るい BGM をはっきり聞こえる音量で
+- title: ラッコの秘密
+  header: 動物の雑学
+  headline: "可愛いだけじゃない\n{ラッコ}の秘密"
+  label: ラッコ
+  emoji: 🦦
+  style: viral_clip
+  voice: {name: ja-JP-KeitaNeural, rate: "+12%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/monkeys_spinning_monkeys.mp3
+  bgm_volume: 0.3
+  bgm_credit: "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits:
+    - "The Nature Box / Wikimedia Commons / CC BY-SA 3.0"
+    - "Sarah Stierch / Wikimedia Commons / CC BY 4.0"
+    - "Parker Knight / Wikimedia Commons / CC BY 2.0"
+    - "U.S. Fish and Wildlife Service（パブリックドメイン）"
+  hook: ラッコって、ぷかぷか浮いてるだけやと思うやろ？
+  hook_quip: 実はとんでもない秘密が、3つもあるんよ。
+  hook_clips: [assets/clips/otter/back.mp4@0-6, assets/clips/otter/float.mp4@0-5]
+  points:
+    - text: ラッコの毛は1平方センチに10万本以上
+      label: 秘密①
+      narration: ラッコの毛は、1平方センチに「10万本以上」。
+      quip: 人間の頭まるごと1個分の毛が、指先くらいの広さに生えとるんよ。そら毛づくろいも必死になるわ。
+      clips: [assets/clips/otter/groom_close.mp4@0-20, assets/clips/otter/groom.mp4@0-8]
+    - text: わきの下にポケットがある
+      label: 秘密②
+      narration: わきの下には、たるんだ皮の「ポケット」がある。とった貝や、お気に入りの「石」をしまって持ち歩く。
+      quip: マイ石、持ち歩いとるんかい。
+      clips: [assets/clips/otter/back.mp4@6-22, assets/clips/otter/dive.mp4@0-6]
+    - text: 毎日、体重の約4分の1を食べる
+      label: 秘密③
+      narration: そして1日に食べる量は、なんと体重の「約4分の1」。
+      quip: 体重60キロの人やったら、毎日15キロ食べる計算や。食べすぎやろ。
+      clips: [assets/clips/otter/float.mp4@5-14, assets/clips/otter/back.mp4@0-6]
+  outro: ほかの動物の秘密も知りたかったら、「チャンネル登録」しといてな。
+  outro_label: SEE YOU
+  outro_clips: [assets/clips/otter/raft.mp4@0-5.5, assets/clips/otter/float_far.mp4@0-10]
+  youtube_title: 可愛いだけじゃないラッコの秘密 #shorts #動物 #雑学
+  tags: [ラッコ, 動物, 雑学, 豆知識, かわいい, shorts]

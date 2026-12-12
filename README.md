@@ -135,6 +135,11 @@ python scripts/build_affiliate_site.py              # まとめページを site
 
 - **`config.yaml`** … 声（女性/男性）、話す速さ、最大秒数、紹介する出来事の数、公開設定 など
 - **`topics.yaml`** … 雑学ネタ帳。書き足すほどネタが増えます
+- **上にタイトル固定・真ん中に実際の映像（`style: viral_clip`）**… 伸びている動物雑学チャンネル（直近15本の再生数の中央値が10万〜44万回のところ）に多い形。
+  各 point の `clips:` に動画を `ファイル@開始-終了` で並べると、2.6秒ごとに切り替えて流す（フックは `hook_clips:`、最後は `outro_clips:`）。
+  `quip:` に書いたツッコミはナレーションのあとに読み上げ、字幕は黄色で出す。動画は商用利用できるライセンスのものを `assets/clips/` に置き、
+  作者は topic の `credits:`、BGMの作者は `bgm_credit:` に書く（説明欄に自動で入る。一覧は `assets/clips/*/CREDITS.txt`）。
+  BGM は `assets/bgm_special/` の Kevin MacLeod の曲（CC BY 4.0。説明欄にクレジットが必要）。
 - **上下が黒帯・真ん中に実写（`style: viral_band`）**… 伸びている雑学ショート約280本（2026年12月にYouTube検索で集めたもの）を調べ、上位に多かった形。
   上の帯に「〜すると…」で止めた「つかみ」の一文（各 point の `top:`、フックは `hook_top:`、最後は `outro_top:`）、真ん中に写真（`photo:`、ゆっくりズーム）、下の帯に声に合わせた字幕。
   写真は商用利用できるライセンス（CC0 / CC BY / CC BY-SA）のものを `assets/photos/` に置き、作者とライセンスを `credit:` に書く（画面の写真の下と説明欄に自動で出る。一覧は `assets/photos/CREDITS.json`）。

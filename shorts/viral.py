@@ -477,9 +477,10 @@ def _clip_layer(plan: VideoPlan, scene, th, font_path: str) -> Image.Image:
         d.rounded_rectangle([28, CLIP_Y + 26, 28 + bw, CLIP_Y + 100], radius=37, fill=th["badge"],
                             outline=(255, 255, 255), width=5)
         d.text((28 + bw / 2, CLIP_Y + 63), scene.label, font=bf, fill=(255, 255, 255), anchor="mm")
-    if scene.credit:
+    credit = scene.credit or ("映像: Wikimedia Commons（作者・ライセンスは説明欄）" if scene.clips else "")
+    if credit:
         cf = ImageFont.truetype(font_path, 22)
-        d.text((W - 20, CLIP_Y + CLIP_H + 10), scene.credit, font=cf, fill=(140, 140, 140), anchor="ra")
+        d.text((W - 20, CLIP_Y + CLIP_H + 10), credit, font=cf, fill=(140, 140, 140), anchor="ra")
     return img
 
 
@@ -499,8 +500,12 @@ def _clip_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir
         pos += len(plain(text))
         img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         # ふつうの字幕は白（「」は黄色）、ツッコミは全部黄色
-        runs = [(text.replace("「", "").replace("」", ""), True)] if is_quip else _runs(text, "「", "」")
-        _draw_rich(img, runs, font_path, CLIP_CAP_Y, W - 70, 106, th["hi"], 0.12, min_size=70, max_lines=2)
+        if is_quip:  # 強調扱いにすると途中で改行できないので、文字色ごと黄色にする
+            _draw_rich(img, [(text.replace("「", "").replace("」", ""), False)], font_path, CLIP_CAP_Y, W - 70, 106,
+                       th["hi"], 0.12, min_size=70, max_lines=2, fill=th["hi"])
+        else:
+            _draw_rich(img, _runs(text, "「", "」"), font_path, CLIP_CAP_Y, W - 70, 106, th["hi"], 0.12,
+                       min_size=70, max_lines=2)
         p = workdir / f"scene_{i:02d}_{k:02d}.png"
         img.save(p)
         start = 0.0 if k == 0 else lead + t0
