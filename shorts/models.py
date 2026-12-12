@@ -20,6 +20,9 @@ class Scene:
     emoji: str = ""              # このシーンのイラスト
     subtext: str = ""            # text の下に小さめに出す説明
     anim: str = ""               # 3Dモデルの動き（intro / talk / purr / lick / outro）
+    top: str = ""                # style: viral_band で画面上の黒帯に出す「つかみ」の一文（{ }で強調）
+    photo: str = ""              # style: viral_band で中央に出す写真（assets/photos/...）
+    credit: str = ""             # 写真の作者・ライセンス（画面の下に小さく出す）
 
 
 @dataclass

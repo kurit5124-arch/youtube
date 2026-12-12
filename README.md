@@ -135,6 +135,10 @@ python scripts/build_affiliate_site.py              # まとめページを site
 
 - **`config.yaml`** … 声（女性/男性）、話す速さ、最大秒数、紹介する出来事の数、公開設定 など
 - **`topics.yaml`** … 雑学ネタ帳。書き足すほどネタが増えます
+- **上下が黒帯・真ん中に実写（`style: viral_band`）**… 伸びている雑学ショート約280本（2026年12月にYouTube検索で集めたもの）を調べ、上位に多かった形。
+  上の帯に「〜すると…」で止めた「つかみ」の一文（各 point の `top:`、フックは `hook_top:`、最後は `outro_top:`）、真ん中に写真（`photo:`、ゆっくりズーム）、下の帯に声に合わせた字幕。
+  写真は商用利用できるライセンス（CC0 / CC BY / CC BY-SA）のものを `assets/photos/` に置き、作者とライセンスを `credit:` に書く（画面の写真の下と説明欄に自動で出る。一覧は `assets/photos/CREDITS.json`）。
+  調べてわかった傾向: タイトルに「怖い・ヤバい」系の言葉がある動画は再生数の中央値が約25倍、「知らない方がよかった・知りたくなかった」系は約8倍。タイトルを「？」で終わる疑問形にした動画は伸びにくかった。
 - **伸びる雑学ショートの見た目（`style: viral` / `viral_noir`）**… 上にタイトルを出しっぱなし、中央に大きなイラスト、声に合わせて切り替わる字幕（「」の言葉は黄色）。
   `voice:`（声・高さ・加工）や `bgm:` もネタごとに変えられます。例は `topics.yaml` 末尾の「猫の自白」（犯人風の低い声）:
   `python main.py --source topics --topic-index 31`（不穏なBGMは `python scripts/make_suspense_bgm.py` で作り直せます）

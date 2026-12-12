@@ -40,7 +40,15 @@ THEMES = {
     # 犯人の自白風（黒＋赤い光）
     "viral_noir": {"bg": ((22, 4, 6), (0, 0, 0)), "glow": (200, 20, 30), "hi": (255, 221, 0),
                    "tag_bg": (210, 20, 30), "tag_ink": (255, 255, 255), "badge": (210, 20, 30)},
+    # 上下が黒い帯・真ん中に写真（伸びている雑学ショートで一番多い形。上の帯に「つかみ」の一文）
+    "viral_band": {"bg": ((0, 0, 0), (0, 0, 0)), "glow": (0, 0, 0), "hi": (255, 221, 0),
+                   "tag_bg": (210, 20, 30), "tag_ink": (255, 255, 255), "badge": (210, 20, 30), "band": True},
 }
+
+# viral_band の画面割り（1080x1920）
+BAND_PHOTO_Y, BAND_PHOTO_H = 640, 760   # 写真を置く位置と高さ
+BAND_TOP_Y = 400                        # 上の帯の「つかみ」の中心
+BAND_CAP_Y = 1610                       # 字幕の中心
 
 BOLD_FONTS = [
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc",
@@ -299,6 +307,97 @@ def _render_3d(plan: VideoPlan, jobs, workdir: Path, lead: float) -> dict[int, P
     return dirs
 
 
+# ------------------------------------------------------------ viral_band（写真＋黒帯）
+def _cover(path: Path, w: int, h: int) -> Image.Image:
+    """写真を w x h いっぱいに切り抜く（中央寄せ）。"""
+    im = Image.open(path).convert("RGB")
+    sc = max(w / im.width, h / im.height)
+    im = im.resize((math.ceil(im.width * sc), math.ceil(im.height * sc)), Image.LANCZOS)
+    x, y = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h))
+
+
+def _band_photo(scene, th, workdir: Path, i: int) -> Path:
+    """中央の写真（なければ絵文字イラスト）を 2倍サイズで用意する（ズーム用）。"""
+    w, h = W * 2, BAND_PHOTO_H * 2
+    p = Path(scene.photo) if scene.photo else None
+    if p and p.exists():
+        img = _cover(p, w, h)
+    else:
+        img = Image.new("RGB", (w, h), (18, 18, 22))
+        em = illust.image(scene.emoji, 1100) if scene.emoji else None
+        if em:
+            img.paste(em, ((w - em.width) // 2, (h - em.height) // 2), em)
+    out = workdir / f"photo_{i:02d}.png"
+    img.save(out)
+    return out
+
+
+def _band_layer(plan: VideoPlan, scene, th, font_path: str) -> Image.Image:
+    """黒帯（上下）と文字。写真の場所は透明にしておき、下に写真を敷く。"""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ImageDraw.Draw(img).rectangle([0, BAND_PHOTO_Y, W, BAND_PHOTO_Y + BAND_PHOTO_H], fill=(0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    tf = ImageFont.truetype(font_path, 46)
+    tag = plan.header
+    tw = tf.getlength(tag) + 60
+    d.rounded_rectangle([W / 2 - tw / 2, 120, W / 2 + tw / 2, 196], radius=12, fill=th["tag_bg"])
+    d.text((W / 2, 158), tag, font=tf, fill=th["tag_ink"], anchor="mm")
+    top = scene.top or scene.text
+    _draw_rich(img, _runs(top, "{", "}"), font_path, BAND_TOP_Y, W - 80, 104, th["hi"], 0.0,
+               min_size=64, max_lines=3)
+    if scene.label and scene.kind == "item":
+        bf = ImageFont.truetype(font_path, 50)
+        bw = bf.getlength(scene.label) + 60
+        by = BAND_PHOTO_Y
+        d.rounded_rectangle([W / 2 - bw / 2, by - 40, W / 2 + bw / 2, by + 40], radius=40, fill=th["badge"],
+                            outline=(255, 255, 255), width=5)
+        d.text((W / 2, by), scene.label, font=bf, fill=(255, 255, 255), anchor="mm")
+    if scene.credit:
+        cf = ImageFont.truetype(font_path, 24)
+        d.text((W - 24, BAND_PHOTO_Y + BAND_PHOTO_H + 14), f"写真: {scene.credit}", font=cf,
+               fill=(150, 150, 150), anchor="ra")
+    return img
+
+
+def _band_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead) -> Path:
+    layer = _band_layer(plan, s, th, font_path)
+    lp = workdir / f"band_{i:02d}.png"
+    layer.save(lp)
+    photo = _band_photo(s, th, workdir, i)
+    caps = _chunks(s.narration, words, dur)
+    frames = []
+    for k, (t0, text) in enumerate(caps):
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        _draw_rich(img, _runs(text, "「", "」"), font_path, BAND_CAP_Y, W - 80, 112, th["hi"], 0.0,
+                   min_size=72, max_lines=2)
+        p = workdir / f"scene_{i:02d}_{k:02d}.png"
+        img.save(p)
+        start = 0.0 if k == 0 else lead + t0
+        end = lead + caps[k + 1][0] if k + 1 < len(caps) else seg_dur
+        frames.append((p, max(0.1, end - start)))
+    lst = workdir / f"frames_{i:02d}.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\nduration {d:.3f}\n" for p, d in frames)
+                   + f"file '{frames[-1][0].resolve()}'\n", encoding="utf-8")
+    seg = workdir / f"seg_{i:02d}.mp4"
+    n = max(1, int(seg_dur * FPS))
+    # 写真: 最初に少し寄った状態から「ドン」と戻り、そのあとゆっくり寄っていく
+    z = f"if(lt(on,6),1.10-0.016*on,1+0.08*on/{n})"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-i", str(audio), "-loop", "1", "-framerate", str(FPS), "-i", str(photo),
+                    "-loop", "1", "-framerate", str(FPS), "-i", str(lp),
+                    "-filter_complex",
+                    f"[2:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{BAND_PHOTO_H}:fps={FPS},"
+                    f"eq=contrast=1.06:saturation=1.08[ph];"
+                    f"color=c=black:s={W}x{H}:r={FPS}[bk];[bk][ph]overlay=0:{BAND_PHOTO_Y}:shortest=1[a];"
+                    f"[3:v]format=rgba[ly];[a][ly]overlay=0:0[b];"
+                    f"[0:v]fps={FPS},format=rgba[cap];[b][cap]overlay=0:0:eof_action=repeat,format=yuv420p[v]",
+                    "-map", "[v]", "-map", "1:a", "-t", f"{seg_dur:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(seg)], check=True)
+    print(f"[time]   {seg_dur:5.1f}秒  [{s.label}] 字幕{len(caps)}枚  写真:{Path(s.photo).name if s.photo else 'なし'}")
+    return seg
+
+
 # ------------------------------------------------------------ 本体
 def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bool = False) -> Path:
     th = THEMES.get(plan.style, THEMES["viral"])
@@ -321,6 +420,13 @@ def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bo
                         "-filter_complex", f"[1]adelay={int(lead * 1000)}[v];[0][v]amix=inputs=2:normalize=0:duration=longest,"
                         f"apad,atrim=0:{seg_dur:.3f}", "-ar", "44100", "-ac", "2", str(audio)], check=True)
         jobs.append((s, audio, seg_dur, dur, words))
+
+    if th.get("band"):
+        segs = [_band_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead)
+                for i, (s, audio, seg_dur, dur, words) in enumerate(jobs)]
+        total = sum(j[2] for j in jobs)
+        print(f"[time] 合計 {total:.1f}秒")
+        return _finish(plan, cfg, th, segs, total, out)
 
     # 2) 3Dモデルのアニメーション（声に合わせて口を動かす）
     model_dirs = {}
@@ -386,7 +492,10 @@ def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bo
         total += seg_dur
         print(f"[time]   {seg_dur:5.1f}秒  [{s.label}] 字幕{len(caps)}枚" + (f"  3D:{s.anim}" if i in model_dirs else ""))
     print(f"[time] 合計 {total:.1f}秒")
+    return _finish(plan, cfg, th, segs, total, out)
 
+
+def _finish(plan, cfg, th, segs, total, out):
     bgm = Path(plan.bgm) if plan.bgm and Path(plan.bgm).exists() else None
     if bgm is None:
         bdir = Path(cfg.get("bgm_dir", "assets/bgm"))

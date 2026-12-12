@@ -587,3 +587,48 @@
   outro_emoji: 🔍
   youtube_title: 【自白】キツネが隠してきた3つの秘密 #shorts
   tags: [キツネ, 雑学, 動物, 自白, 犯人, shorts]
+
+# 伸びている雑学ショート約280本を調べた結果を当てはめた回（docs: README「伸びている雑学ショートの傾向」）
+#  - タイトルに「怖い・ヤバい」系の言葉 → 再生数の中央値が約25倍 / 「知らない方がよかった」系 → 約8倍
+#  - 見た目は「上下が黒帯・真ん中に実写」。上の帯の一文は「〜すると」で止めて続きが気になるようにする
+- title: 知らない方がよかった生き物の雑学
+  header: 知らない方がよかった雑学
+  hook_top: "知らない方がよかった\n{生き物の雑学}3選"
+  label: 閲覧注意
+  emoji: 🦎
+  style: viral_band
+  voice: {name: ja-JP-KeitaNeural, rate: "+8%", pitch: "-15Hz", filter: "aecho=0.8:0.5:40:0.15,lowpass=f=7000"}
+  bgm: assets/bgm_special/suspense.mp3
+  bgm_volume: 0.35
+  hook_photo: assets/photos/komodo_face.jpg
+  hook_credit: "B. P. White / iNaturalist / CC BY-SA 4.0"
+  hook: 知らない方がよかった、生き物の雑学。……最後まで見たら、もう忘れられない。
+  points:
+    - text: ツノトカゲは目から血を噴き出す
+      top: "ツノトカゲは\n敵に{襲われると}…"
+      label: その1
+      photo: assets/photos/horned_lizard.jpg
+      credit: "highsinger / iNaturalist / CC BY 4.0"
+      narration: ツノトカゲは、敵に襲われると……「目から血」を噴き出す。その血は、1メートル以上も飛ぶ。コヨーテなどのイヌの仲間は、この血の味を嫌がって逃げていく。
+      emoji: 🦎
+    - text: 魚の舌になりすます寄生虫がいる
+      top: "魚の口の中を\n{のぞいてみると}…"
+      label: その2
+      photo: assets/photos/cymothoa.jpg
+      credit: "geosesarma / iNaturalist / CC BY 4.0"
+      narration: 魚の口をのぞくと……舌のかわりに「虫」がいることがある。ウオノエの仲間には、魚の舌を枯らして、そのまま「舌になりすます」ものがいる。魚は、それでも生き続ける。
+      emoji: 🐟
+    - text: コモドオオトカゲはオスなしで子どもが生まれることがある
+      top: "コモドオオトカゲの\n{メスだけ}にすると…"
+      label: その3
+      photo: assets/photos/komodo.jpg
+      credit: "FGK / iNaturalist / CC BY-SA 4.0"
+      narration: コモドオオトカゲのメスは……「オスがいなくても」、子どもが生まれることがある。イギリスの動物園では、オスと一度も会ったことのないメスの卵から、本当に赤ちゃんが生まれた。
+      emoji: 🐉
+  outro_top: "まだまだあるぞ…"
+  outro_photo: assets/photos/komodo_face.jpg
+  outro_credit: "B. P. White / iNaturalist / CC BY-SA 4.0"
+  outro: ……知らない方がよかっただろう？ 次の雑学も見たければ、「チャンネル登録」しておけ。
+  outro_emoji: 👁️
+  youtube_title: 知らない方がよかった生き物の雑学3選【閲覧注意】 #shorts
+  tags: [雑学, 怖い雑学, 知らない方がよかった, 生き物, 動物, shorts]
