@@ -188,6 +188,15 @@ def _card(plan: VideoPlan, scene: Scene, font_path: str) -> Image.Image:
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, cw, chh], radius=44, fill=(255, 255, 255, 250), outline=BANNER + (255,), width=8)
+    if scene.kind == "caution":
+        # 注意の場面：黄色い地に、黄色と黒のしま模様の帯
+        d.rounded_rectangle([0, 0, cw, chh], radius=44, fill=(254, 249, 195, 255), outline=(234, 179, 8, 255), width=8)
+        band = Image.new("RGBA", (cw - 40, 34), (250, 204, 21, 255))
+        bd = ImageDraw.Draw(band)
+        for xx in range(-40, cw, 48):
+            bd.polygon([(xx, 34), (xx + 24, 34), (xx + 58, 0), (xx + 34, 0)], fill=(30, 27, 40, 255))
+        im.alpha_composite(band, (20, chh - 54))
+        d = ImageDraw.Draw(im)
 
     if scene.kind == "beforeafter":
         half = cw / 2
@@ -237,7 +246,8 @@ def _card(plan: VideoPlan, scene: Scene, font_path: str) -> Image.Image:
                             fill=(254, 226, 226, 255))
         d.text((cw / 2, chh - 100), scene.subtext, font=sf, fill=BANNER, anchor="mm")
     else:
-        _text_block(d, (60, top, cw - 60, chh - 40), scene.text, font_path, 104 if scene.kind in ("hook", "cta") else 92)
+        _text_block(d, (60, top, cw - 60, chh - (70 if scene.kind == "caution" else 40)), scene.text, font_path,
+                    104 if scene.kind in ("hook", "cta") else 92)
     return im
 
 
@@ -264,7 +274,8 @@ def _frame(t: float, dur: float, speech: float, base: Image.Image, card: Image.I
         img.alpha_composite(r, (W // 2 - 700, (y0 + y1) // 2 - 700))
 
     # カードがポンッと飛び出す
-    k = _ease_out_back(t / 0.35)
+    # 1本目の最初の場面は、1コマ目からはっきり読めるように飛び出さない（0.5〜1秒で見るか決められるため）
+    k = 1.0 if scene.kind == "hook" else _ease_out_back(t / 0.35)
     if k < 0.999 or k > 1.001:
         cw, chh = max(1, int(card.width * k)), max(1, int(card.height * k))
         c = card.resize((cw, chh), Image.BILINEAR)
