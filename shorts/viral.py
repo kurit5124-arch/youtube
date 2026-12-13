@@ -101,6 +101,8 @@ def _good_break(prev: str, nxt: str) -> bool:
     """改行してよい位置か（単語の途中で切らない）。"""
     if nxt in "「" or prev in "」":
         return True
+    if prev in "を" and nxt not in render.NO_START:  # 「〜を」のあとはどこでも切ってよい
+        return True
     if prev in PARTICLES and _kind(nxt) in ("kanji", "kata", "other"):
         return True
     return _kind(prev) == "hira" and _kind(nxt) in ("kanji", "kata") and prev in PARTICLES | set("てだるい")
@@ -125,7 +127,14 @@ def _wrap_runs(runs, font, max_w):
         a, b = chars[:i], chars[i:]
         if b[0][0] in render.NO_START or (a[-1][1] and b[0][1]):  # 行頭禁則・強調の途中
             continue
-        score = max(width(a), width(b)) + (0 if _good_break(a[-1][0], b[0][0]) else 2000)
+        # よい切れ目 > 文字の種類が変わるところ（ひらがな→カタカナ等）> 単語の途中
+        if _good_break(a[-1][0], b[0][0]):
+            cost = 0
+        elif _kind(a[-1][0]) != _kind(b[0][0]):
+            cost = 600
+        else:
+            cost = 2000
+        score = max(width(a), width(b)) + cost
         if max(width(a), width(b)) <= max_w and (best_score is None or score < best_score):
             best, best_score = i, score
     if best is None:  # どうしても入らないときは幅で折り返す（呼び出し側で文字を小さくする）
@@ -139,6 +148,11 @@ def _draw_rich(img, runs, font_path, center_y, max_w, size, hi, stroke, min_size
         font = ImageFont.truetype(font_path, size)
         lines = [ln for ln in _wrap_runs(runs, font, max_w) if ln] if size <= min_size else _wrap_runs(runs, font, max_w)
         too_wide = any(sum(font.getlength(c) for c, _ in ln) > max_w for ln in lines)
+        # 単語の途中（カタカナ同士・漢字同士）で切れてしまうなら、まず文字を小さくしてみる
+        if len(lines) == 2 and lines[0] and lines[1] and size > min_size:
+            p, n = lines[0][-1][0], lines[1][0][0]
+            if not _good_break(p, n) and _kind(p) == _kind(n) and _kind(p) in ("kata", "kanji"):
+                too_wide = True
         if (len(lines) <= max_lines and not too_wide) or size <= min_size:
             break
         size -= 4

@@ -676,3 +676,41 @@
   outro_clips: [assets/clips/otter/raft.mp4@0-5.5, assets/clips/otter/float_far.mp4@0-10]
   youtube_title: 可愛いだけじゃないラッコの秘密 #shorts #動物 #雑学
   tags: [ラッコ, 動物, 雑学, 豆知識, かわいい, shorts]
+
+- title: ミーアキャットの秘密
+  header: 動物の雑学
+  headline: "立ってるだけじゃない\n{ミーアキャット}の秘密"
+  label: ミーアキャット
+  emoji: 🦦
+  style: viral_clip
+  voice: {name: ja-JP-KeitaNeural, rate: "+12%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/fluffing_a_duck.mp3
+  bgm_volume: 0.3
+  bgm_credit: "\"Fluffing a Duck\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits:
+    - "NaIzletuSi ™ / Wikimedia Commons / CC BY 3.0"
+    - "Frank Vincentz / Wikimedia Commons / CC BY-SA 3.0"
+  hook: ミーアキャットが、いつも立っとるのには理由がある。
+  hook_quip: しかも目にも、お腹にも、秘密があるんよ。
+  hook_clips: [assets/clips/meerkat/lookout.mp4@0-4, assets/clips/meerkat/group.mp4@0-4]
+  points:
+    - text: 目のまわりの黒い模様はサングラスの役目
+      label: 秘密①
+      narration: 目のまわりの黒い模様は、まぶしい日ざしをおさえる、「天然のサングラス」。
+      quip: 生まれつきサングラスかけとるんかい。おしゃれか。
+      clips: [assets/clips/meerkat/face_side.mp4@0-9, assets/clips/meerkat/face_front.mp4@0-12]
+    - text: 見張り番は敵によって鳴き声を使い分ける
+      label: 秘密②
+      narration: 群れの1匹は、高いところで「見張り番」。空からのワシか、地上のジャッカルか、敵によって「鳴き声を使い分けて」仲間に知らせる。
+      quip: 警報の種類まであるん、ほぼ警備会社やん。
+      clips: [assets/clips/meerkat/lookout.mp4@4-20, assets/clips/meerkat/lookout_rock.mp4@0-6, assets/clips/meerkat/lookout_far.mp4@0-6]
+    - text: お腹で太陽の熱を吸いこむ
+      label: 秘密③
+      narration: 朝は、お腹を出して「日なたぼっこ」。お腹の毛はうすくて、黒い皮ふが太陽の熱を吸いこむ。
+      quip: お腹がソーラーパネルになっとるんよ。
+      clips: [assets/clips/meerkat/sunbathe.mp4@0-18]
+  outro: ほかの動物の秘密も知りたかったら、「チャンネル登録」しといてな。
+  outro_label: SEE YOU
+  outro_clips: [assets/clips/meerkat/dig.mp4@0-7, assets/clips/meerkat/play.mp4@0-7]
+  youtube_title: 立ってるだけじゃないミーアキャットの秘密 #shorts #動物 #雑学
+  tags: [ミーアキャット, 動物, 雑学, 豆知識, かわいい, shorts]
