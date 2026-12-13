@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """人気の雑学・クイズ系ショートを YouTube Data API で集めて、伸びている動画の共通点を数字で出す。
 
-  YT_API_KEY=... python scripts/analyze_trending.py > report.md
+  YT_API_KEY=... python scripts/analyze_trending.py > report.md            # 雑学・クイズ
+  YT_API_KEY=... python scripts/analyze_trending.py affiliate > report.md  # 便利グッズ・商品紹介（アフィリエイト）
 
 集めるもの: タイトル・長さ・再生数・高評価・コメント数・投稿時刻・チャンネル
 （動画の中身＝映像や声は API では取れないので分析しない）
@@ -26,6 +27,12 @@ QUERIES = {
     "雑学": ["雑学 #shorts", "豆知識 #shorts", "知らなかった 雑学", "雑学クイズ"],
     "クイズ": ["クイズ #shorts", "3択クイズ", "全問正解 クイズ"],
     "今日は何の日": ["今日は何の日", "今日は何の日 クイズ"],
+}
+# アフィリエイト（商品紹介）系。YouTube の1日の上限は毎日の投稿と分け合うので、検索は少なめ
+AFFILIATE_QUERIES = {
+    "便利グッズ・購入品": ["便利グッズ #shorts", "買ってよかった #shorts", "購入品紹介 #shorts"],
+    "おすすめ・選び方": ["おすすめ 選び方 #shorts", "楽天 おすすめ #shorts"],
+    "家電・暮らし": ["家電 おすすめ #shorts", "暮らし 便利 #shorts"],
 }
 
 
@@ -96,9 +103,17 @@ PATTERNS = {
     "「意外」「実は」": r"意外|実は", "「答え／正解」": r"答え|正解", "絵文字": r"[\U0001F300-\U0001FAFF]",
     "「#shorts」入り": r"#shorts", "「クイズ」入り": r"クイズ", "「雑学」入り": r"雑学",
 }
+AFFILIATE_PATTERNS = {
+    "【】で始まる": r"^【", "？で終わる問いかけ": r"[？?]", "数字が入る": r"\d|[一二三四五六七八九十]",
+    "「〇選」": r"\d+選|[一二三四五六七八九十]選", "「買ってよかった／買ってよかった」": r"買ってよかった|買って良かった",
+    "「便利」": r"便利", "「神」「最強」「優秀」": r"神|最強|優秀", "「知らないと損」「損」": r"損",
+    "「100均／ダイソー／セリア／3COINS」": r"100均|ダイソー|セリア|3COINS|スリコ", "「楽天／Amazon」": r"楽天|Amazon|アマゾン",
+    "値段（〇円）": r"\d+円", "「PR／広告」表記": r"PR|広告|プロモーション", "「おすすめ」": r"おすすめ|オススメ",
+    "「選び方」「比較」": r"選び方|比較", "「なんで今まで」「もっと早く」": r"今まで|もっと早く", "絵文字": r"[\U0001F300-\U0001FAFF]",
+}
 
 
-def section(name: str, vids: list[dict]) -> list[str]:
+def section(name: str, vids: list[dict], patterns: dict | None = None) -> list[str]:
     if not vids:
         return [f"## {name}", "（動画が見つかりませんでした）", ""]
     vids = sorted(vids, key=lambda x: -x["views"])
@@ -119,7 +134,7 @@ def section(name: str, vids: list[dict]) -> list[str]:
           row("コメント率（中央値）", lambda vs: f"{statistics.median([v['comments'] / max(1, v['views']) for v in vs]) * 1000:.2f}‰"),
           ""]
     L += ["### タイトルの特徴（その特徴を持つ動画の割合）", "| 特徴 | 上位 | それ以外 |", "|---|---|---|"]
-    for lab, rx in PATTERNS.items():
+    for lab, rx in (patterns or PATTERNS).items():
         f = lambda vs: f"{sum(bool(re.search(rx, v['title'])) for v in vs) / len(vs) * 100:.0f}%"
         L.append(row(lab, f))
     L.append("")
@@ -144,11 +159,15 @@ def section(name: str, vids: list[dict]) -> list[str]:
 def main() -> None:
     if not KEY:
         sys.exit("YT_API_KEY がありません（GitHub の Secrets に登録してください）")
-    lines = ["# 人気の雑学・クイズ系ショートの分析",
+    aff = len(sys.argv) > 1 and sys.argv[1] == "affiliate"
+    queries, patterns = (AFFILIATE_QUERIES, AFFILIATE_PATTERNS) if aff else (QUERIES, PATTERNS)
+    pages = 1 if aff else 2
+    title = "人気の商品紹介（アフィリエイト）系ショートの分析" if aff else "人気の雑学・クイズ系ショートの分析"
+    lines = [f"# {title}",
              f"作成：{dt.datetime.now(JST):%Y-%m-%d %H:%M}（直近1年・日本・再生数順の検索結果）", ""]
-    for name, qs in QUERIES.items():
-        ids = list(dict.fromkeys(i for q in qs for i in search_ids(q)))
-        lines += section(name, details(ids))
+    for name, qs in queries.items():
+        ids = list(dict.fromkeys(i for q in qs for i in search_ids(q, pages=pages)))
+        lines += section(name, details(ids), patterns)
     print("\n".join(lines))
 
 
