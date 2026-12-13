@@ -298,20 +298,82 @@ def _bike(d):
     d.line([(290, 480), (360, 470)], fill=INK, width=12)
 
 
-@lru_cache(maxsize=128)
-def person(who: str, expr: str = "neutral", talking: bool = False, blink: bool = False, bike: bool = False) -> Image.Image:
-    """人物 1 人（400x760 の透明 PNG。足元が下端）。"""
+PAD = 150         # 腕を広げても切れないように、左右に余白をとる（画像の幅は 400 + 2*PAD）
+SHOULDERS = (80, 320)
+SHOULDER_Y = 400
+
+# 腕のポーズ（左腕, 右腕）それぞれ（上腕の角度, 前腕の角度）。真下が 0 度、外側に開くとプラス、内側はマイナス。
+# 最後の数字は ph（0〜1 の周期）で揺らす幅。
+POSES = {
+    "idle":   (((12, 8), (12, 8)), 3),
+    "talk":   (((12, 8), (38, 118)), 14),     # 右手で身ぶり
+    "point":  (((12, 8), (75, 88)), 4),      # 横を指さす
+    "shock":  (((150, 172), (150, 172)), 6),  # 両手を上げて「えっ！？」
+    "head":   (((140, -150), (140, -150)), 5),  # 頭をかかえる
+    "sad":    (((6, -10), (6, -10)), 2),      # だらんと下げる
+    "fist":   (((25, -160), (25, -160)), 10),  # こぶしを握って怒る
+    "cross":  (((15, -95), (15, -95)), 2),    # 腕を組む
+    "cheer":  (((155, 168), (155, 168)), 8),  # バンザイ
+}
+POSE_OF_EXPR = {"shock": "shock", "angry": "fist", "worried": "head", "sad": "sad", "happy": "cheer",
+                "serious": "cross", "sleep": "idle", "neutral": "idle"}
+
+
+def _limb_pts(side: int, a1: float, a2: float, l1: float = 125, l2: float = 112):
+    sx = SHOULDERS[0 if side < 0 else 1] + PAD
+    sy = SHOULDER_Y
+
+    def vec(a):
+        r = math.radians(a)
+        return side * math.sin(r), math.cos(r)
+
+    dx, dy = vec(a1)
+    ex, ey = sx + dx * l1, sy + dy * l1
+    dx, dy = vec(a2)
+    return (sx, sy), (ex, ey), (ex + dx * l2, ey + dy * l2)
+
+
+def _arms(d, cloth, pose: str, ph: float):
+    (left, right), amp = POSES.get(pose, POSES["idle"])
+    w = math.sin(ph * 2 * math.pi) * amp
+    arms = []
+    for side, (a1, a2) in ((-1, left), (1, right)):
+        wob = w if side > 0 or pose != "talk" else 0
+        if pose == "fist":
+            arms.append(_limb_pts(side, a1, a2 + (wob if side > 0 else -wob)))
+        elif pose == "talk" and side > 0:
+            arms.append(_limb_pts(side, a1 + wob * 0.6, a2 + wob * 1.4))
+        else:
+            arms.append(_limb_pts(side, a1 + wob * 0.5, a2 + wob))
+    for pts in arms:  # 輪郭 → 中身 の順に描くと、ひじが丸くつながる
+        d.line(pts, fill=INK, width=62, joint="curve")
+        for x, y in pts[:2]:
+            d.ellipse([x - 31, y - 31, x + 31, y + 31], fill=INK)
+    for pts in arms:
+        d.line(pts, fill=cloth, width=48, joint="curve")
+        for x, y in pts[:2]:
+            d.ellipse([x - 24, y - 24, x + 24, y + 24], fill=cloth)
+        hx, hy = pts[2]
+        d.ellipse([hx - 29, hy - 29, hx + 29, hy + 29], fill=SKIN, outline=INK, width=6)
+        if pose == "point" and pts is arms[1]:  # 人さし指
+            d.rounded_rectangle([hx + 10, hy - 12, hx + 62, hy + 8], radius=10, fill=SKIN, outline=INK, width=5)
+
+
+@lru_cache(maxsize=1024)
+def person(who: str, expr: str = "neutral", talking: bool = False, blink: bool = False, bike: bool = False,
+           pose: str | None = None, ph: int = 0) -> Image.Image:
+    """人物 1 人（(400+2*PAD)x760 の透明 PNG。足元が下端、体の中心が画像の中心）。
+
+    pose: 腕のポーズ（POSES）。None なら表情に合わせる。ph: 0〜7 の動きのコマ番号。
+    """
     style, hair, cloth = LOOKS.get(who, LOOKS["man"])
-    img = Image.new("RGBA", (400, 760), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
+    base = Image.new("RGBA", (400, 760), (0, 0, 0, 0))
+    d = ImageDraw.Draw(base)
     _hair_back(d, style, hair)
     # 体
     d.rounded_rectangle([95, 360, 305, 720], radius=70, fill=cloth, outline=INK, width=6)
     if who == "judge":
         d.polygon([(160, 360), (200, 440), (240, 360)], fill=(255, 255, 255), outline=INK)
-    for x0 in (55, 295):  # 腕
-        d.rounded_rectangle([x0, 390, x0 + 50, 620], radius=25, fill=cloth, outline=INK, width=6)
-        d.ellipse([x0 - 2, 600, x0 + 52, 650], fill=SKIN, outline=INK, width=5)
     d.rectangle([90, 700, 310, 760], fill=(0, 0, 0, 0))
     d.rectangle([170, 330, 230, 370], fill=SKIN)
     # 頭
@@ -322,9 +384,20 @@ def person(who: str, expr: str = "neutral", talking: bool = False, blink: bool =
             d.ellipse([x - 34, 185, x + 34, 245], outline=INK, width=5)
         d.line([(184, 212), (216, 212)], fill=INK, width=5)
     _face(d, expr, talking, blink)
+    img = Image.new("RGBA", (400 + 2 * PAD, 760), (0, 0, 0, 0))
+    img.alpha_composite(base, (PAD, 0))
+    d = ImageDraw.Draw(img)
     if bike:
-        _bike(d)
+        _arms(d, cloth, "idle", 0)
+        bd = Image.new("RGBA", (400, 760), (0, 0, 0, 0))
+        _bike(ImageDraw.Draw(bd))
+        img.alpha_composite(bd, (PAD, 0))
+    else:
+        _arms(d, cloth, pose or POSE_OF_EXPR.get(expr, "idle"), (ph % 8) / 8)
     return img
+
+
+HEAD = (200 + PAD, 210)   # 画像の中での顔の中心
 
 
 def shadow(width: int) -> Image.Image:

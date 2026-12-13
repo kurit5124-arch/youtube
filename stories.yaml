@@ -28,20 +28,35 @@
 - title: 小学生の自転車事故で賠償9500万円
   header: 納得できない判決
   subheader: '実話ファイル #1'
-  youtube_title: 【実話】小学生の自転車事故で賠償9500万円…この判決、納得できる？
+  youtube_title: '【結論：9500万円】小学生の自転車事故で母親に賠償命令…この判決、納得できる？ #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    text: 小学生の自転車事故で、親に賠償命令
-    narration: 小学生の自転車事故で、賠償9500万円。この判決、納得できますか？
+    text: 結論、母親に9500万円の賠償命令。小学生の自転車事故でした。
+    narration: 結論、母親に9500万円の賠償命令。小学生の自転車事故でした。
     art:
       bg: street
-      big: 9500万円！？
+      big: 結論：9500万円
       big_y: 1010
       cast:
-      - {who: mother, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      - who: mother
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 2008年 神戸市
     text: 坂道を下っていた小学5年生の自転車が、歩いていた62歳の女性とぶつかった
     narration: 2008年、神戸市。坂道を自転車で下っていた小学5年生の男の子が、歩いていた62歳の女性とぶつかりました。
@@ -49,8 +64,17 @@
       bg: street
       shake: true
       cast:
-      - {who: child, expr: shock, x: 0.3, scale: 0.85, bike: true, fx: 💦}
-      - {who: elder_woman, expr: shock, x: 0.74, flip: true, fx: ❗}
+      - who: child
+        expr: shock
+        x: 0.3
+        scale: 0.85
+        bike: true
+        fx: 💦
+      - who: elder_woman
+        expr: shock
+        x: 0.74
+        flip: true
+        fx: ❗
       recon: bike_collision
   - label: 事故のあと
     text: 女性は頭を強く打ち、意識が戻らない状態に
@@ -58,7 +82,10 @@
     art:
       bg: hospital
       cast:
-      - {who: man2, expr: sad, x: 0.78, flip: true}
+      - who: man2
+        expr: sad
+        x: 0.78
+        flip: true
   - label: 判決（2013年 神戸地裁）
     text: 子どもへの指導が不十分だったとして、母親に約9500万円の支払いを命令
     narration: 2013年、神戸地裁は、子どもへの指導が不十分だったとして、母親に約9500万円の支払いを命じました。
@@ -66,7 +93,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
   - label: 「納得できない」という声
     text: 子どもの事故で、親が一生かけても払えない額は重すぎる
     narration: 子どもの事故で、親が一生かけても払えない額は重すぎる、という声が上がりました。
@@ -74,8 +103,15 @@
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: angry, x: 0.32, fx: 💢}
-      - {who: mother, expr: worried, x: 0.72, flip: true, fx: 💦}
+      - who: man
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: mother
+        expr: worried
+        x: 0.72
+        flip: true
+        fx: 💦
   - label: 「当然だ」という声
     text: 被害者の人生と、これからの介護を考えれば当然の額
     narration: 一方で、被害者の人生と、これからの介護を考えれば当然の額だ、という意見もあります。
@@ -83,11 +119,18 @@
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: serious, x: 0.32}
-      - {who: man2, expr: sad, x: 0.72, flip: true}
+      - who: woman
+        expr: serious
+        x: 0.32
+      - who: man2
+        expr: sad
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この判決、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: あなたはこの判決、納得できますか？Aなら納得できる、Bなら納得できない。コメントで教えてください。
   - label: その後
     text: この判決をきっかけに、自転車保険を義務にする自治体が増えた。あなたは入ってる？
@@ -96,8 +139,15 @@
       bg: home
       speaker: 0
       cast:
-      - {who: mother, expr: worried, x: 0.3, fx: ❓}
-      - {who: child, expr: neutral, x: 0.7, scale: 0.85, flip: true}
+      - who: mother
+        expr: worried
+        x: 0.3
+        fx: ❓
+      - who: child
+        expr: neutral
+        x: 0.7
+        scale: 0.85
+        flip: true
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art:
@@ -105,9 +155,25 @@
       speaker: 1
       cta: true
       cast:
-      - {who: mother, expr: happy, x: 0.28, scale: 0.85, y: 1850}
-      - {who: child, expr: happy, x: 0.72, scale: 0.78, y: 1850, flip: true}
-  tags: [納得できない判決, 実話, 裁判, 自転車事故, 自転車保険, 賠償, shorts]
+      - who: mother
+        expr: happy
+        x: 0.28
+        scale: 0.85
+        y: 1850
+      - who: child
+        expr: happy
+        x: 0.72
+        scale: 0.78
+        y: 1850
+        flip: true
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 自転車事故
+  - 自転車保険
+  - 賠償
+  - shorts
   description: '小学生の自転車事故で、母親に約9500万円の賠償命令。あなたはこの判決、納得できますか？
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -139,33 +205,60 @@
 - title: 校庭のボール事故で親に賠償…最高裁で逆転
   header: 納得できない判決
   subheader: '実話ファイル #2'
-  youtube_title: 【実話】子どもが蹴ったボールで事故…親に1000万円超の賠償、最高裁で逆転
+  youtube_title: '【結論：親に責任なし】子どもが蹴ったボールで事故…最高裁で逆転 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 子どもが蹴ったボールで事故。親に1000万円を超える賠償命令。でも最後に、まさかの逆転。
+    narration: 結論、親に責任なし。でも1審と2審では、1000万円を超える賠償命令でした。
     art:
       bg: school
-      big: 1000万円超！？
+      big: 結論：親に責任なし
       big_y: 1010
       cast:
-      - {who: mother, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      - who: mother
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
+    text: 結論、親に責任なし。でも1審と2審では、1000万円を超える賠償命令でした。
   - label: 2004年 愛媛県今治市
     narration: 2004年、愛媛県今治市。小学5年生の男の子が、校庭でサッカーボールを蹴りました。
     art:
       bg: school
       cast:
-      - {who: child, expr: happy, x: 0.4, scale: 0.9, fx: ⚽}
+      - who: child
+        expr: happy
+        x: 0.4
+        scale: 0.9
+        fx: ⚽
   - label: 事故
     narration: ボールは門を越えて道路へ。よけようとしたバイクの85歳の男性が転倒し、その後亡くなりました。
     art:
       bg: street
       shake: true
       cast:
-      - {who: elder_man, expr: shock, x: 0.62, fx: ⚽}
-      - {who: child, expr: worried, x: 0.2, scale: 0.85, fx: 💦}
+      - who: elder_man
+        expr: shock
+        x: 0.62
+        fx: ⚽
+      - who: child
+        expr: worried
+        x: 0.2
+        scale: 0.85
+        fx: 💦
       recon: ball_over_gate
   - label: 1審・2審
     narration: 遺族が訴え、1審と2審は、両親に1000万円を超える賠償を命じました。
@@ -173,23 +266,37 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
   - label: 「納得できない」という声
     narration: ただ遊んでいただけで、親が責任を負うのはおかしい、という声が上がりました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: angry, x: 0.32, fx: 💢}
-      - {who: mother, expr: worried, x: 0.72, flip: true, fx: 💦}
+      - who: man
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: mother
+        expr: worried
+        x: 0.72
+        flip: true
+        fx: 💦
   - label: 遺族の立場では
     narration: 一方、遺族からすれば、家族が亡くなったのに誰も責任を取らないのは納得できません。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: sad, x: 0.32}
-      - {who: man2, expr: sad, x: 0.72, flip: true}
+      - who: woman
+        expr: sad
+        x: 0.32
+      - who: man2
+        expr: sad
+        x: 0.72
+        flip: true
   - label: 2015年 最高裁
     narration: そして2015年、最高裁は、普通の遊びで偶然起きた事故まで親は責任を負わないとして、逆転で両親の責任を認めませんでした。
     art:
@@ -197,12 +304,19 @@
       speaker: 0
       big: 逆転判決
       big_y: 1580
-      big_color: [255, 200, 40]
+      big_color:
+      - 255
+      - 200
+      - 40
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
   - label: あなたはどう思う？
     text: この逆転判決、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この逆転判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
@@ -211,9 +325,26 @@
       speaker: 1
       cta: true
       cast:
-      - {who: mother, expr: happy, x: 0.28, scale: 0.85, y: 1850}
-      - {who: child, expr: happy, x: 0.72, scale: 0.78, y: 1850, flip: true, fx: ⚽}
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 逆転判決, 親の責任, shorts]
+      - who: mother
+        expr: happy
+        x: 0.28
+        scale: 0.85
+        y: 1850
+      - who: child
+        expr: happy
+        x: 0.72
+        scale: 0.78
+        y: 1850
+        flip: true
+        fx: ⚽
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 逆転判決
+  - 親の責任
+  - shorts
   description: '子どもが校庭で蹴ったボールが原因の事故で、両親に1000万円を超える賠償命令。ところが最高裁で逆転…。あなたはこの判決、納得できますか？
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -245,33 +376,60 @@
 - title: 認知症の男性の鉄道事故で家族に賠償請求…最高裁で逆転
   header: 納得できない判決
   subheader: '実話ファイル #3'
-  youtube_title: 【実話】認知症の父が電車事故…鉄道会社が家族に720万円請求、最高裁で逆転
+  youtube_title: '【結論：家族に責任なし】認知症の父が電車事故…720万円の請求は最高裁で逆転 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 認知症の父が電車事故で死亡。鉄道会社は家族に720万円を請求。でも最後に、まさかの逆転。
+    narration: 結論、家族に責任なし。でも鉄道会社は、認知症の父の事故で、家族に720万円を請求していました。
     art:
       bg: railway
-      big: 家族に720万円！？
+      big: 結論：家族に責任なし
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
+    text: 結論、家族に責任なし。でも鉄道会社は、認知症の父の事故で、家族に720万円を請求していました。
   - label: 2007年 愛知県大府市
     narration: 2007年、愛知県大府市。認知症の91歳の男性が、介護する妻がうとうとしたすきに、家を出ました。
     art:
       bg: home
       cast:
-      - {who: elder_woman, expr: sleep, x: 0.3, fx: 💤}
-      - {who: elder_man, expr: neutral, x: 0.78, flip: true}
+      - who: elder_woman
+        expr: sleep
+        x: 0.3
+        fx: 💤
+      - who: elder_man
+        expr: neutral
+        x: 0.78
+        flip: true
   - label: 事故
     narration: 男性は駅の線路に入り、電車にはねられて亡くなりました。
     art:
       bg: railway
       shake: true
       cast:
-      - {who: man2, expr: shock, x: 0.72, y: 1360, scale: 0.6, fx: ❗}
+      - who: man2
+        expr: shock
+        x: 0.72
+        y: 1360
+        scale: 0.6
+        fx: ❗
       recon: train_station
   - label: 1審・2審
     narration: 1審は家族に全額の約720万円、2審は妻に約360万円の支払いを命じました。
@@ -279,23 +437,37 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
   - label: 「納得できない」という声
     narration: 介護する家族が、24時間見張るなんて無理だ、という声が広がりました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: angry, x: 0.32, fx: 💢}
-      - {who: elder_woman, expr: sad, x: 0.72, flip: true}
+      - who: woman
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: elder_woman
+        expr: sad
+        x: 0.72
+        flip: true
   - label: 鉄道会社の立場では
     narration: 一方、鉄道会社にも実際の損害があり、誰が負担するのか、という問題もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man2, expr: serious, x: 0.32}
-      - {who: man, expr: worried, x: 0.72, flip: true, fx: 💦}
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: man
+        expr: worried
+        x: 0.72
+        flip: true
+        fx: 💦
   - label: 2016年 最高裁
     narration: そして2016年、最高裁は、家族に責任はないとして、逆転で鉄道会社の訴えを退けました。
     art:
@@ -303,12 +475,19 @@
       speaker: 0
       big: 逆転判決
       big_y: 1580
-      big_color: [255, 200, 40]
+      big_color:
+      - 255
+      - 200
+      - 40
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
   - label: あなたはどう思う？
     text: この逆転判決、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この逆転判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
@@ -317,9 +496,26 @@
       speaker: 0
       cta: true
       cast:
-      - {who: elder_woman, expr: happy, x: 0.28, scale: 0.85, y: 1850}
-      - {who: man, expr: happy, x: 0.72, scale: 0.85, y: 1850, flip: true}
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 逆転判決, 認知症, 介護, shorts]
+      - who: elder_woman
+        expr: happy
+        x: 0.28
+        scale: 0.85
+        y: 1850
+      - who: man
+        expr: happy
+        x: 0.72
+        scale: 0.85
+        y: 1850
+        flip: true
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 逆転判決
+  - 認知症
+  - 介護
+  - shorts
   description: '認知症の男性が電車にはねられ死亡。鉄道会社が家族に約720万円を請求し、1審・2審は家族に支払いを命じました。ところが最高裁で逆転…。あなたはこの判決、納得できますか？
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -351,32 +547,56 @@
 - title: 妻を亡くした夫は遺族年金がもらえない？
   header: 納得できない判決
   subheader: '実話ファイル #4'
-  youtube_title: '【実話】妻を亡くした夫は遺族年金がもらえない…これって男性差別？ #shorts'
+  youtube_title: '【結論：合憲】妻を亡くした夫は遺族年金がもらえない…これって男性差別？ #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 妻が亡くなっても、夫は遺族年金がもらえない。これって男性差別？
+    narration: 結論、合憲。妻を亡くした夫は、55歳未満だと遺族年金がもらえません。
     art:
       bg: home
-      big: 夫はもらえない！？
+      big: 結論：合憲
       big_y: 1010
       cast:
-      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man2, expr: worried, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      - who: man
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man2
+        expr: worried
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
+    text: 結論、合憲。妻を亡くした夫は、55歳未満だと遺族年金がもらえません。
   - label: 制度
     narration: 公務員の遺族補償年金は、妻なら年齢に関係なくもらえるのに、夫は55歳以上でないともらえません。
     art:
       bg: home
       cast:
-      - {who: woman, expr: neutral, x: 0.3}
-      - {who: man, expr: worried, x: 0.72, flip: true, fx: ❓}
+      - who: woman
+        expr: neutral
+        x: 0.3
+      - who: man
+        expr: worried
+        x: 0.72
+        flip: true
+        fx: ❓
   - label: 裁判
     narration: 教師の妻を仕事が原因で亡くした51歳の男性が、これは憲法違反だと訴えました。
     art:
       bg: home
       cast:
-      - {who: man, expr: sad, x: 0.5}
+      - who: man
+        expr: sad
+        x: 0.5
       speaker: 0
   - label: 1審（2013年）
     narration: 2013年、1審は、男女で差をつける理由はないとして、憲法違反だと判断しました。
@@ -384,17 +604,24 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 違憲
       big_y: 1580
-      big_color: [80, 200, 255]
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 2審・最高裁
     narration: しかし2審で逆転。2017年には最高裁も、男女の収入の差などから合理的だとして、合憲と判断しました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 合憲
       big_y: 1580
   - label: 「男性差別だ」という声
@@ -403,19 +630,33 @@
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: angry, x: 0.32, fx: 💢}
-      - {who: man2, expr: worried, x: 0.72, flip: true, fx: 💦}
+      - who: man
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: man2
+        expr: worried
+        x: 0.72
+        flip: true
+        fx: 💦
   - label: 制度を支持する声
     narration: 一方で、今も女性の方が収入が低いことが多く、妻を守る仕組みは必要だ、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: serious, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: woman
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この判決、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - &id001
     label: 次回
@@ -425,9 +666,26 @@
       speaker: 0
       cta: true
       cast:
-      - {who: woman, expr: happy, x: 0.28, scale: 0.85, y: 1850}
-      - {who: man, expr: happy, x: 0.72, scale: 0.85, y: 1850, flip: true}
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 遺族年金, 男性差別, 男女平等, shorts]
+      - who: woman
+        expr: happy
+        x: 0.28
+        scale: 0.85
+        y: 1850
+      - who: man
+        expr: happy
+        x: 0.72
+        scale: 0.85
+        y: 1850
+        flip: true
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 遺族年金
+  - 男性差別
+  - 男女平等
+  - shorts
   description: '妻を亡くした夫は、55歳以上でないと遺族補償年金を受け取れない。これって男性差別？あなたはこの判決、納得できますか？
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -454,31 +712,53 @@
 - title: テレビを置いたらNHKと契約義務？
   header: 納得できない判決
   subheader: '実話ファイル #5'
-  youtube_title: '【実話】見ていなくても払う？NHK受信料の契約義務に最高裁の判断 #shorts'
+  youtube_title: '【結論：合憲】見ていなくてもNHKと契約が必要…納得できる？ #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: テレビを置いたら、見ていなくてもNHKと契約しないといけない。納得できますか？
+    narration: 結論、合憲。テレビを置いたら、見ていなくてもNHKと契約しないといけません。
     art:
       bg: home
-      big: 見てなくても！？
+      big: 結論：合憲
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 📺}
-      - {who: man, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: 📺
+      - who: man
+        expr: angry
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💢
+      big_color:
+      - 80
+      - 200
+      - 255
+    text: 結論、合憲。テレビを置いたら、見ていなくてもNHKと契約しないといけません。
   - label: 放送法
     narration: 放送法では、NHKが映るテレビを置いた人は、NHKと契約しなければならない、と決められています。
     art:
       bg: home
       cast:
-      - {who: man, expr: worried, x: 0.5, fx: 📺}
+      - who: man
+        expr: worried
+        x: 0.5
+        fx: 📺
   - label: 裁判
     narration: 契約を拒み続けた男性を、NHKが訴えました。男性は、契約を強制するのは憲法違反だと反論しました。
     art:
       bg: home
       cast:
-      - {who: man2, expr: angry, x: 0.5, fx: 💢}
+      - who: man2
+        expr: angry
+        x: 0.5
+        fx: 💢
       speaker: 0
   - label: 2017年 最高裁
     narration: 2017年、最高裁は、この決まりは憲法に違反しないと判断。テレビを置いた時までさかのぼって、受信料を払う必要があるとしました。
@@ -486,7 +766,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 合憲
       big_y: 1580
   - label: 「納得できない」という声
@@ -495,22 +777,43 @@
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: angry, x: 0.32, fx: 💢}
-      - {who: woman, expr: worried, x: 0.72, flip: true, fx: 💦}
+      - who: man
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: woman
+        expr: worried
+        x: 0.72
+        flip: true
+        fx: 💦
   - label: 制度を支持する声
     narration: 一方で、みんなで受信料を払うことで、広告に左右されない放送が守られる、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man2, expr: serious, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: NHK受信料、払うべき？
-    choices: [払うべき, 払いたくない]
+    choices:
+    - 払うべき
+    - 払いたくない
     narration: あなたは、NHK受信料を払うべきだと思いますか？Aなら払うべき、Bなら払いたくない。
   - *id001
-  tags: [納得できない判決, 実話, 裁判, 最高裁, NHK, 受信料, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - NHK
+  - 受信料
+  - shorts
   description: 'テレビを置いたら、見ていなくてもNHKと契約する義務がある？あなたは納得できますか？
 
     コメントに「A（払うべき）」か「B（払いたくない）」と、理由を書いてください。
@@ -532,33 +835,59 @@
 - title: 医学部入試で女性だけ減点
   header: 納得できない判決
   subheader: '実話ファイル #6'
-  youtube_title: '【実話】医学部の入試で女性だけ減点…大学に賠償命令 #shorts'
+  youtube_title: '【結論：賠償命令】医学部入試で女性だけ減点…本当にあった差別 #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 医学部の入試で、女性だけ点数を下げられていた。そんなことが本当にありました。
+    narration: 結論、大学に賠償命令。医学部の入試で、女性だけ点数を下げられていました。
     art:
       bg: school
-      big: 女性だけ減点！？
+      big: 結論：賠償命令
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: mother, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: mother
+        expr: angry
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💢
+      big_color:
+      - 80
+      - 200
+      - 255
+    text: 結論、大学に賠償命令。医学部の入試で、女性だけ点数を下げられていました。
   - label: 2018年 発覚
     narration: 2018年、東京医科大学が、入試で女性や浪人生の点数を不利になるよう操作していたことが分かりました。
     art:
       bg: school
       cast:
-      - {who: woman, expr: shock, x: 0.3, fx: ❗}
-      - {who: man2, expr: shock, x: 0.72, flip: true, fx: 💦}
+      - who: woman
+        expr: shock
+        x: 0.3
+        fx: ❗
+      - who: man2
+        expr: shock
+        x: 0.72
+        flip: true
+        fx: 💦
       shake: true
   - label: 理由
     narration: 女性は結婚や出産で辞めることが多い、という考えがあったと報じられました。
     art:
       bg: net
       cast:
-      - {who: woman, expr: angry, x: 0.5, fx: 💢}
+      - who: woman
+        expr: angry
+        x: 0.5
+        fx: 💢
       speaker: 0
   - label: 2022年 東京地裁
     narration: 不合格になった元受験生たちが訴え、2022年、東京地裁は、大学に賠償を命じました。
@@ -566,7 +895,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 賠償命令
       big_y: 1580
   - label: 怒りの声
@@ -575,22 +906,43 @@
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: angry, x: 0.32, fx: 💢}
-      - {who: mother, expr: sad, x: 0.72, flip: true}
+      - who: woman
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: mother
+        expr: sad
+        x: 0.72
+        flip: true
   - label: 見直しの声
     narration: 一方で、医師の長時間労働など、医療の働き方そのものを見直すべきだ、という議論にもつながりました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man2, expr: serious, x: 0.32}
-      - {who: man, expr: worried, x: 0.72, flip: true, fx: 💦}
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: man
+        expr: worried
+        x: 0.72
+        flip: true
+        fx: 💦
   - label: あなたはどう思う？
     text: この問題、もう解決した？
-    choices: [まだ残っている, もう解決した]
+    choices:
+    - まだ残っている
+    - もう解決した
     narration: この問題、あなたはまだ残っていると思いますか？Aならまだ残っている、Bならもう解決した。
   - *id001
-  tags: [納得できない判決, 実話, 裁判, 医学部入試, 女性差別, 男女平等, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 医学部入試
+  - 女性差別
+  - 男女平等
+  - shorts
   description: '医学部の入試で、女性だけ点数を下げられていた。あなたはこの問題、もう解決したと思いますか？
 
     コメントに「A（まだ残っている）」か「B（もう解決した）」と、理由を書いてください。
@@ -617,32 +969,56 @@
 - title: 夫婦別姓は認められない？
   header: 納得できない判決
   subheader: '実話ファイル #7'
-  youtube_title: '【実話】結婚したら名字を変えるのは当たり前？夫婦別姓に最高裁の判断 #shorts'
+  youtube_title: '【結論：合憲】結婚したら名字を変えないといけない…これって差別？ #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 結婚したら、どちらかが名字を変えないといけない。これって差別？
+    narration: 結論、合憲。結婚したら、どちらかが名字を変えないといけません。
     art:
       bg: home
-      big: 名字が消える！？
+      big: 結論：合憲
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man, expr: worried, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man
+        expr: worried
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
+    text: 結論、合憲。結婚したら、どちらかが名字を変えないといけません。
   - label: 日本のルール
     narration: 日本では、結婚した夫婦は同じ名字にしなければなりません。そして9割以上の夫婦が、夫の名字を選んでいます。
     art:
       bg: home
       cast:
-      - {who: woman, expr: worried, x: 0.3, fx: ❓}
-      - {who: man, expr: neutral, x: 0.72, flip: true}
+      - who: woman
+        expr: worried
+        x: 0.3
+        fx: ❓
+      - who: man
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: 裁判
     narration: 名字を変えたくない人たちが、この決まりは憲法違反だと訴えました。
     art:
       bg: home
       cast:
-      - {who: woman, expr: serious, x: 0.5}
+      - who: woman
+        expr: serious
+        x: 0.5
       speaker: 0
   - label: 最高裁
     narration: しかし2015年、最高裁は、夫婦同じ名字の決まりは合憲だと判断。2021年にも同じ判断をしました。
@@ -650,7 +1026,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 合憲
       big_y: 1580
   - label: 別姓に賛成の声
@@ -659,22 +1037,42 @@
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: angry, x: 0.32, fx: 💢}
-      - {who: man2, expr: worried, x: 0.72, flip: true}
+      - who: woman
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: man2
+        expr: worried
+        x: 0.72
+        flip: true
   - label: 同じ名字に賛成の声
     narration: 一方で、家族が同じ名字だと一体感がある、子どもが困らない、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: serious, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: man
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: 夫婦別姓、賛成？反対？
-    choices: [賛成, 反対]
+    choices:
+    - 賛成
+    - 反対
     narration: あなたは夫婦別姓に賛成ですか？Aなら賛成、Bなら反対。
   - *id001
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 夫婦別姓, 選択的夫婦別姓, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 夫婦別姓
+  - 選択的夫婦別姓
+  - shorts
   description: '結婚したら、どちらかが名字を変えないといけない。あなたは夫婦別姓に賛成？反対？
 
     コメントに「A（賛成）」か「B（反対）」と、理由を書いてください。
@@ -696,33 +1094,57 @@
 - title: 婚外子の相続は半分？
   header: 納得できない判決
   subheader: '実話ファイル #8'
-  youtube_title: '【実話】結婚していない両親の子は相続が半分…最高裁が違憲と判断 #shorts'
+  youtube_title: '【結論：違憲】結婚していない両親の子は相続が半分…最高裁の答え #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 結婚していない両親から生まれた子どもは、相続が半分。そんな決まりがありました。
+    narration: 結論、違憲。結婚していない両親の子どもは、相続が半分だったんです。
     art:
       bg: home
-      big: 相続は半分！？
+      big: 結論：違憲
       big_y: 1010
       cast:
-      - {who: child, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: mother, expr: sad, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💧}
+      - who: child
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: mother
+        expr: sad
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💧
+      big_color:
+      - 80
+      - 200
+      - 255
+    text: 結論、違憲。結婚していない両親の子どもは、相続が半分だったんです。
   - label: かつての民法
     narration: かつての民法では、結婚していない両親の子どもの相続分は、結婚している両親の子どもの半分でした。
     art:
       bg: home
       cast:
-      - {who: mother, expr: worried, x: 0.3}
-      - {who: child, expr: sad, x: 0.72, scale: 0.85, flip: true}
+      - who: mother
+        expr: worried
+        x: 0.3
+      - who: child
+        expr: sad
+        x: 0.72
+        scale: 0.85
+        flip: true
   - label: 1995年 最高裁
     narration: 1995年、最高裁は、この決まりを合憲としていました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 合憲
       big_y: 1580
   - label: 2013年 最高裁
@@ -731,31 +1153,57 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 違憲
       big_y: 1580
-      big_color: [80, 200, 255]
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: その後
     narration: 同じ年に法律が改正され、相続分は同じになりました。
     art:
       bg: home
       cast:
-      - {who: mother, expr: happy, x: 0.3}
-      - {who: child, expr: happy, x: 0.72, scale: 0.85, flip: true}
+      - who: mother
+        expr: happy
+        x: 0.3
+      - who: child
+        expr: happy
+        x: 0.72
+        scale: 0.85
+        flip: true
   - label: いろいろな声
     narration: 法律上の家族を守るべきだ、という意見もありましたが、子どもに責任はない、という声が多く上がりました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: serious, x: 0.32}
-      - {who: woman, expr: sad, x: 0.72, flip: true}
+      - who: man
+        expr: serious
+        x: 0.32
+      - who: woman
+        expr: sad
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この違憲判決、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - *id001
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 相続, 婚外子, 違憲判決, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 相続
+  - 婚外子
+  - 違憲判決
+  - shorts
   description: '結婚していない両親から生まれた子どもは、相続が半分。そんな決まりに、最高裁が違憲と判断しました。あなたは納得できますか？
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -777,64 +1225,113 @@
 - title: 女性だけの再婚禁止期間
   header: 納得できない判決
   subheader: '実話ファイル #9'
-  youtube_title: '【実話】女性だけ離婚後すぐ再婚できなかった…最高裁が違憲と判断 #shorts'
+  youtube_title: '【結論：違憲】女性だけ離婚後すぐ再婚できなかった…最高裁の答え #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: 女性だけ、離婚してすぐには再婚できなかった。そんな決まりがありました。
+    narration: 結論、違憲。女性だけ、離婚してすぐには再婚できない決まりがありました。
     art:
       bg: home
-      big: 女性だけ！？
+      big: 結論：違憲
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man2, expr: worried, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man2
+        expr: worried
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
+    text: 結論、違憲。女性だけ、離婚してすぐには再婚できない決まりがありました。
   - label: かつての民法
     narration: かつての民法では、女性だけが、離婚してから6か月は再婚できませんでした。生まれた子どもの父親が分からなくなるのを防ぐためです。
     art:
       bg: home
       cast:
-      - {who: woman, expr: sad, x: 0.5}
+      - who: woman
+        expr: sad
+        x: 0.5
   - label: 2015年 最高裁
     narration: 2015年、最高裁は、100日を超える部分は憲法違反だと判断しました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 違憲
       big_y: 1580
-      big_color: [80, 200, 255]
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: その後
     narration: その後、期間は100日に短くなり、2024年には、この決まり自体がなくなりました。
     art:
       bg: home
       cast:
-      - {who: woman, expr: happy, x: 0.3}
-      - {who: man2, expr: happy, x: 0.72, flip: true}
+      - who: woman
+        expr: happy
+        x: 0.3
+      - who: man2
+        expr: happy
+        x: 0.72
+        flip: true
   - label: 「女性差別だ」という声
     narration: 男性にはない決まりで、女性差別だ、という声が長くありました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: angry, x: 0.32, fx: 💢}
-      - {who: mother, expr: worried, x: 0.72, flip: true}
+      - who: woman
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: mother
+        expr: worried
+        x: 0.72
+        flip: true
   - label: 決まりの理由
     narration: 一方で、生まれた子どもの父親を早く決めて、子どもを守るための仕組みだった、という面もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: serious, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: man
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: もっと早くなくすべきだった？
-    choices: [そう思う, 仕方なかった]
+    choices:
+    - そう思う
+    - 仕方なかった
     narration: この決まり、もっと早くなくすべきだったと思いますか？Aならそう思う、Bなら仕方なかった。
   - *id001
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 再婚禁止期間, 女性差別, 違憲判決, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 再婚禁止期間
+  - 女性差別
+  - 違憲判決
+  - shorts
   description: '女性だけ、離婚してすぐには再婚できなかった。この決まり、もっと早くなくすべきだった？
 
     コメントに「A（そう思う）」か「B（仕方なかった）」と、理由を書いてください。
@@ -861,32 +1358,53 @@
 - title: タトゥーを彫るのに医師免許は必要？
   header: 納得できない判決
   subheader: '実話ファイル #10'
-  youtube_title: '【実話】タトゥーを彫ったら医師法違反？最高裁が出した答え #shorts'
+  youtube_title: '【結論：無罪】タトゥーを彫ったら医師法違反？最高裁が出した答え #shorts'
   bgm: assets/bgm_dark/01_serious_ambient.mp3
   category_id: 27
   scenes:
   - label: 実話
-    narration: タトゥーを彫るには、医師免許が必要？そんな裁判が本当にありました。
+    narration: 結論、無罪。でも1審では、タトゥーを彫って有罪になっていました。
     art:
       bg: street
-      big: 医師免許が必要！？
+      big: 結論：無罪
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man2, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💉}
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man2
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💉
+      big_color:
+      - 80
+      - 200
+      - 255
+    text: 結論、無罪。でも1審では、タトゥーを彫って有罪になっていました。
   - label: 2015年 大阪
     narration: 2015年、大阪の彫り師の男性が、医師免許がないのにタトゥーを入れたとして、医師法違反で起訴されました。
     art:
       bg: street
       cast:
-      - {who: man, expr: worried, x: 0.5, fx: 💦}
+      - who: man
+        expr: worried
+        x: 0.5
+        fx: 💦
   - label: 1審（2017年）
     narration: 2017年、1審は、タトゥーは医療行為にあたるとして、罰金15万円の有罪にしました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 有罪
       big_y: 1580
   - label: 2審・最高裁
@@ -895,29 +1413,47 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 無罪
       big_y: 1580
-      big_color: &id002 [80, 200, 255]
+      big_color: &id002
+      - 80
+      - 200
+      - 255
   - label: 「当然だ」という声
     narration: タトゥーは文化で、医師しか彫れないのはおかしい、という声が上がりました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: serious, x: 0.32}
-      - {who: man2, expr: happy, x: 0.72, flip: true}
+      - who: woman
+        expr: serious
+        x: 0.32
+      - who: man2
+        expr: happy
+        x: 0.72
+        flip: true
   - label: 安全を心配する声
     narration: 一方で、針で肌を傷つける以上、感染症などの安全対策は必要だ、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: elder_woman, expr: worried, x: 0.32, fx: 💦}
-      - {who: man, expr: serious, x: 0.72, flip: true}
+      - who: elder_woman
+        expr: worried
+        x: 0.32
+        fx: 💦
+      - who: man
+        expr: serious
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この判決、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
@@ -926,9 +1462,25 @@
       speaker: 0
       cta: true
       cast:
-      - {who: woman, expr: happy, x: 0.28, scale: 0.85, y: 1850}
-      - {who: man, expr: happy, x: 0.72, scale: 0.85, y: 1850, flip: true}
-  tags: [納得できない判決, 実話, 裁判, 最高裁, タトゥー, 医師法, shorts]
+      - who: woman
+        expr: happy
+        x: 0.28
+        scale: 0.85
+        y: 1850
+      - who: man
+        expr: happy
+        x: 0.72
+        scale: 0.85
+        y: 1850
+        flip: true
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - タトゥー
+  - 医師法
+  - shorts
   description: 'タトゥーを彫るには、医師免許が必要？そんな裁判が本当にありました。
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -965,22 +1517,41 @@
       big: 結論：無罪
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
-      big_color: [80, 200, 255]
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 1966年 静岡県
     narration: 1966年、静岡県で一家4人が殺害される事件が起き、元プロボクサーの男性が逮捕されました。
     art:
       bg: street
       cast:
-      - {who: man2, expr: worried, x: 0.5, fx: 💦}
+      - who: man2
+        expr: worried
+        x: 0.5
+        fx: 💦
   - label: 死刑確定
     narration: 男性は無実を訴えましたが、1980年に死刑が確定しました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 死刑
       big_y: 1580
   - label: 2014年 釈放
@@ -988,14 +1559,18 @@
     art:
       bg: street
       cast:
-      - {who: elder_man, expr: neutral, x: 0.5}
+      - who: elder_man
+        expr: neutral
+        x: 0.5
   - label: 2024年 無罪
     narration: そして2024年、やり直しの裁判で、証拠がねつ造されたとして、無罪になりました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 無罪
       big_y: 1580
       big_color: *id002
@@ -1005,24 +1580,44 @@
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: angry, x: 0.32, fx: 💢}
-      - {who: woman, expr: sad, x: 0.72, flip: true}
+      - who: man
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: woman
+        expr: sad
+        x: 0.72
+        flip: true
   - label: 見直しの声
     narration: 裁判のやり直しの仕組みを見直すべきだ、という議論も始まっています。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man2, expr: serious, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: やり直しの仕組み、変えるべき？
-    choices: [変えるべき, 今のままでいい]
+    choices:
+    - 変えるべき
+    - 今のままでいい
     narration: 裁判のやり直しの仕組み、変えるべきだと思いますか？Aなら変えるべき、Bなら今のままでいい。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 冤罪, 再審, 無罪, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 冤罪
+  - 再審
+  - 無罪
+  - shorts
   description: '死刑判決を受けた男性が、58年後に無罪になった。こんなことがありました。
 
     コメントに「A（変えるべき）」か「B（今のままでいい）」と、理由を書いてください。
@@ -1061,21 +1656,41 @@
       big: 結論：生徒はタダ
       big_y: 1010
       cast:
-      - {who: child, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 🎹}
-      - {who: mother, expr: worried, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
-      big_color: [80, 200, 255]
+      - who: child
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: 🎹
+      - who: mother
+        expr: worried
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 始まり
     narration: JASRACは、音楽教室での演奏からも、著作権の使用料を集める方針を決めました。
     art:
       bg: school
       cast:
-      - {who: man2, expr: serious, x: 0.5, fx: 🎵}
+      - who: man2
+        expr: serious
+        x: 0.5
+        fx: 🎵
   - label: 裁判
     narration: これに反対した音楽教室の運営会社などが、払う義務はないと訴えました。
     art:
       bg: school
       cast:
-      - {who: woman, expr: angry, x: 0.5, fx: 💢}
+      - who: woman
+        expr: angry
+        x: 0.5
+        fx: 💢
       speaker: 0
   - label: 2022年 最高裁
     narration: 2022年、最高裁は、生徒の演奏については使用料はいらない、と判断しました。
@@ -1083,7 +1698,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 生徒はいらない
       big_y: 1580
       big_color: *id002
@@ -1093,7 +1710,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 先生は必要
       big_y: 1580
   - label: 反対の声
@@ -1102,24 +1721,44 @@
       bg: net
       speaker: 0
       cast:
-      - {who: mother, expr: angry, x: 0.32, fx: 💢}
-      - {who: child, expr: sad, x: 0.72, flip: true}
+      - who: mother
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: child
+        expr: sad
+        x: 0.72
+        flip: true
   - label: 賛成の声
     narration: 一方で、音楽を作った人にお金が届く仕組みは大切だ、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: serious, x: 0.32}
-      - {who: woman, expr: neutral, x: 0.72, flip: true}
+      - who: man
+        expr: serious
+        x: 0.32
+      - who: woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この判決、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 著作権, 音楽教室, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 著作権
+  - 音楽教室
+  - shorts
   description: '音楽教室で練習するだけで、著作権料を払わないといけない？
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -1158,28 +1797,48 @@
       big: 結論：違憲
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
-      big_color: [80, 200, 255]
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 旧優生保護法
     narration: 1948年から1996年まで、旧優生保護法のもとで、障害などを理由に不妊手術が行われていました。
     art:
       bg: hospital
       cast:
-      - {who: elder_woman, expr: sad, x: 0.5}
+      - who: elder_woman
+        expr: sad
+        x: 0.5
   - label: 被害
     narration: 本人の同意がないまま手術を受けた人は、約2万5000人にのぼるとされています。
     art:
       bg: hospital
       cast:
-      - {who: elder_man, expr: sad, x: 0.5}
+      - who: elder_man
+        expr: sad
+        x: 0.5
   - label: 2024年 最高裁
     narration: 2024年、最高裁は、この法律は憲法違反だったとして、国に賠償を命じました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 違憲
       big_y: 1580
       big_color: *id002
@@ -1189,23 +1848,39 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
   - label: 重い問題
     narration: 国が差別を進めていた、重い問題だ、という声が上がりました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: sad, x: 0.32}
-      - {who: man2, expr: serious, x: 0.72, flip: true}
+      - who: woman
+        expr: sad
+        x: 0.32
+      - who: man2
+        expr: serious
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: 国の対応、十分だと思う？
-    choices: [十分, 足りない]
+    choices:
+    - 十分
+    - 足りない
     narration: 国の対応、十分だと思いますか？Aなら十分、Bなら足りない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 旧優生保護法, 障害者差別, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 旧優生保護法
+  - 障害者差別
+  - shorts
   description: '障害などを理由に、子どもを産めなくする手術が強制されていた。日本の話です。
 
     コメントに「A（十分）」か「B（足りない）」と、理由を書いてください。
@@ -1244,15 +1919,32 @@
       big: 結論：無罪
       big_y: 1010
       cast:
-      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
-      big_color: [80, 200, 255]
+      - who: man
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: woman
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 2006年 東京
     narration: 2006年、東京の電車の中で痴漢をしたとして、大学教授の男性が逮捕されました。男性は無実を訴えました。
     art:
       bg: railway
       cast:
-      - {who: man, expr: worried, x: 0.5, fx: 💦}
+      - who: man
+        expr: worried
+        x: 0.5
+        fx: 💦
       recon: crowded_train
   - label: 1審・2審
     narration: 1審と2審は、被害を訴えた女性の証言を信じて、有罪にしました。
@@ -1260,7 +1952,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 有罪
       big_y: 1580
   - label: 2009年 最高裁
@@ -1269,7 +1963,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 逆転無罪
       big_y: 1580
       big_color: *id002
@@ -1279,24 +1975,45 @@
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: angry, x: 0.32, fx: 💢}
-      - {who: man2, expr: worried, x: 0.72, flip: true, fx: 💦}
+      - who: man
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: man2
+        expr: worried
+        x: 0.72
+        flip: true
+        fx: 💦
   - label: 被害者の立場
     narration: 一方で、痴漢は証拠が残りにくく、被害者が泣き寝入りしかねない、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: sad, x: 0.32}
-      - {who: mother, expr: serious, x: 0.72, flip: true}
+      - who: woman
+        expr: sad
+        x: 0.32
+      - who: mother
+        expr: serious
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この逆転無罪、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 痴漢冤罪, 逆転無罪, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 痴漢冤罪
+  - 逆転無罪
+  - shorts
   description: '電車で痴漢だと言われ、1審も2審も有罪。でも最高裁で、まさかの逆転。
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -1333,21 +2050,39 @@
       big: 結論：指導は適法
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: mother, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
-      big_color: [80, 200, 255]
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: mother
+        expr: angry
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💢
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 大阪府立高校
     narration: 大阪府立高校の女子生徒が、生まれつきだと訴える茶色い髪を、黒く染めるよう繰り返し指導され、学校に行けなくなりました。
     art:
       bg: school
       cast:
-      - {who: woman, expr: sad, x: 0.5}
+      - who: woman
+        expr: sad
+        x: 0.5
   - label: 裁判
     narration: 生徒は、指導で心が傷ついたとして、府に賠償を求めて訴えました。
     art:
       bg: home
       cast:
-      - {who: woman, expr: serious, x: 0.5}
+      - who: woman
+        expr: serious
+        x: 0.5
       speaker: 0
   - label: 2021年 大阪地裁
     narration: 2021年、大阪地裁は、髪の指導そのものは違法ではない、と判断しました。
@@ -1355,7 +2090,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 違法ではない
       big_y: 1580
   - label: ただし
@@ -1364,7 +2101,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 33万円
       big_y: 1580
   - label: 反対の声
@@ -1373,24 +2112,44 @@
       bg: net
       speaker: 0
       cast:
-      - {who: mother, expr: angry, x: 0.32, fx: 💢}
-      - {who: woman, expr: sad, x: 0.72, flip: true}
+      - who: mother
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: woman
+        expr: sad
+        x: 0.72
+        flip: true
   - label: ルールを重視する声
     narration: 一方で、学校には一律のルールが必要だ、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: serious, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: man
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: 髪の色の校則、必要？
-    choices: [必要, いらない]
+    choices:
+    - 必要
+    - いらない
     narration: 髪の色の校則、必要だと思いますか？Aなら必要、Bならいらない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 校則, 黒染め, ブラック校則, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 校則
+  - 黒染め
+  - ブラック校則
+  - shorts
   description: '生まれつき茶色い髪を、黒く染めろと何度も言われた。これって許される？
 
     コメントに「A（必要）」か「B（いらない）」と、理由を書いてください。
@@ -1429,23 +2188,47 @@
       big: 結論：違憲
       big_y: 1010
       cast:
-      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man2, expr: worried, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
-      big_color: [80, 200, 255]
+      - who: man
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man2
+        expr: worried
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 日本の法律
     narration: 日本の法律では、結婚できるのは、男性と女性の組み合わせだけです。
     art:
       bg: home
       cast:
-      - {who: man, expr: neutral, x: 0.3}
-      - {who: man2, expr: neutral, x: 0.72, flip: true}
+      - who: man
+        expr: neutral
+        x: 0.3
+      - who: man2
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: 裁判
     narration: 同性のカップルたちが、結婚を認めないのは差別で、憲法違反だと国を訴えました。
     art:
       bg: net
       cast:
-      - {who: woman, expr: serious, x: 0.3}
-      - {who: mother, expr: serious, x: 0.72, flip: true}
+      - who: woman
+        expr: serious
+        x: 0.3
+      - who: mother
+        expr: serious
+        x: 0.72
+        flip: true
       speaker: 0
   - label: 2021年 札幌地裁
     narration: 2021年、札幌地裁は、同性婚を認めないのは法の下の平等に反し、憲法違反だと初めて判断しました。
@@ -1453,7 +2236,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 違憲
       big_y: 1580
       big_color: *id002
@@ -1463,31 +2248,52 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
   - label: 認めるべきという声
     narration: 愛する人と家族になれないのは差別だ、という声があります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: sad, x: 0.32}
-      - {who: man2, expr: sad, x: 0.72, flip: true}
+      - who: man
+        expr: sad
+        x: 0.32
+      - who: man2
+        expr: sad
+        x: 0.72
+        flip: true
   - label: 慎重な声
     narration: 一方で、結婚の制度は国会で議論して決めるべきだ、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: elder_woman, expr: serious, x: 0.32}
-      - {who: man, expr: neutral, x: 0.72, flip: true}
+      - who: elder_woman
+        expr: serious
+        x: 0.32
+      - who: man
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: 同性婚、認めるべき？
-    choices: [認めるべき, 慎重に考えるべき]
+    choices:
+    - 認めるべき
+    - 慎重に考えるべき
     narration: あなたは同性婚を認めるべきだと思いますか？Aなら認めるべき、Bなら慎重に考えるべき。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 同性婚, 違憲判決, 多様性, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 同性婚
+  - 違憲判決
+  - 多様性
+  - shorts
   description: '同性どうしのカップルは、日本では結婚できない。これって憲法違反？
 
     コメントに「A（認めるべき）」か「B（慎重に考えるべき）」と、理由を書いてください。
@@ -1526,28 +2332,49 @@
       big: 結論：無罪
       big_y: 1010
       cast:
-      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 💻}
-      - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: ❗}
-      big_color: [80, 200, 255]
+      - who: man
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: 💻
+      - who: woman
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: ❗
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 2004年
     narration: 2004年、ファイル共有ソフト、ウィニーを開発した男性が、著作権法違反を手助けしたとして逮捕されました。
     art:
       bg: home
       cast:
-      - {who: man, expr: worried, x: 0.5, fx: 💻}
+      - who: man
+        expr: worried
+        x: 0.5
+        fx: 💻
   - label: 理由
     narration: ソフトを使った人たちが、映画や音楽を勝手にネットに流していたためです。
     art:
       bg: net
       cast:
-      - {who: man2, expr: neutral, x: 0.5}
+      - who: man2
+        expr: neutral
+        x: 0.5
   - label: 1審（2006年）
     narration: 2006年、1審は、罰金150万円の有罪にしました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 有罪
       big_y: 1580
   - label: 2審・最高裁
@@ -1556,7 +2383,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 無罪
       big_y: 1580
       big_color: *id002
@@ -1566,24 +2395,44 @@
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: angry, x: 0.32, fx: 💢}
-      - {who: man2, expr: worried, x: 0.72, flip: true}
+      - who: man
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: man2
+        expr: worried
+        x: 0.72
+        flip: true
   - label: 責任を問う声
     narration: 一方で、悪用されると分かっていたなら責任がある、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: serious, x: 0.32}
-      - {who: elder_man, expr: neutral, x: 0.72, flip: true}
+      - who: woman
+        expr: serious
+        x: 0.32
+      - who: elder_man
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この無罪、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 最高裁, ウィニー, 著作権, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - ウィニー
+  - 著作権
+  - shorts
   description: '便利なソフトを作っただけで、逮捕された。そんなことがありました。
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -1622,21 +2471,41 @@
       big: 結論：違憲
       big_y: 1010
       cast:
-      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
-      big_color: [80, 200, 255]
+      - who: man
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: woman
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 一票の格差
     narration: 住んでいる場所によって、一票の重さが違う。これを、一票の格差と言います。
     art:
       bg: street
       cast:
-      - {who: woman, expr: worried, x: 0.5, fx: ❓}
+      - who: woman
+        expr: worried
+        x: 0.5
+        fx: ❓
   - label: 約5倍
     narration: 1972年の衆議院選挙では、この差が最大でおよそ5倍に広がっていました。
     art:
       bg: street
       cast:
-      - {who: man, expr: shock, x: 0.5, fx: ❗}
+      - who: man
+        expr: shock
+        x: 0.5
+        fx: ❗
       recon: vote_scale
   - label: 1976年 最高裁
     narration: 1976年、最高裁は、この選挙は憲法違反だと判断しました。
@@ -1644,7 +2513,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 違憲
       big_y: 1580
       big_color: *id002
@@ -1654,7 +2525,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 選挙は有効
       big_y: 1580
   - label: 反対の声
@@ -1663,24 +2536,44 @@
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: angry, x: 0.32, fx: 💢}
-      - {who: woman, expr: worried, x: 0.72, flip: true}
+      - who: man
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: woman
+        expr: worried
+        x: 0.72
+        flip: true
   - label: 理解する声
     narration: 一方で、選挙を無効にすると国会が止まってしまう、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man2, expr: serious, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この判決、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 一票の格差, 選挙, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 一票の格差
+  - 選挙
+  - shorts
   description: '選挙は憲法違反。でも、やり直しはしない。そんな判決がありました。
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -1719,28 +2612,48 @@
       big: 結論：国の責任
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
-      big_color: [80, 200, 255]
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 隔離
     narration: ハンセン病の患者は、法律によって療養所に隔離され、家族とも引き離されてきました。
     art:
       bg: hospital
       cast:
-      - {who: elder_man, expr: sad, x: 0.5}
+      - who: elder_man
+        expr: sad
+        x: 0.5
   - label: 続いた隔離
     narration: 治療法が見つかった後も隔離は続き、法律がなくなったのは1996年でした。
     art:
       bg: hospital
       cast:
-      - {who: elder_woman, expr: sad, x: 0.5}
+      - who: elder_woman
+        expr: sad
+        x: 0.5
   - label: 2001年 熊本地裁
     narration: 2001年、熊本地裁は、隔離を続けた国の責任を認め、賠償を命じました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 国の責任
       big_y: 1580
   - label: 確定
@@ -1748,24 +2661,43 @@
     art:
       bg: net
       cast:
-      - {who: elder_man, expr: neutral, x: 0.3}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: elder_man
+        expr: neutral
+        x: 0.3
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: 反省の声
     narration: 病気への誤解が、長いあいだ差別を生んできた、という反省の声が広がりました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: sad, x: 0.32}
-      - {who: man2, expr: serious, x: 0.72, flip: true}
+      - who: woman
+        expr: sad
+        x: 0.32
+      - who: man2
+        expr: serious
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: 差別は今も残っている？
-    choices: [残っている, なくなった]
+    choices:
+    - 残っている
+    - なくなった
     narration: こうした差別は、今も残っていると思いますか？Aなら残っている、Bならなくなった。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, ハンセン病, 差別, 国家賠償, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - ハンセン病
+  - 差別
+  - 国家賠償
+  - shorts
   description: '治る病気なのに、一生施設に閉じ込められた。日本で本当にあった話です。
 
     コメントに「A（残っている）」か「B（なくなった）」と、理由を書いてください。
@@ -1804,21 +2736,40 @@
       big: 結論：残業代ゼロ
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man2, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
-      big_color: [80, 200, 255]
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man2
+        expr: angry
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💢
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 給特法
     narration: 公立学校の先生には、給特法という法律で、残業代のかわりに給料の4%が上乗せされるだけです。
     art:
       bg: school
       cast:
-      - {who: man, expr: worried, x: 0.5, fx: 💦}
+      - who: man
+        expr: worried
+        x: 0.5
+        fx: 💦
   - label: 裁判
     narration: 埼玉県の小学校のベテランの先生が、残業代を払うよう県を訴えました。
     art:
       bg: school
       cast:
-      - {who: elder_man, expr: serious, x: 0.5}
+      - who: elder_man
+        expr: serious
+        x: 0.5
       speaker: 0
   - label: 2021年 さいたま地裁
     narration: 2021年、さいたま地裁は、訴えを退けました。
@@ -1826,7 +2777,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 請求棄却
       big_y: 1580
   - label: 異例の意見
@@ -1835,31 +2788,53 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
   - label: 怒りの声
     narration: 先生のなり手が減っているのは、働き方のせいだ、という声が上がっています。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: angry, x: 0.32, fx: 💢}
-      - {who: man2, expr: worried, x: 0.72, flip: true}
+      - who: woman
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: man2
+        expr: worried
+        x: 0.72
+        flip: true
   - label: 別の意見
     narration: 一方で、先生の仕事は時間で測りにくい、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: serious, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: man
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: 先生にも残業代、払うべき？
-    choices: [払うべき, 今のままでいい]
+    choices:
+    - 払うべき
+    - 今のままでいい
     narration: 先生にも残業代を払うべきだと思いますか？Aなら払うべき、Bなら今のままでいい。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 教員, 残業代, 給特法, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 教員
+  - 残業代
+  - 給特法
+  - shorts
   description: '毎日遅くまで働いても、先生には残業代が出ない。これって納得できますか？
 
     コメントに「A（払うべき）」か「B（今のままでいい）」と、理由を書いてください。
@@ -1898,22 +2873,45 @@
       big: 結論：違憲
       big_y: 1010
       cast:
-      - {who: mother, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: child, expr: sad, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💧}
-      big_color: [80, 200, 255]
+      - who: mother
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: child
+        expr: sad
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💧
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: かつての国籍法
     narration: 日本人の父と外国人の母の子で、生まれた後に父に認知された子どもは、両親が結婚しないと日本国籍がとれませんでした。
     art:
       bg: home
       cast:
-      - {who: mother, expr: worried, x: 0.3}
-      - {who: child, expr: sad, x: 0.72, flip: true, scale: 0.85}
+      - who: mother
+        expr: worried
+        x: 0.3
+      - who: child
+        expr: sad
+        x: 0.72
+        flip: true
+        scale: 0.85
   - label: 裁判
     narration: 日本で生まれ育った子どもたちが、この決まりは差別だと訴えました。
     art:
       bg: school
       cast:
-      - {who: child, expr: serious, x: 0.5, scale: 0.85}
+      - who: child
+        expr: serious
+        x: 0.5
+        scale: 0.85
       speaker: 0
   - label: 2008年 最高裁
     narration: 2008年、最高裁は、両親が結婚しているかどうかで差をつけるのは憲法違反だと判断しました。
@@ -1921,7 +2919,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 違憲
       big_y: 1580
       big_color: *id002
@@ -1930,24 +2930,44 @@
     art:
       bg: home
       cast:
-      - {who: mother, expr: happy, x: 0.3}
-      - {who: child, expr: happy, x: 0.72, flip: true, scale: 0.85}
+      - who: mother
+        expr: happy
+        x: 0.3
+      - who: child
+        expr: happy
+        x: 0.72
+        flip: true
+        scale: 0.85
   - label: 当然だという声
     narration: 子どもは生まれを選べない。当然の判決だ、という声がありました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: serious, x: 0.32}
-      - {who: man2, expr: happy, x: 0.72, flip: true}
+      - who: woman
+        expr: serious
+        x: 0.32
+      - who: man2
+        expr: happy
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この判決、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 国籍法, 違憲判決, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 国籍法
+  - 違憲判決
+  - shorts
   description: '父親は日本人。でも両親が結婚していないと、日本国籍がとれない。そんな決まりがありました。
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -1986,28 +3006,49 @@
       big: 結論：無罪
       big_y: 1010
       cast:
-      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 💻}
-      - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: ❗}
-      big_color: [80, 200, 255]
+      - who: man
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: 💻
+      - who: woman
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: ❗
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 始まり
     narration: ウェブデザイナーの男性が、見た人のパソコンで仮想通貨を作るプログラムを、自分のサイトに置きました。
     art:
       bg: home
       cast:
-      - {who: man, expr: neutral, x: 0.5, fx: 💻}
+      - who: man
+        expr: neutral
+        x: 0.5
+        fx: 💻
   - label: 罪に問われる
     narration: 警察は、見た人に無断でパソコンを使わせたとして、男性を罪に問いました。
     art:
       bg: net
       cast:
-      - {who: man2, expr: serious, x: 0.5}
+      - who: man2
+        expr: serious
+        x: 0.5
   - label: 1審・2審
     narration: 1審は無罪。しかし2審は、罰金10万円の逆転有罪にしました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 逆転有罪
       big_y: 1580
   - label: 2022年 最高裁
@@ -2016,7 +3057,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 逆転無罪
       big_y: 1580
       big_color: *id002
@@ -2026,24 +3069,45 @@
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: angry, x: 0.32, fx: 💢}
-      - {who: man2, expr: worried, x: 0.72, flip: true}
+      - who: man
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: man2
+        expr: worried
+        x: 0.72
+        flip: true
   - label: 不安の声
     narration: 一方で、知らないうちにパソコンを使われるのは気持ち悪い、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: worried, x: 0.32, fx: 💦}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: woman
+        expr: worried
+        x: 0.32
+        fx: 💦
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この逆転無罪、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 最高裁, コインハイブ, 逆転無罪, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - コインハイブ
+  - 逆転無罪
+  - shorts
   description: '自分のサイトにプログラムを置いただけで、犯罪？最後は最高裁で逆転。
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -2082,28 +3146,48 @@
       big: 結論：学校の責任
       big_y: 1010
       cast:
-      - {who: woman, expr: sad, x: 0.25, scale: 0.9, y: 1830, fx: ''}
-      - {who: man, expr: sad, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: ''}
-      big_color: [80, 200, 255]
+      - who: woman
+        expr: sad
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ''
+      - who: man
+        expr: sad
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: ''
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 2011年 石巻市
     narration: 2011年の東日本大震災で、宮城県石巻市の大川小学校では、津波で児童74人が犠牲になりました。
     art:
       bg: school
       cast:
-      - {who: man2, expr: sad, x: 0.5}
+      - who: man2
+        expr: sad
+        x: 0.5
   - label: 裁判
     narration: 地震のあと、子どもたちは校庭で約50分待機していました。遺族は、市と県を訴えました。
     art:
       bg: school
       cast:
-      - {who: woman, expr: sad, x: 0.5}
+      - who: woman
+        expr: sad
+        x: 0.5
   - label: 2018年 2審
     narration: 2018年、2審は、学校が事前に避難場所などを決めていなかったとして、責任を認めました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 学校の責任
       big_y: 1580
   - label: 2019年 最高裁
@@ -2112,7 +3196,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 約14億円
       big_y: 1580
   - label: 見直しの声
@@ -2121,24 +3207,43 @@
       bg: net
       speaker: 0
       cast:
-      - {who: man2, expr: serious, x: 0.32}
-      - {who: woman, expr: sad, x: 0.72, flip: true}
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: woman
+        expr: sad
+        x: 0.72
+        flip: true
   - label: 別の意見
     narration: 一方で、想定を超える津波で、先生たちに責任を負わせるのは酷だ、という意見もありました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: worried, x: 0.32}
-      - {who: elder_woman, expr: sad, x: 0.72, flip: true}
+      - who: man
+        expr: worried
+        x: 0.32
+      - who: elder_woman
+        expr: sad
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: 避難場所、知ってる？
-    choices: [知っている, 知らない]
+    choices:
+    - 知っている
+    - 知らない
     narration: あなたは、学校や職場の避難場所を知っていますか？Aなら知っている、Bなら知らない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [実話, 裁判, 最高裁, 大川小学校, 防災, 東日本大震災, shorts]
+  tags:
+  - 実話
+  - 裁判
+  - 最高裁
+  - 大川小学校
+  - 防災
+  - 東日本大震災
+  - shorts
   description: '大震災の津波で、多くの子どもが犠牲になった。学校に責任はあったのか。
 
     コメントに「A（知っている）」か「B（知らない）」と、理由を書いてください。
@@ -2177,21 +3282,40 @@
       big: 結論：違憲
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
-      big_color: [80, 200, 255]
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: かつての制度
     narration: かつて海外に住む日本人は、国政選挙で投票できず、その後も比例代表にしか投票できませんでした。
     art:
       bg: net
       cast:
-      - {who: woman, expr: worried, x: 0.5, fx: ❓}
+      - who: woman
+        expr: worried
+        x: 0.5
+        fx: ❓
   - label: 裁判
     narration: 海外に住む日本人たちが、選挙権を奪うのは憲法違反だと訴えました。
     art:
       bg: net
       cast:
-      - {who: man, expr: serious, x: 0.5}
+      - who: man
+        expr: serious
+        x: 0.5
       speaker: 0
   - label: 2005年 最高裁
     narration: 2005年、最高裁は、選挙区で投票できないのは憲法違反だと判断しました。
@@ -2199,7 +3323,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 違憲
       big_y: 1580
       big_color: *id002
@@ -2209,7 +3335,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 5000円
       big_y: 1580
   - label: 反対の声
@@ -2218,24 +3346,44 @@
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: angry, x: 0.32, fx: 💢}
-      - {who: man2, expr: serious, x: 0.72, flip: true}
+      - who: woman
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: man2
+        expr: serious
+        x: 0.72
+        flip: true
   - label: 課題
     narration: 一方で、海外での投票は手続きが大変で、費用もかかる、という課題もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: worried, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: man
+        expr: worried
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この判決、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 選挙権, 違憲判決, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 選挙権
+  - 違憲判決
+  - shorts
   description: '海外に住んでいるだけで、選挙で投票できない。これって憲法違反？
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -2274,28 +3422,48 @@
       big: 結論：罰金50万円
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man, expr: angry, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💢}
-      big_color: [80, 200, 255]
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man
+        expr: angry
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💢
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 2015年
     narration: 2015年、大手広告会社の新入社員の女性が、長時間労働のすえに、自ら命を絶ちました。
     art:
       bg: net
       cast:
-      - {who: mother, expr: sad, x: 0.5}
+      - who: mother
+        expr: sad
+        x: 0.5
   - label: 起訴
     narration: 国は過労による労災と認め、会社は違法な長時間労働をさせたとして起訴されました。
     art:
       bg: net
       cast:
-      - {who: man2, expr: serious, x: 0.5}
+      - who: man2
+        expr: serious
+        x: 0.5
   - label: 2017年 判決
     narration: 2017年、裁判所は、会社に罰金50万円を言い渡しました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 罰金50万円
       big_y: 1580
   - label: 怒りの声
@@ -2304,30 +3472,52 @@
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: angry, x: 0.32, fx: 💢}
-      - {who: man, expr: angry, x: 0.72, flip: true}
+      - who: woman
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: man
+        expr: angry
+        x: 0.72
+        flip: true
   - label: 法律の問題
     narration: 法律で決められた罰金の上限が低すぎる、と見直しを求める声も上がりました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man2, expr: serious, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: その後
     narration: この事件もきっかけとなり、働き方改革で、残業時間に上限が設けられました。
     art:
       bg: home
       cast:
-      - {who: woman, expr: neutral, x: 0.5}
+      - who: woman
+        expr: neutral
+        x: 0.5
   - label: あなたはどう思う？
     text: この罰金、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 過労死, 働き方改革, 長時間労働, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 過労死
+  - 働き方改革
+  - 長時間労働
+  - shorts
   description: '新入社員が過労で亡くなった。会社への罰金は、たった50万円。納得できますか？
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -2369,22 +3559,41 @@
       big: 結論：無罪
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
-      big_color: [80, 200, 255]
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 1990年 栃木県
     narration: 1990年、栃木県足利市で、幼い女の子が殺害される事件が起き、男性が逮捕されました。
     art:
       bg: street
       cast:
-      - {who: man2, expr: worried, x: 0.5, fx: 💦}
+      - who: man2
+        expr: worried
+        x: 0.5
+        fx: 💦
   - label: 無期懲役
     narration: 当時のDNA鑑定などが決め手となり、男性は無期懲役になりました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 無期懲役
       big_y: 1580
   - label: 2009年 釈放
@@ -2392,14 +3601,19 @@
     art:
       bg: hospital
       cast:
-      - {who: man, expr: shock, x: 0.5, fx: ❗}
+      - who: man
+        expr: shock
+        x: 0.5
+        fx: ❗
   - label: 2010年 無罪
     narration: 2010年、やり直しの裁判で、男性は無罪になりました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 無罪
       big_y: 1580
       big_color: *id002
@@ -2409,24 +3623,44 @@
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: shock, x: 0.32, fx: ❗}
-      - {who: man, expr: worried, x: 0.72, flip: true}
+      - who: woman
+        expr: shock
+        x: 0.32
+        fx: ❗
+      - who: man
+        expr: worried
+        x: 0.72
+        flip: true
   - label: 見直しの声
     narration: うその自白を生む取り調べを見直すべきだ、という声も上がり、取り調べの録画が進みました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man2, expr: serious, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: 取り調べ、すべて録画すべき？
-    choices: [録画すべき, 必要ない]
+    choices:
+    - 録画すべき
+    - 必要ない
     narration: 取り調べは、すべて録画するべきだと思いますか？Aなら録画すべき、Bなら必要ない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 冤罪, DNA鑑定, 再審, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 冤罪
+  - DNA鑑定
+  - 再審
+  - shorts
   description: '間違ったDNA鑑定で、17年半も刑務所に入れられた男性がいます。
 
     コメントに「A（録画すべき）」か「B（必要ない）」と、理由を書いてください。
@@ -2465,21 +3699,40 @@
       big: 結論：違法
       big_y: 1010
       cast:
-      - {who: elder_woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
-      big_color: [80, 200, 255]
+      - who: elder_woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 引き下げ
     narration: 国は2013年から、物価の下落などを理由に、生活保護費を最大10%引き下げました。
     art:
       bg: home
       cast:
-      - {who: elder_woman, expr: worried, x: 0.5, fx: 💦}
+      - who: elder_woman
+        expr: worried
+        x: 0.5
+        fx: 💦
   - label: 裁判
     narration: 生活が苦しくなった受給者たちが、全国で引き下げの取り消しを求めて訴えました。
     art:
       bg: net
       cast:
-      - {who: elder_man, expr: serious, x: 0.5}
+      - who: elder_man
+        expr: serious
+        x: 0.5
       speaker: 0
   - label: 2025年 最高裁
     narration: 2025年、最高裁は、引き下げを決めた進め方に誤りがあったとして、違法と判断しました。
@@ -2487,7 +3740,9 @@
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 違法
       big_y: 1580
       big_color: *id002
@@ -2497,24 +3752,42 @@
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: serious, x: 0.32}
-      - {who: elder_woman, expr: sad, x: 0.72, flip: true}
+      - who: woman
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: sad
+        x: 0.72
+        flip: true
   - label: 別の意見
     narration: 一方で、税金で支える制度だから、見直しも必要だ、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: serious, x: 0.32}
-      - {who: man2, expr: neutral, x: 0.72, flip: true}
+      - who: man
+        expr: serious
+        x: 0.32
+      - who: man2
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この判決、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 生活保護, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 生活保護
+  - shorts
   description: '国が決めた生活保護費の引き下げ。最高裁は、違法だと判断しました。
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
@@ -2551,28 +3824,49 @@
       big: 結論：違憲
       big_y: 1010
       cast:
-      - {who: woman, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: ❗}
-      - {who: man, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: 💦}
-      big_color: [80, 200, 255]
+      - who: woman
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: ❗
+      - who: man
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: 💦
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: 国民審査
     narration: 選挙のときに、最高裁の裁判官を辞めさせるかどうかを国民が決める、国民審査があります。
     art:
       bg: courtroom
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
   - label: 海外では
     narration: ところが、海外に住む日本人は、この国民審査に投票できませんでした。
     art:
       bg: net
       cast:
-      - {who: woman, expr: worried, x: 0.5, fx: ❓}
+      - who: woman
+        expr: worried
+        x: 0.5
+        fx: ❓
   - label: 2022年 最高裁
     narration: 2022年、最高裁は、海外に住む人が投票できないのは憲法違反だと判断しました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 違憲
       big_y: 1580
       big_color: *id002
@@ -2582,24 +3876,43 @@
       bg: net
       speaker: 0
       cast:
-      - {who: woman, expr: happy, x: 0.32}
-      - {who: man2, expr: serious, x: 0.72, flip: true}
+      - who: woman
+        expr: happy
+        x: 0.32
+      - who: man2
+        expr: serious
+        x: 0.72
+        flip: true
   - label: 別の意見
     narration: 一方で、国民審査で辞めさせられた裁判官は一人もおらず、形だけの仕組みだ、という意見もあります。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: worried, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: man
+        expr: worried
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: 国民審査、意味があると思う？
-    choices: [ある, ない]
+    choices:
+    - ある
+    - ない
     narration: 国民審査、意味があると思いますか？Aならある、Bならない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 国民審査, 違憲判決, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 国民審査
+  - 違憲判決
+  - shorts
   description: '最高裁の裁判官を辞めさせるかどうかの投票。海外に住むとできなかった。
 
     コメントに「A（ある）」か「B（ない）」と、理由を書いてください。
@@ -2636,35 +3949,60 @@
       big: 結論：違憲
       big_y: 1010
       cast:
-      - {who: man, expr: shock, x: 0.25, scale: 0.9, y: 1830, fx: 📮}
-      - {who: woman, expr: shock, x: 0.75, scale: 0.9, y: 1830, flip: true, fx: ❗}
-      big_color: [80, 200, 255]
+      - who: man
+        expr: shock
+        x: 0.25
+        scale: 0.9
+        y: 1830
+        fx: 📮
+      - who: woman
+        expr: shock
+        x: 0.75
+        scale: 0.9
+        y: 1830
+        flip: true
+        fx: ❗
+      big_color:
+      - 80
+      - 200
+      - 255
   - label: ミス
     narration: 裁判所からの大切な郵便を、郵便局員が誤って私書箱に入れたため、届くのが遅れました。
     art:
       bg: street
       cast:
-      - {who: man2, expr: worried, x: 0.5, fx: ✉️}
+      - who: man2
+        expr: worried
+        x: 0.5
+        fx: ✉️
       recon: post_box
   - label: 損害
     narration: その間に、相手が預金を引き出してしまい、差し押さえができなくなりました。
     art:
       bg: home
       cast:
-      - {who: man, expr: shock, x: 0.5, fx: 💦}
+      - who: man
+        expr: shock
+        x: 0.5
+        fx: 💦
   - label: 当時の郵便法
     narration: ところが当時の郵便法では、こうしたミスでも、国が賠償する責任は限られていました。
     art:
       bg: net
       cast:
-      - {who: man, expr: angry, x: 0.5, fx: 💢}
+      - who: man
+        expr: angry
+        x: 0.5
+        fx: 💢
   - label: 2002年 最高裁
     narration: 2002年、最高裁は、この郵便法の決まりは憲法違反だと判断しました。
     art:
       bg: courtroom
       speaker: 0
       cast:
-      - {who: judge, expr: serious, x: 0.5}
+      - who: judge
+        expr: serious
+        x: 0.5
       big: 違憲
       big_y: 1580
       big_color: *id002
@@ -2674,24 +4012,44 @@
       bg: net
       speaker: 0
       cast:
-      - {who: man, expr: angry, x: 0.32, fx: 💢}
-      - {who: woman, expr: worried, x: 0.72, flip: true}
+      - who: man
+        expr: angry
+        x: 0.32
+        fx: 💢
+      - who: woman
+        expr: worried
+        x: 0.72
+        flip: true
   - label: 決まりの理由
     narration: 一方で、郵便を安く届けるには、賠償に限度が必要だ、という考えもありました。
     art:
       bg: net
       speaker: 0
       cast:
-      - {who: man2, expr: serious, x: 0.32}
-      - {who: elder_woman, expr: neutral, x: 0.72, flip: true}
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
   - label: あなたはどう思う？
     text: この判決、納得できる？
-    choices: [納得できる, 納得できない]
+    choices:
+    - 納得できる
+    - 納得できない
     narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
   - label: 次回
     narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
     art: *id003
-  tags: [納得できない判決, 実話, 裁判, 最高裁, 郵便法, 違憲判決, shorts]
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 郵便法
+  - 違憲判決
+  - shorts
   description: '郵便局のミスで大損害。でも法律で、国は賠償しないことになっていた。
 
     コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。

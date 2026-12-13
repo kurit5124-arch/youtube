@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import math
 import random
+import re
+from functools import lru_cache
 import subprocess
 from pathlib import Path
 
@@ -281,6 +283,124 @@ def character(cfg: dict) -> Character | None:
 
 
 # ---------------------------------------------------------------- 1 場面ぶんの描画
+EMOTION_FX = {"❗", "💦", "💢", "😢", "😭", "❓", "‼️", "😡", "😱", "✨"}
+
+
+def _camera(img: Image.Image, z: float, cx: float, cy: float) -> Image.Image:
+    """(cx, cy) を中心に z 倍に寄った絵（はみ出さないように中心をずらす）。"""
+    if z <= 1.001:
+        return img
+    cw, ch = W / z, H / z
+    x0 = min(max(cx - cw / 2, 0), W - cw)
+    y0 = min(max(cy - ch / 2, 0), H - ch)
+    return img.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+
+
+def _drop(d, x, y, r, fill, alpha=255):
+    d.polygon([(x, y - r * 1.8), (x - r * 0.95, y - r * 0.2), (x + r * 0.95, y - r * 0.2)], fill=fill + (alpha,))
+    d.ellipse([x - r, y - r, x + r, y + r], fill=fill + (alpha,), outline=INK + (alpha,), width=max(2, int(r / 6)))
+
+
+def _marks(img: Image.Image, expr: str, hx: float, hy: float, r: float, t: float) -> bool:
+    """マンガの感情記号（怒りマーク・汗・ガーン線・どんより線・キラキラ）を動かして描く。描いたら True。"""
+    if expr not in ("angry", "worried", "shock", "sad", "happy"):
+        return False
+    size = int(r * 4.6)
+    ox, oy = int(hx - size / 2), int(hy - size / 2)
+    hx, hy = hx - ox, hy - oy
+    layer = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    lw = max(4, int(r / 14))
+    if expr == "angry":  # 脈打つ怒りマーク
+        p = 1 + 0.25 * abs(math.sin(t * 7))
+        x, y, s = hx + r * 0.78, hy - r * 0.78, r * 0.32 * p
+        for ang in (45, 135, 225, 315):
+            a = math.radians(ang)
+            ax, ay = x + math.cos(a) * s * 0.55, y + math.sin(a) * s * 0.55
+            d.arc([ax - s * 0.5, ay - s * 0.5, ax + s * 0.5, ay + s * 0.5], ang + 90, ang + 270,
+                  fill=(230, 40, 50, 255), width=lw + 3)
+    elif expr == "worried":  # こめかみから流れる汗
+        for n in range(2):
+            u = (t * 0.9 + n * 0.5) % 1.0
+            al = int(255 * min(1.0, (1 - u) * 2.5))
+            _drop(d, hx + r * (1.02 - n * 2.04), hy - r * 0.45 + u * r * 0.7, r * 0.11, (120, 190, 255), al)
+    elif expr == "shock":  # 頭のまわりのギザギザ線
+        flick = 1 + 0.18 * math.sin(t * 30)
+        for n in range(7):
+            a = math.radians(-160 + n * 23.3)
+            r0, r1 = r * 1.15, r * (1.15 + 0.38 * flick)
+            d.line([(hx + math.cos(a) * r0, hy + math.sin(a) * r0), (hx + math.cos(a) * r1, hy + math.sin(a) * r1)],
+                   fill=INK + (255,), width=lw + 2)
+    elif expr == "sad":  # どんより線と落ちる涙
+        for n in range(5):
+            x = hx - r * 0.7 + n * r * 0.35
+            pts = [(x + math.sin(t * 4 + n + yy * 0.05) * r * 0.05, hy - r * 1.55 + yy) for yy in range(0, int(r * 0.6), 6)]
+            if len(pts) > 1:
+                d.line(pts, fill=(120, 90, 190, 170), width=lw)
+        for n in range(2):
+            u = (t * 1.2 + n * 0.5) % 1.0
+            _drop(d, hx + (-0.36 if n == 0 else 0.36) * r, hy + r * 0.3 + u * r * 0.9, r * 0.08, (110, 180, 255),
+                  int(255 * (1 - u)))
+    elif expr == "happy":  # まわるキラキラ
+        for n in range(3):
+            a = t * 1.6 + n * 2.1
+            x, y = hx + math.cos(a) * r * 1.3, hy - r * 0.5 + math.sin(a) * r * 0.5
+            s = r * 0.16 * (0.7 + 0.3 * math.sin(t * 9 + n))
+            d.polygon([(x, y - s), (x + s * 0.28, y - s * 0.28), (x + s, y), (x + s * 0.28, y + s * 0.28),
+                       (x, y + s), (x - s * 0.28, y + s * 0.28), (x - s, y), (x - s * 0.28, y - s * 0.28)],
+                      fill=(255, 214, 60, 255), outline=INK + (255,))
+    _composite_clipped(img, layer, ox, oy)
+    return True
+
+
+def _composite_clipped(img: Image.Image, layer: Image.Image, x: int, y: int) -> None:
+    """画面の外にはみ出していても重ねられる alpha_composite。"""
+    sx0, sy0 = max(0, -x), max(0, -y)
+    sx1, sy1 = min(layer.width, img.width - x), min(layer.height, img.height - y)
+    if sx1 > sx0 and sy1 > sy0:
+        img.alpha_composite(layer.crop((sx0, sy0, sx1, sy1)), (x + sx0, y + sy0))
+
+
+@lru_cache(maxsize=512)
+def _glyph(ch: str, font_path: str, size: int, color: tuple) -> Image.Image:
+    """縁どりした 1 文字の画像（大きな文字を 1 文字ずつ動かすため）。"""
+    f = ImageFont.truetype(font_path, size)
+    pad = 24
+    w = int(f.getlength(ch)) + pad * 2
+    im = Image.new("RGBA", (max(w, 10), size + pad * 2 + 20), (0, 0, 0, 0))
+    _outlined(ImageDraw.Draw(im), (im.width / 2, im.height / 2), ch, f, fill=color, stroke=(255, 255, 255), width=16)
+    return im
+
+
+def _transition(out: Image.Image, q: float, kind: str, theme) -> Image.Image:
+    """場面の切り替え（q: 0→1）。毎回同じにならないよう 5 種類を順番に使う。"""
+    if kind == "slide":
+        moved = Image.new("RGB", (W, H), theme[1])
+        moved.paste(out, (int((1 - q) * W * 0.6), 0))
+        return moved
+    if kind == "flash":
+        return Image.blend(Image.new("RGB", (W, H), (255, 255, 255)), out, q)
+    if kind == "zoom":
+        zz = 1.25 - 0.25 * q
+        zw, zh = int(W * zz), int(H * zz)
+        return out.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
+    cover = Image.new("RGB", (W, H), theme[1])
+    mask = Image.new("L", (W, H), 0)
+    md = ImageDraw.Draw(mask)
+    if kind == "iris":  # 丸く開いていく
+        r = q * 1.15 * math.hypot(W, H) / 2
+        md.ellipse([W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r], fill=255)
+        res = Image.composite(out, cover, mask)
+        ImageDraw.Draw(res).ellipse([W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r], outline=theme[3], width=18)
+        return res
+    # wipe: 斜めの金色の帯が通りすぎる
+    edge = -700 + q * (W + 1400)
+    md.polygon([(edge + 350, 0), (W + 400, 0), (W + 400, H), (edge - 350, H)], fill=255)
+    res = Image.composite(cover, out, mask)
+    ImageDraw.Draw(res).polygon([(edge + 350, 0), (edge + 420, 0), (edge - 280, H), (edge - 350, H)], fill=theme[3])
+    return res
+
+
 class SceneAnimator:
     def _typed(self, b: "_TextBlock", t: float, delay: float = 0.15) -> int:
         if self.progress is not None:
@@ -351,33 +471,55 @@ class SceneAnimator:
 
     # --- イラストの場面
     def _stage(self, t: float, talk: float, speaker, enter_anim: bool = True) -> Image.Image:
-        """背景＋人物の「引きの絵」。"""
+        """背景＋人物の「引きの絵」。人物は横から跳ねて登場し、表情に合わせた身ぶりとマンガ記号で動く。"""
         img = self.bg_art.copy()
         for k, c in enumerate(self.cast):
-            enter = 1.0 if (self.idx == 0 or not enter_anim) else _ease_back((t - k * 0.12) / 0.35)
-            if enter <= 0:
+            q = 1.0 if (self.idx == 0 or not enter_anim) else min(1.0, max(0.0, (t - k * 0.12) / 0.4))
+            if q <= 0:
                 continue
-            speaking = speaker == k and talk > 0.25
-            blink = (t + k * 1.3) % 3.4 < 0.12
-            im = illust.person(c.get("who", "man"), c.get("expr", "neutral"), speaking, blink, bool(c.get("bike")))
-            if c.get("flip"):
-                im = im.transpose(Image.FLIP_LEFT_RIGHT)
-            sc = float(c.get("scale", 1.0)) * enter
-            hop = (talk * 18 if speaker == k else 0) + illust.bob(t, k)
+            im = self._person_img(c, k, t, talk, speaker)
+            sc = float(c.get("scale", 1.0))
+            spk = speaker == k
+            breathe = math.sin(t * 2.4 + k * 1.9) * 0.008
+            sx = sc * (1 - 0.015 * talk * spk - breathe * 0.5)
+            sy = sc * (1 + 0.025 * talk * spk + breathe)
+            hop = (talk * 18 if spk else 0) + illust.bob(t, k)
             jitter = random.uniform(-10, 10) if c.get("expr") == "shock" and t < 0.5 else 0
-            cx = c.get("x", 0.5) * W + jitter
+            side = -1 if c.get("x", 0.5) < 0.5 else 1
+            e = _ease_out(q)
+            cx = c.get("x", 0.5) * W + jitter + (1 - e) * side * 560
+            hop += math.sin(math.pi * q) * 140 if q < 1 else 0  # 跳ねながら入ってくる
             feet = c.get("y", illust.FLOOR_Y)
-            w, h = int(im.width * sc), int(im.height * sc)
+            w, h = int(im.width * sx), int(im.height * sy)
             if w < 2 or h < 2:
                 continue
-            img.alpha_composite(illust.shadow(int(w * 0.7)), (int(cx - w * 0.35), int(feet - 30)))
+            body = int(400 * sc)
+            img.alpha_composite(illust.shadow(int(body * 0.7)), (int(cx - body * 0.35), int(feet - 30)))
             img.alpha_composite(im.resize((w, h), Image.BILINEAR), (int(cx - w / 2), int(feet - h - hop)))
+            hx, hy = cx, feet - h - hop + illust.HEAD[1] * sy
+            drew = _marks(img, c.get("expr", "neutral"), hx, hy, 140 * sc, t + k * 0.37)
             fx = self.fx.get(k)
-            if fx is not None:
-                _paste_scaled(img, fx, cx + w * 0.38, feet - h - hop + 60 + math.sin(t * 6) * 8, enter * 0.9)
+            if fx is not None and not (drew and c.get("fx") in EMOTION_FX):
+                _paste_scaled(img, fx, cx + body * 0.38, feet - h - hop + 60 + math.sin(t * 6) * 8, 0.9)
         if self.front_art is not None:
             img.alpha_composite(self.front_art)
         return img
+
+    def _camera_stage(self, img: Image.Image, t: float, speaker) -> Image.Image:
+        """引きの絵だけをカメラで動かす（字幕などの文字は動かさない）。
+
+        しゃべっている人がいれば、その人にゆっくり寄る。いなければ左右にゆっくり流す。
+        """
+        if self.idx == 0:
+            return _camera(img, 1.0 + 0.04 * min(1.0, t / max(self.dur, 0.1)), W / 2, H / 2 + 200)
+        if speaker is not None and speaker < len(self.cast):
+            q = _ease_out((t - 0.3) / 1.2)
+            tx = self.cast[speaker].get("x", 0.5) * W
+            z = 1.0 + 0.12 * q
+            return _camera(img, z, W / 2 + (tx - W / 2) * q, H / 2 + 280 * q)
+        u = min(1.0, t / max(self.dur, 0.1))
+        d = 1 if self.idx % 2 else -1
+        return _camera(img, 1.07, W / 2 + d * (u - 0.5) * 70, H / 2 + 120)
 
     # --- いろいろなカット（伸びている漫画動画チャンネルのように、場面ごとに見せ方を変える）
     def _shot(self) -> str:
@@ -396,8 +538,14 @@ class SceneAnimator:
         return ("closeup", "panels", "wide")[k % 3]
 
     def _person_img(self, c: dict, k: int, t: float, talk: float, speaker) -> Image.Image:
-        im = illust.person(c.get("who", "man"), c.get("expr", "neutral"), speaker == k and talk > 0.25,
-                           (t + k * 1.3) % 3.4 < 0.12, False)
+        expr = c.get("expr", "neutral")
+        pose = c.get("pose")
+        if pose is None:
+            pose = "talk" if speaker == k and expr in ("neutral", "serious") else illust.POSE_OF_EXPR.get(expr, "idle")
+        speed = {"talk": 1.3, "fist": 3.0, "shock": 2.2, "cheer": 1.6}.get(pose, 0.6)
+        ph = int((t + k * 0.4) * speed * 8) % 8
+        im = illust.person(c.get("who", "man"), expr, speaker == k and talk > 0.25,
+                           (t + k * 1.3) % 3.4 < 0.12, bool(c.get("bike")), pose, ph)
         return im.transpose(Image.FLIP_LEFT_RIGHT) if c.get("flip") else im
 
     def _shot_closeup(self, i: int, t: float, talk: float, speaker) -> Image.Image:
@@ -410,9 +558,11 @@ class SceneAnimator:
         hop = talk * 22 + illust.bob(t, k)
         w, h = int(im.width * sc), int(im.height * sc)
         fcx, fcy = W / 2, 1380
-        img.alpha_composite(im.resize((w, h), Image.BILINEAR), (int(fcx - 200 * sc), int(fcy - 210 * sc - hop)))
+        img.alpha_composite(im.resize((w, h), Image.BILINEAR),
+                            (int(fcx - illust.HEAD[0] * sc), int(fcy - illust.HEAD[1] * sc - hop)))
+        drew = _marks(img, c.get("expr", "neutral"), fcx, fcy - hop, 140 * sc, t)
         fx = self.fx.get(k)
-        if fx is not None:
+        if fx is not None and not (drew and c.get("fx") in EMOTION_FX):
             _paste_scaled(img, fx, fcx + 170 * sc, fcy - 170 * sc + math.sin(t * 6) * 10, 1.5)
         return img
 
@@ -432,9 +582,10 @@ class SceneAnimator:
         sc = 1.45
         hop = (talk * 16 if speaker == k2 else 0)
         face.alpha_composite(im.resize((int(im.width * sc), int(im.height * sc)), Image.BILINEAR),
-                             (int(470 - 200 * sc), int(250 - 210 * sc - hop)))
+                             (int(470 - illust.HEAD[0] * sc), int(250 - illust.HEAD[1] * sc - hop)))
+        drew = _marks(face, c2.get("expr", "neutral"), 470, 250 - hop, 140 * sc, t)
         fx = self.fx.get(k2)
-        if fx is not None:
+        if fx is not None and not (drew and c2.get("fx") in EMOTION_FX):
             _paste_scaled(face, fx, 470 + 150 * sc, 110, 1.1)
         for n, (panel, cy, ang, delay, side) in enumerate(((p1, 1185, -1.5, 0.0, -1), (face, 1655, 1.5, 0.22, 1))):
             q = _ease_out((t - delay) / 0.25) if self.idx else 1.0
@@ -498,7 +649,7 @@ class SceneAnimator:
         elif shot == "document":
             img = self._shot_document(t)
         else:
-            img = self._stage(t, talk, speaker)
+            img = self._camera_stage(self._stage(t, talk, speaker), t, speaker)
         d = ImageDraw.Draw(img)
         self._header(d)
         self._label(img, t)
@@ -533,16 +684,8 @@ class SceneAnimator:
             if t >= t_cta:  # 大きな文字を「チャンネル登録」ボタンに切り替える
                 big = None
                 self._cta_mini(img, t, t_cta)
-        if big:  # 大きな数字・言葉をドンと出す
-            k = 0.85 + 0.15 * _ease_out(t / 0.3) if self.idx == 0 else _ease_out((t - 0.25) / 0.25)
-            if k > 0:
-                f = self.f(170)
-                while f.getlength(big) > 820 and f.size > 80:
-                    f = self.f(f.size - 10)
-                layer = Image.new("RGBA", (W, 320), (0, 0, 0, 0))
-                _outlined(ImageDraw.Draw(layer), (W // 2, 160), big, f, fill=tuple(self.art.get("big_color", (255, 70, 70))),
-                          stroke=(255, 255, 255), width=16)
-                _paste_scaled(img, layer, W / 2, self.art.get("big_y", 1060), 2.2 - 1.2 * k, angle=-3)
+        if big:  # 大きな数字・言葉をドンと出す（1 文字ずつ落ちてくる。数字はカウントアップ）
+            self._big_text(img, t, big)
         out = img.convert("RGB")
         if self.art.get("cta"):
             self._cta(img, t)
@@ -551,19 +694,9 @@ class SceneAnimator:
             amp = 16 * (1 - min(1, (t % 0.45) / 0.45))
             out = out.transform(out.size, Image.AFFINE, (1, 0, random.uniform(-amp, amp), 0, 1, random.uniform(-amp, amp)),
                                 fillcolor=(0, 0, 0))
-        if self.idx > 0 and self.mascot_on and t < 0.22:
-            q = _ease_out(t / 0.22)
-            kind = ("slide", "flash", "zoom")[self.idx % 3]
-            if kind == "slide":
-                moved = Image.new("RGB", (W, H), self.theme[1])
-                moved.paste(out, (int((1 - q) * W * 0.6), 0))
-                out = moved
-            elif kind == "flash":
-                out = Image.blend(Image.new("RGB", (W, H), (255, 255, 255)), out, q)
-            else:
-                zz = 1.25 - 0.25 * q
-                zw, zh = int(W * zz), int(H * zz)
-                out = out.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
+        if self.idx > 0 and self.mascot_on and t < 0.26:
+            out = _transition(out, _ease_out(t / 0.26), ("slide", "wipe", "zoom", "iris", "flash")[self.idx % 5],
+                              self.theme)
         # 画面が止まって見えないよう、ゆっくり寄る（大きな文字が出た瞬間は少し強く寄る）
         z = 1.0 + 0.035 * (t / max(self.dur, 0.1))
         if big:
@@ -573,7 +706,67 @@ class SceneAnimator:
         if z > 1.001:
             zw, zh = int(W * z), int(H * z)
             out = out.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
+        self._progress(out, t)
         return out
+
+    def _progress(self, out: Image.Image, t: float) -> None:
+        """画面のいちばん上の「あとどれくらい」バー（最後まで見てもらうため）。"""
+        if not self.mascot_on:
+            return
+        u = min(1.0, (self.idx + min(1.0, t / max(self.dur, 0.1))) / max(1, self.total))
+        d = ImageDraw.Draw(out)
+        d.rectangle([0, 0, W, 14], fill=(20, 24, 50))
+        d.rectangle([0, 0, int(W * u), 14], fill=self.theme[3])
+
+    def _big_text(self, img: Image.Image, t: float, big: str) -> None:
+        color = tuple(self.art.get("big_color", (255, 70, 70)))
+        y = self.art.get("big_y", 1060)
+        badge = None
+        if big.startswith(("結論：", "結論:")):
+            badge, big = "結論", big[3:]
+        t0 = 0.0 if self.idx == 0 else 0.25
+        shown = big
+        m = re.search(r"\d[\d,]*", big)
+        if m and self.idx > 0:  # 数字はカウントアップ
+            target = int(m.group().replace(",", ""))
+            q = _ease_out((t - t0) / 0.6)
+            cur = int(round(target * q))
+            txt = f"{cur:,}" if "," in m.group() else str(cur)
+            shown = big[:m.start()] + txt + big[m.end():]
+        bw = 0
+        bf = self.f(96)
+        if badge:
+            bw = int(bf.getlength(badge) + 60)
+        maxw = 900 - (bw + 30 if badge else 0)
+        f = self.f(170)
+        while f.getlength(big) > maxw and f.size > 80:
+            f = self.f(f.size - 10)
+        widths = [f.getlength(ch) for ch in shown]
+        total_w = sum(widths) + (bw + 30 if badge else 0)
+        layer = Image.new("RGBA", (W, 360), (0, 0, 0, 0))
+        x = W / 2 - total_w / 2
+        if badge:  # 金色の「結論」バッジ（ハンコのように押される）
+            kb = 1.0 if self.idx == 0 else _ease_back((t - t0 + 0.08) / 0.25)
+            if kb > 0:
+                tag = Image.new("RGBA", (bw + 16, 150), (0, 0, 0, 0))
+                td = ImageDraw.Draw(tag)
+                td.rounded_rectangle([10, 14, bw + 10, 144], radius=22, fill=INK)
+                td.rounded_rectangle([2, 4, bw + 2, 134], radius=22, fill=self.theme[3], outline=INK, width=7)
+                td.text((bw / 2 + 2, 69), badge, font=bf, fill=(26, 34, 80), anchor="mm")
+                _paste_scaled(layer, tag, x + bw / 2, 180 + (math.sin(t * 5) * 4 if self.idx == 0 else 0),
+                              kb * (1 + 0.05 * math.sin(t * 6)), angle=-6)
+            x += bw + 30
+        for n, ch in enumerate(shown):
+            cw = widths[n]
+            if self.idx == 0:  # 最初の画面は全部見せたまま、文字が波打つ
+                k, dy = 1.0, math.sin(t * 6 - n * 0.7) * 7
+            else:
+                k, dy = _ease_out((t - t0 - n * 0.045) / 0.2), 0.0
+            if k > 0:
+                g = _glyph(ch, self.fp, f.size, color)
+                _paste_scaled(layer, g, x + cw / 2, 180 + dy - (1 - k) * 120, 1.0 + (1 - k) * 1.3)
+            x += cw
+        _paste_scaled(img, layer, W / 2, y, 1.0, angle=-3)
 
     def _mascot_expr(self) -> str:
         if self.s.choices:
@@ -706,7 +899,10 @@ class SceneAnimator:
             self._hook(img, d, t, talk)
         elif s.choices:
             self._choices(img, d, t, talk)
-            self._avatar(img, t, talk)
+            if self.mascot_on:
+                self._mascot_big(img, t, talk)
+            else:
+                self._avatar(img, t, talk)
         elif s.kind == "outro":
             self._outro(img, d, t, talk)
         else:
@@ -718,7 +914,27 @@ class SceneAnimator:
             amp = 18 * (1 - (t % 0.45) / 0.45)
             out = out.transform(out.size, Image.AFFINE, (1, 0, random.uniform(-amp, amp), 0, 1,
                                                          random.uniform(-amp, amp)), fillcolor=self.theme[1])
+        if self.idx > 0 and self.mascot_on and t < 0.26:
+            out = _transition(out, _ease_out(t / 0.26), ("slide", "wipe", "zoom", "iris", "flash")[self.idx % 5],
+                              self.theme)
+        self._progress(out, t)
         return out
+
+    def _mascot_big(self, img: Image.Image, t: float, talk: float) -> None:
+        """投票の場面：ハンケツくんが大きく出てきて、最後の決めぜりふで木づちを鳴らす。"""
+        k = _ease_back((t - 0.1) / 0.4)
+        if k <= 0:
+            return
+        hit = self._word_time("任せた", 0.85) - 0.3 if self.block else self.dur * 0.85
+        jump = math.sin(math.pi * min(1.0, max(0.0, (t - hit + 0.25) / 0.35))) * 60 if t > hit - 0.25 else 0
+        expr = "happy" if t > hit else "neutral"
+        im = illust.mascot(expr, talk > 0.25, (t + 0.7) % 3.1 < 0.12)
+        bob = math.sin(t * 4) * 10 - talk * 14 - jump
+        _paste_scaled(img, im, W / 2, 1650 + bob, 1.15 * k, angle=math.sin(t * 3) * 4)
+        mal = emoji_image("🔨", 150)
+        if mal is not None:
+            swing = -40 + 75 * _ease_out((t - hit + 0.15) / 0.15) if t > hit - 0.15 else -40
+            _paste_scaled(img, mal, W / 2 + 230, 1600 + bob, k, angle=swing)
 
     # --- 種類ごとの描き方
     def _hook(self, img, d, t, talk):
@@ -779,7 +995,7 @@ class SceneAnimator:
         s, b = self.s, self.block
         box = [80, 600, W - 80, 600 + b.height + 90]
         _bubble(d, box)
-        shown = b.total if s.reveal or s.kind == "verdict" else int(b.total * min(1.0, max(0.0, t / 0.8)))
+        shown = b.total if s.reveal or s.kind == "verdict" else self._typed(b, t)
         b.draw(d, W / 2, box[1] + 45, shown)
         y0 = box[3] + 70
         for n, ch in enumerate(s.choices):
