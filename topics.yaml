@@ -714,3 +714,48 @@
   outro_clips: [assets/clips/meerkat/dig.mp4@0-7, assets/clips/meerkat/play.mp4@0-7]
   youtube_title: 立ってるだけじゃないミーアキャットの秘密 #shorts #動物 #雑学
   tags: [ミーアキャット, 動物, 雑学, 豆知識, かわいい, shorts]
+- title: カピバラの秘密
+  header: 動物の雑学
+  headline: "のんびりだけじゃない\n{カピバラ}の秘密"
+  label: カピバラ
+  emoji: 🐹
+  style: viral_clip
+  voice: {name: ja-JP-KeitaNeural, rate: "+12%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/monkeys_spinning_monkeys.mp3
+  bgm_volume: 0.3
+  bgm_credit: "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits:
+    - "Sávio Freire Bruno / Wikimedia Commons / CC BY-SA 4.0"
+    - "Martin Thurnherr / Wikimedia Commons / CC BY-SA 4.0"
+    - "Daniel Baumgartner / Wikimedia Commons / CC BY 3.0"
+    - "Nesnad / Wikimedia Commons / CC BY-SA 3.0"
+    - "Alexander Grebenkov / Wikimedia Commons / CC BY 3.0"
+  hook: のんびり顔のカピバラ、実はとんでもない秘密を持っとる。
+  hook_quip: 正直、知りたくない話もあるんよ。
+  hook_clips: [assets/clips/capybara/group.mp4@10-22, assets/clips/capybara/sleepy.mp4@0-5]
+  points:
+    - text: 水の中で5分も息を止められる
+      label: 秘密①
+      narration: 敵におそわれたら、水にもぐって隠れる。なんと、「5分ほど」息を止めていられる。
+      quip: のんびりしとるのに、肺活量はアスリートやん。
+      clips: [assets/clips/capybara/swim_river.mp4@0-14, assets/clips/capybara/swim_far.mp4@0-13, assets/clips/capybara/swim_pair.mp4@0-7]
+    - text: 目と耳と鼻が頭の上に一直線
+      label: 秘密②
+      narration: 目と耳と鼻が、頭の上に「一直線」に並んどる。だから体を沈めたまま、まわりを見張れる。
+      quip: 潜水艦みたいな顔しとったんかい。
+      clips: [assets/clips/capybara/swim_rocks.mp4@0-13, assets/clips/capybara/sit_water.mp4@0-18]
+    - text: 朝に自分のうんちを食べる
+      label: 秘密③
+      narration: 実は朝、「自分のうんち」を食べる。かたい草を、もう一回消化するためなんよ。
+      quip: 朝ごはんそれなん、知りたくなかったわ。
+      clips: [assets/clips/capybara/eating.mp4@0-11.6, assets/clips/capybara/group.mp4@0-10]
+    - text: 赤ちゃんは群れのみんなで育てる
+      label: 秘密④
+      narration: 赤ちゃんは、群れのみんなで育てる。よその母親からも、「お乳」をもらえる。
+      quip: 群れ全体が保育園やん。
+      clips: [assets/clips/capybara/babies.mp4@0-14, assets/clips/capybara/baby_stand.mp4@0-8, assets/clips/capybara/babies_sleep.mp4@0-14]
+  outro: ほかの動物の秘密も知りたかったら、「チャンネル登録」しといてな。
+  outro_label: SEE YOU
+  outro_clips: [assets/clips/capybara/sleepy.mp4@5-11.4, assets/clips/capybara/baby_grass.mp4@0-8]
+  youtube_title: 知りたくなかったカピバラの秘密 #shorts #動物 #雑学
+  tags: [カピバラ, 動物, 雑学, 豆知識, かわいい, shorts]

@@ -1,0 +1,7 @@
+swim_far, sit_water … "Capivara nadando e vocalizando.ogv" Sávio Freire Bruno / Wikimedia Commons / CC BY-SA 4.0
+swim_river, swim_rocks … "Capivara nadando.ogv" Sávio Freire Bruno / Wikimedia Commons / CC BY-SA 4.0
+group, swim_pair, baby_grass … "Capybaras - Wasserschweine.webm" Martin Thurnherr / Wikimedia Commons / CC BY-SA 4.0
+baby_stand, babies, babies_sleep … "Baby Capybara Twins.webm" Daniel Baumgartner / Wikimedia Commons / CC BY 3.0
+sleepy … "Capybara Ueno Zoo 2009.ogv" Nesnad / Wikimedia Commons / CC BY-SA 3.0
+eating … "Capybaras at Kaliningrad Zoo.webm" Alexander Grebenkov / Wikimedia Commons / CC BY 3.0
+（どれも元の動画から切り出して縮小・再エンコードしたもの）
