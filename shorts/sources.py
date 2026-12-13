@@ -370,14 +370,16 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
 
     tv = bool(cfg.get("presenter") and t.get("products"))
     header = t.get("header", "知ってた？")
+    base_scenes = list(scenes)  # 説明欄は、掛け合いに組み替える前の台本から作る
     if tv:
         scenes = _tv_style(scenes, t, date.toordinal() * per_day + slot)
         header = "【PR】お買いものチェック"
 
     tags = t.get("tags", ["雑学", "shorts"])
     desc = t.get("description") or "\n".join(
-        [t["hook"] if t.get("benefit") and t.get("hook") else f"{title}を紹介します。", ""] + [f"■ {s.text}" for s in scenes if s.kind == "item"] +
-        ([""] + [f"▼ {s.narration}" for s in scenes if s.kind == "benefit"] if t.get("benefit") else []) +
+        [t["hook"] if t.get("benefit") and t.get("hook") else f"{title}を紹介します。", ""] + [f"■ {s.text}" for s in base_scenes if s.kind == "item"] +
+        ([""] + [f"▼ {s.narration}" for s in base_scenes if s.kind == "benefit"] if t.get("benefit") else []) +
+        ([f"⚠ 注意：{_sentence(t['caution'].get('narration', t['caution']['text']))}"] if t.get("caution") else []) +
         ["", "イラスト：Noto Emoji（Google / SIL Open Font License）"] +
         (["※登場人物は架空のキャラクターで、音声は合成音声です。"] if tv else []) +
         ["", " ".join("#" + x for x in tags)])
@@ -395,25 +397,32 @@ REACTIONS = ["なるほど〜！", "へぇ〜、知らなかったです！", "�
 def _tv_style(scenes: list[Scene], t: dict, seed: int) -> list[Scene]:
     """商品紹介をテレビショッピング風の掛け合いにする。
 
-    お悩み（ミナ）→ ジャジャーン！今日のテーマ（店長）→ POINT ごとにミナが反応 →
-    ビフォー・アフター → 「欲しい！」（目がハート）→ こんな人に → プロフィールのリンクへ。
+    お悩み（ミナ）→ ジャジャーン！今日のテーマ（店長）→ POINT 1〜3（ミナの反応は2回）→
+    ここに注意（正直な注意点）→ ビフォー・アフター → 「欲しい！」（目がハート）→
+    コメントへの問いかけとプロフィールのリンクへ（「こんな人に」は説明欄だけ）。
+    伸びている商品紹介ショートは短め（中央値44秒）なので、テンポよくまとめる。
     """
     rng = random.Random(seed)
     item = re.sub(r"の選び方$", "", t["title"])
     reacts = REACTIONS[:]
     rng.shuffle(reacts)
     hook = scenes[0]
-    out = [Scene(kind="hook", label="お悩み", text=hook.text, emoji=hook.emoji, speaker="guest",
-                 narration=_sentence(t.get("pain") or hook.narration)),
+    out = [Scene(kind="hook", label="お悩み", text=hook.text, subtext="買う前に知りたい3つのこと", emoji=hook.emoji,
+                 speaker="guest", narration=_sentence(t.get("pain") or hook.narration)),
            Scene(kind="reveal", label="", text="今日のテーマはコレ！", subtext=item, emoji=hook.emoji,
-                 speaker="host", narration=f"そんなお悩みに！今日は、{item}の選び方をご紹介します！")]
+                 speaker="host", narration=f"そんなお悩みに！今日は{item}の選び方！")]
     points = [s for s in scenes if s.kind == "item"]
     for n, s in enumerate(points, 1):
         s.speaker, s.group, s.label = "host", n, f"POINT {n}"
         out.append(s)
-        r = reacts[(n - 1) % len(reacts)]
-        out.append(Scene(kind="item", group=n, label=f"POINT {n}", text=s.text, subtext=r, emoji=s.emoji,
-                         speaker="guest", expr="surprised" if n % 2 else "happy", narration=r))
+        if n in (1, len(points)):  # 反応は最初と最後のポイントだけ（テンポ重視）
+            r = reacts[(n - 1) % len(reacts)]
+            out.append(Scene(kind="item", group=n, label=f"POINT {n}", text=s.text, subtext=r, emoji=s.emoji,
+                             speaker="guest", expr="surprised" if n == 1 else "happy", narration=r))
+    if t.get("caution"):
+        c = t["caution"]
+        out.append(Scene(kind="caution", label="ここに注意", text=c["text"], emoji="⚠️", speaker="host",
+                         narration=_sentence(c.get("narration", c["text"]))))
     before = hook.text  # 改行はそのまま（「朝、のどが／カラカラ…」）
     for s in scenes:
         if s.kind == "benefit" and s.label == "あると…":
@@ -421,12 +430,10 @@ def _tv_style(scenes: list[Scene], t: dict, seed: int) -> list[Scene]:
                              narration=s.narration))
             out.append(Scene(kind="talk", label="", text=s.text, subtext="それ、欲しいです！", emoji="😍",
                              speaker="guest", expr="love", narration="それ、欲しいです！"))
-        elif s.kind == "benefit":
-            s.speaker = "host"
-            out.append(s)
-    outro = scenes[-1]
-    out.append(Scene(kind="cta", label="", text="おすすめは\nプロフィールの\nリンクから！", emoji="👇",
-                     speaker="host", narration=outro.narration))
+        # 「こんな人に」（for_whom）は説明欄だけに入れて、動画はテンポよく
+    out.append(Scene(kind="cta", label="", text="おすすめは\nプロフィールの\nリンクから！",
+                     subtext="どのPOINTが大事？コメントしてね", emoji="👇", speaker="host",
+                     narration="どのポイントが大事？コメントで教えてね！"))
     return out
 
 

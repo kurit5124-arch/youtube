@@ -45,7 +45,7 @@ upload:
 presenter:
   host:
     name: ケンタ店長
-    voice: {name: ja-JP-KeitaNeural, rate: "+20%", pitch: "+0Hz"}
+    voice: {name: ja-JP-KeitaNeural, rate: "+28%", pitch: "+0Hz"}
   guest:
     name: ミナ
-    voice: {name: ja-JP-NanamiNeural, rate: "+20%", pitch: "+0Hz"}
+    voice: {name: ja-JP-NanamiNeural, rate: "+28%", pitch: "+0Hz"}
