@@ -3,7 +3,7 @@ name: 毎日ショート動画を作って投稿
 on:
   schedule:
     # 時刻は UTC。実行開始から投稿まで数分〜20分ほどかかる
-    - cron: "40 21 * * *"   # 朝  6:40 (日本時間) → 7時ごろ「今日は何の日クイズ」
+    - cron: "40 8 * * *"    # 夕方 17:40 (日本時間) → 18時ごろ「今日は何の日クイズ」（知識系ショートは18時投稿が最多）
     # 雑学は YouTube には投稿しない（scripts/print_trivia.py でチャットに届ける）
   workflow_dispatch:
     inputs:
@@ -62,7 +62,7 @@ jobs:
           ARGS=()
           # 定期実行はスケジュールごとに中身を決める
           case "$SCHEDULE" in
-            "40 21 * * *") ARGS+=(--source today) ;;
+            "40 8 * * *") ARGS+=(--source today) ;;
           esac
           [ -n "$IN_SOURCE" ] && ARGS+=(--source "$IN_SOURCE")
           [ -n "$IN_SLOT" ] && ARGS+=(--slot "$IN_SLOT")

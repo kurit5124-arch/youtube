@@ -242,8 +242,10 @@ def _quiz_today(date, md, picked, obs, cfg, rng, holiday: str | None = None,
     others = [n if len(n) <= 18 else n[:17] + "…" for n in dict.fromkeys(others)][: int(tc.get("jp_observances_max", 3))]
 
     ep = episode_no(date, tc)
-    scenes = [Scene(kind="hook", label=f"#{ep} {md}" if ep else f"{md}のクイズ", text="全問正解\nできたら天才",
-                    emoji="🧠", narration="全問わかったら天才！")]
+    # 人気の知識系チャンネルは「毎回同じ進行役」がいる → 進行役キャラを固定して覚えてもらう
+    host, host_em = tc.get("host_name", "ふくろう博士"), tc.get("host_emoji", "🦉")
+    scenes = [Scene(kind="hook", label=f"{host} #{ep}" if ep else host, text="全問正解\nできたら天才",
+                    emoji=host_em, narration="全問わかったら天才！")]
 
     jp_words = ("日本", "東京", "大阪", "京都", "江戸", "幕府", "天皇", "昭和", "平成", "令和", "明治", "大正", "NHK", "JR")
 
@@ -278,11 +280,11 @@ def _quiz_today(date, md, picked, obs, cfg, rng, holiday: str | None = None,
                             emoji=obs_emoji, narration=lead + (_sentence(short) if short else "")))
 
     scenes.append(Scene(kind="outro", label="何問正解？", text="何問正解した？\nコメントで教えて！",
-                        subtext="友達にも出してみてね　毎朝7時に新しいクイズ", emoji="💬",
+                        subtext="友達にも出してみてね！毎日18時に更新", emoji=host_em,
                         narration=cfg.get("quiz_outro_narration", "何問正解した？コメントで教えて！友達にも出してみてね！")))
 
     lines = [f"{md}に起きた出来事、何年かわかる？全問正解できたら天才！", "何問正解したかコメントで教えてね。",
-             "毎朝7時に新しい「今日は何の日クイズ」を投稿しています。", ""]
+             "毎日18時ごろ、ふくろう博士の「今日は何の日クイズ」を投稿しています。", ""]
     if obs:
         head = f"■ 今日は祝日「{obs_name}」" if holiday else f"■ 今日は「{obs_name}」"
         lines += [head, obs_desc, ""] if obs_desc else [head, ""]
@@ -293,12 +295,14 @@ def _quiz_today(date, md, picked, obs, cfg, rng, holiday: str | None = None,
     lines += ["", f"出典：Wikipedia「{md}」 https://ja.wikipedia.org/wiki/{md}",
               "（CC BY-SA 4.0 で提供されている文章をもとに作成しています）",
               "イラスト：Noto Emoji（Google / SIL Open Font License）", "",
-              "#クイズ #今日は何の日 #雑学 #歴史 #shorts"]
+              "#今日は何の日 #雑学 #豆知識 #歴史 #クイズ"]
     emojis = [obs_emoji] + [s.emoji for s in scenes if s.choices and s.emoji not in ("❓",)]
     plan = VideoPlan(
         header="今日は何の日クイズ", subheader=md, scenes=scenes,
-        title=((f"【今日は何の日クイズ #{ep}】" if ep else "【今日は何の日クイズ】") +
-               (f"{md}・{obs_name} " if obs else f"{md} ") + "この出来事、何年？全問正解で天才 #shorts")[:100],
+        # 人気の知識系ショートの型：問いかけより言い切り＋気持ちの言葉＋絵文字＋ジャンルのタグ
+        title=((f"【{md}・{obs_name}】" if obs else f"【{md}】") +
+               rng.choice(["今日起きた出来事がすごすぎた😳", "今日起きた出来事が意外すぎた😳", "今日の歴史がすごすぎた😱"]) +
+               " #今日は何の日 #雑学 #豆知識 #歴史")[:100],
         description="\n".join(lines),
         tags=["クイズ", "3択クイズ", "今日は何の日", md, obs_name, *others, "祝日" if holiday else "記念日",
               "雑学", "歴史", "shorts"],

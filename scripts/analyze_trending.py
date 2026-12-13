@@ -27,12 +27,9 @@ QUERIES = {
     "雑学": ["雑学 #shorts", "豆知識 #shorts", "知らなかった 雑学", "雑学クイズ"],
     "クイズ": ["クイズ #shorts", "3択クイズ", "全問正解 クイズ"],
     "今日は何の日": ["今日は何の日", "今日は何の日 クイズ"],
-}
-# アフィリエイト（商品紹介）系。YouTube の1日の上限は毎日の投稿と分け合うので、検索は少なめ
-AFFILIATE_QUERIES = {
-    "便利グッズ・購入品": ["便利グッズ #shorts", "買ってよかった #shorts", "購入品紹介 #shorts"],
-    "おすすめ・選び方": ["おすすめ 選び方 #shorts", "楽天 おすすめ #shorts"],
-    "家電・暮らし": ["家電 おすすめ #shorts", "暮らし 便利 #shorts"],
+    "知識系ぜんぶ": ["知識 #shorts", "教養 #shorts", "歴史 雑学", "日本史 #shorts", "世界史 #shorts",
+                  "科学 雑学", "生き物 雑学", "動物 豆知識", "宇宙 雑学", "地理 雑学", "言葉 由来",
+                  "心理学 雑学", "都市伝説 #shorts", "一般常識 クイズ", "解説 #shorts", "トリビア"],
 }
 
 
@@ -98,12 +95,14 @@ def pct(xs, p):
 
 
 PATTERNS = {
+    "気持ちの言葉（すぎる・ヤバ・泣・w）": r"すぎ|過ぎ|ヤバ|やば|泣|w$|ｗ|笑", "「あなた／知ってた」": r"あなた|知って",
     "【】で始まる": r"^【", "？で終わる問いかけ": r"[？?]", "数字が入る": r"\d|[一二三四五六七八九十]",
     "「〇割」「〇%」": r"\d割|\d+%|％", "「知らない／知らなかった」": r"知ら", "「天才／全問正解」": r"天才|全問",
     "「意外」「実は」": r"意外|実は", "「答え／正解」": r"答え|正解", "絵文字": r"[\U0001F300-\U0001FAFF]",
     "「#shorts」入り": r"#shorts", "「クイズ」入り": r"クイズ", "「雑学」入り": r"雑学",
 }
 AFFILIATE_PATTERNS = {
+    "気持ちの言葉（すぎる・ヤバ・泣・w）": r"すぎ|過ぎ|ヤバ|やば|泣|w$|ｗ|笑", "「あなた／知ってた」": r"あなた|知って",
     "【】で始まる": r"^【", "？で終わる問いかけ": r"[？?]", "数字が入る": r"\d|[一二三四五六七八九十]",
     "「〇選」": r"\d+選|[一二三四五六七八九十]選", "「買ってよかった／買ってよかった」": r"買ってよかった|買って良かった",
     "「便利」": r"便利", "「神」「最強」「優秀」": r"神|最強|優秀", "「知らないと損」「損」": r"損",
@@ -138,6 +137,14 @@ def section(name: str, vids: list[dict], patterns: dict | None = None) -> list[s
         f = lambda vs: f"{sum(bool(re.search(rx, v['title'])) for v in vs) / len(vs) * 100:.0f}%"
         L.append(row(lab, f))
     L.append("")
+    L += ["### 長さごとの伸び（1日あたり再生数の中央値）", "| 長さ | 本数 | 1日あたり再生数 |", "|---|---|---|"]
+    for lo, hi in ((0, 15), (15, 30), (30, 45), (45, 60), (60, 90), (90, 181)):
+        b = [v["per_day"] for v in vids if lo < v["sec"] <= hi]
+        if b:
+            L.append(f"| {lo}〜{hi}秒 | {len(b)} | {statistics.median(b):,.0f} |")
+    L.append("")
+    tags = collections.Counter(t for v in top for t in re.findall(r"#(\S+)", v["title"]))
+    L += ["### 上位動画のタイトルのハッシュタグ", "、".join(f"#{t}({n})" for t, n in tags.most_common(15)), ""]
     hours = collections.Counter(v["hour"] for v in top)
     L += ["### 上位動画の投稿時刻（日本時間・多い順）",
           "、".join(f"{h}時({n}本)" for h, n in hours.most_common(6)), ""]
@@ -165,9 +172,14 @@ def main() -> None:
     title = "人気の商品紹介（アフィリエイト）系ショートの分析" if aff else "人気の雑学・クイズ系ショートの分析"
     lines = [f"# {title}",
              f"作成：{dt.datetime.now(JST):%Y-%m-%d %H:%M}（直近1年・日本・再生数順の検索結果）", ""]
+    allv: dict[str, dict] = {}
     for name, qs in queries.items():
         ids = list(dict.fromkeys(i for q in qs for i in search_ids(q, pages=pages)))
-        lines += section(name, details(ids), patterns)
+        vs = details(ids)
+        allv.update({v["id"]: v for v in vs})
+        lines += section(name, vs, patterns)
+    if not aff:
+        lines += section("全部まとめ（重複を除く）", list(allv.values()), patterns)
     print("\n".join(lines))
 
 
