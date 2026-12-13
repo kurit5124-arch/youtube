@@ -101,8 +101,13 @@ def parse_observances(section_text: str) -> list[tuple[str, str, bool]]:
 
 
 def best_observance(items: list[tuple[str, str, bool]]) -> tuple[str, str] | None:
-    """紹介する記念日を1つ選ぶ。日本の記念日で説明あり → 説明あり → 日本 → 先頭。"""
-    for cond in (lambda x: x[2] and x[1], lambda x: x[1], lambda x: x[2], lambda x: True):
+    """紹介する記念日を1つ選ぶ。知られている「○○の日」を優先し、地方のお祭りなどは後回し。
+    日本の「○○の日」で説明あり → 日本の「○○の日」 → 日本で説明あり → 説明あり → 日本 → 先頭"""
+    def is_day(x):
+        return x[0].endswith("の日") or x[0].endswith("記念日") or x[0].endswith("デー")
+    conds = (lambda x: x[2] and x[1] and is_day(x), lambda x: x[2] and is_day(x),
+             lambda x: x[2] and x[1], lambda x: x[1], lambda x: x[2], lambda x: True)
+    for cond in conds:
         for it in items:
             if cond(it):
                 return it[0], it[1]

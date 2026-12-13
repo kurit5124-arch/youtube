@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import render, tts, tvshow
+from . import animate, render, tts, tvshow
 from .models import VideoPlan
 
 
@@ -43,16 +43,29 @@ def build_video(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_sile
 
     # 2) スライド画像 + シーンごとの動画
     segs = []
+    t0 = 0.0
+    use_anim = bool(cfg.get("animate", False))
     for i, (s, (a, dur)) in enumerate(zip(plan.scenes, audios)):
+        img = workdir / f"scene_{i:02d}.png"
         seg = workdir / f"seg_{i:02d}.mp4"
         if s.speaker and plan.presenter:
             # テレビショッピング風：1コマずつ動きをつけて描く
             tvshow.render_scene(plan, s, font, a, dur, max(0.3, dur - gap), seg, workdir, plan.seed * 100 + i)
+        elif use_anim:
+            render.draw_scene(plan, s, i, len(plan.scenes), font, img)  # 確認用の静止画
+            caps = None
+            # 問題の場面はカードに同じ文があるので字幕は出さない
+            if cfg.get("captions", True) and s.narration and not s.countdown and not (s.choices and not s.reveal):
+                shift = 0.6 if s.reveal else 0.0  # 正解発表はチャイムの分うしろにずれる
+                speech = max(0.5, dur - gap - shift - (0.3 if s.reveal else 0.0))
+                caps = animate.caption_chunks(s.narration, tts.load_marks(a, shift), speech, t_start=shift)
+            animate.render_segment(plan, s, i, len(plan.scenes), font, a, dur, seg, t0=t0, captions=caps)
         else:
             img = workdir / f"scene_{i:02d}.png"
             render.draw_scene(plan, s, i, len(plan.scenes), font, img)
             render.render_segment(img, a, dur, seg, zoom=0.0 if s.choices else 0.06)
         segs.append(seg)
+        t0 += dur
 
     # 3) 結合・BGM・プログレスバー
     total = sum(d for _, d in audios)
