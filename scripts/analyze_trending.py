@@ -172,9 +172,14 @@ def main() -> None:
     title = "人気の商品紹介（アフィリエイト）系ショートの分析" if aff else "人気の雑学・クイズ系ショートの分析"
     lines = [f"# {title}",
              f"作成：{dt.datetime.now(JST):%Y-%m-%d %H:%M}（直近1年・日本・再生数順の検索結果）", ""]
+    allv: dict[str, dict] = {}
     for name, qs in queries.items():
         ids = list(dict.fromkeys(i for q in qs for i in search_ids(q, pages=pages)))
-        lines += section(name, details(ids), patterns)
+        vs = details(ids)
+        allv.update({v["id"]: v for v in vs})
+        lines += section(name, vs, patterns)
+    if not aff:
+        lines += section("全部まとめ（重複を除く）", list(allv.values()), patterns)
     print("\n".join(lines))
 
 
