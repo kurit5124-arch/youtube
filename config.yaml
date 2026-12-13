@@ -28,6 +28,7 @@ outro_narration: 明日もお楽しみに！チャンネル登録よろしくお
 today:
   format: quiz           # quiz = 3択「何年？」クイズ / list = 出来事の紹介
   quiz_max_chars: 36     # クイズの問題文の最大文字数
+  series_start: 2026-11-20  # シリーズ #1 の日（タイトルの #24 などの番号に使う）
   quiz_max_seconds: 70   # クイズ動画の最大秒数（ショートは短いほど最後まで見られやすい）
   observance_max_chars: 40  # 「ちなみに今日は〇〇の日」の説明の最大文字数（短く）
   jp_observances_max: 3  # ほかに紹介する日本の記念日の数

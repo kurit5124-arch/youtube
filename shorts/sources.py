@@ -184,6 +184,24 @@ def _year_choices(y: int, rng: random.Random, this_year: int) -> tuple[list[int]
 LETTERS = "ABC"
 
 
+def _ago(years: int) -> str:
+    """正解のあとのひとこと：「今から〇年前！」"""
+    if years <= 0:
+        return ""
+    if years >= 100:
+        return f"今から{years}年も前！"
+    return f"今から{years}年前！"
+
+
+def episode_no(date: dt.date, tc: dict) -> int | None:
+    """シリーズの回数（#24 など）。config の today.series_start から数える。"""
+    start = tc.get("series_start")
+    if not start:
+        return None
+    n = (date - dt.date.fromisoformat(str(start))).days + 1
+    return n if n > 0 else None
+
+
 def _first_sentences(text: str, limit: int) -> str:
     """説明文を、limit 文字以内に収まるところまで文単位で切る。"""
     out = ""
@@ -223,8 +241,9 @@ def _quiz_today(date, md, picked, obs, cfg, rng, holiday: str | None = None,
     others = [n for n, _ in jp_list if n != obs_name and not (holiday and (holiday in n or n in holiday))]
     others = [n if len(n) <= 18 else n[:17] + "…" for n in dict.fromkeys(others)][: int(tc.get("jp_observances_max", 3))]
 
-    scenes = [Scene(kind="hook", label=f"{md}のクイズ", text="全問正解\nできたら天才", emoji="🧠",
-                    narration="全問わかったら天才！")]
+    ep = episode_no(date, tc)
+    scenes = [Scene(kind="hook", label=f"#{ep} {md}" if ep else f"{md}のクイズ", text="全問正解\nできたら天才",
+                    emoji="🧠", narration="全問わかったら天才！")]
 
     jp_words = ("日本", "東京", "大阪", "京都", "江戸", "幕府", "天皇", "昭和", "平成", "令和", "明治", "大正", "NHK", "JR")
 
@@ -248,7 +267,7 @@ def _quiz_today(date, md, picked, obs, cfg, rng, holiday: str | None = None,
             scenes.append(Scene(kind="item", group=n, label=label, text=t, choices=choices, emoji=em,
                                 countdown=c, narration=""))
         scenes.append(Scene(kind="item", group=n, label="正解！", text=t, choices=choices, answer=ans, emoji=em,
-                            reveal=True, narration=f"正解は{LETTERS[ans]}、{_year_str(y)}！"))
+                            reveal=True, narration=f"正解は{LETTERS[ans]}、{_year_str(y)}！" + _ago(date.year - y)))
         answers.append((y, t))
 
     # おまけ：今日は何の日（短く）
@@ -258,10 +277,12 @@ def _quiz_today(date, md, picked, obs, cfg, rng, holiday: str | None = None,
         scenes.append(Scene(kind="item", label="ちなみに今日は", text=f"「{obs_name}」", subtext=short,
                             emoji=obs_emoji, narration=lead + (_sentence(short) if short else "")))
 
-    scenes.append(Scene(kind="outro", label="何問正解？", text="何問正解した？\nコメントで\n教えて！", emoji="💬",
-                        narration=cfg.get("quiz_outro_narration", "何問正解した？コメントで教えて！")))
+    scenes.append(Scene(kind="outro", label="何問正解？", text="何問正解した？\nコメントで教えて！",
+                        subtext="友達にも出してみてね　毎朝7時に新しいクイズ", emoji="💬",
+                        narration=cfg.get("quiz_outro_narration", "何問正解した？コメントで教えて！友達にも出してみてね！")))
 
-    lines = [f"{md}に起きた出来事、何年かわかる？全問正解できたら天才！", "何問正解したかコメントで教えてね。", ""]
+    lines = [f"{md}に起きた出来事、何年かわかる？全問正解できたら天才！", "何問正解したかコメントで教えてね。",
+             "毎朝7時に新しい「今日は何の日クイズ」を投稿しています。", ""]
     if obs:
         head = f"■ 今日は祝日「{obs_name}」" if holiday else f"■ 今日は「{obs_name}」"
         lines += [head, obs_desc, ""] if obs_desc else [head, ""]
@@ -276,8 +297,8 @@ def _quiz_today(date, md, picked, obs, cfg, rng, holiday: str | None = None,
     emojis = [obs_emoji] + [s.emoji for s in scenes if s.choices and s.emoji not in ("❓",)]
     plan = VideoPlan(
         header="今日は何の日クイズ", subheader=md, scenes=scenes,
-        title=(f"【{md}・{obs_name}】この出来事、何年？全問正解で天才 #今日は何の日 #shorts" if obs
-               else f"【{md}】この出来事、何年？全問正解で天才 #今日は何の日 #shorts"),
+        title=((f"【今日は何の日クイズ #{ep}】" if ep else "【今日は何の日クイズ】") +
+               (f"{md}・{obs_name} " if obs else f"{md} ") + "この出来事、何年？全問正解で天才 #shorts")[:100],
         description="\n".join(lines),
         tags=["クイズ", "3択クイズ", "今日は何の日", md, obs_name, *others, "祝日" if holiday else "記念日",
               "雑学", "歴史", "shorts"],
