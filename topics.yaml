@@ -803,3 +803,52 @@
   outro_sfx: [ぷくぷく@0.15]
   youtube_title: 金魚の水を全部かえてはいけない、本当の理由 #shorts #金魚 #雑学
   tags: [金魚, 水替え, 雑学, 豆知識, 飼い方, shorts]
+
+# 「前の感じ（実写＋関西弁ツッコミ）」で、人気の動物雑学ショートの型を当てはめた回
+#  - タイトルは「〜の本当の理由」（「実は」「理由」が入ると再生数が大きく伸びる。？や絵文字は伸びにくい）
+#  - つかみで「なぜ？」を投げて答えをじらし、①で答えを出してから、さらに意外な事実を重ねる
+- title: フラミンゴが片足で立つ本当の理由
+  header: 動物の雑学
+  headline: "ずっと片足なのは\n{フラミンゴ}の秘密"
+  label: フラミンゴ
+  emoji: 🦩
+  style: viral_clip
+  voice: {name: ja-JP-KeitaNeural, rate: "+12%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/fluffing_a_duck.mp3
+  bgm_volume: 0.3
+  bgm_credit: "\"Fluffing a Duck\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits:
+    - "Frank Vincentz / Wikimedia Commons / CC BY-SA 3.0"
+    - "Mike Peel / Wikimedia Commons / CC BY-SA 4.0"
+    - "James Leon Young / Wikimedia Commons / CC BY-SA 4.0"
+    - "NaIzletuSi / Wikimedia Commons / CC BY 3.0"
+    - "FreeSwissVideo / Wikimedia Commons / CC BY 3.0"
+  hook: フラミンゴは、なぜ片足で立つのか。実は、ちゃんと理由がある。
+  hook_quip: バランス感覚の自慢ちゃうで。
+  hook_clips: [assets/clips/flamingo/one_leg_tree.mp4@7-19, assets/clips/flamingo/lone_bird.mp4@0-8]
+  points:
+    - text: 片足をしまって体温を守っている
+      label: 秘密①
+      narration: 冷たい水に両足をつけると、体の熱がどんどん逃げる。だから片足を、羽の中にしまって温めとる。
+      quip: 片足ずつ、こたつに入れとるんや。
+      clips: [assets/clips/flamingo/one_leg_tree.mp4@19-33, assets/clips/flamingo/walk_water.mp4@0-11, assets/clips/flamingo/one_leg_tree.mp4@33-46]
+    - text: 実は片足のほうがラク
+      label: 秘密②
+      narration: しかも実は、片足のほうがラク。体重をかけると関節がロックされて、筋肉をほとんど使わへん。
+      quip: 寝ながらでも立っとれるらしいで。
+      clips: [assets/clips/flamingo/zoo_crowd.mp4@0-16, assets/clips/flamingo/one_leg_tree.mp4@0-7]
+    - text: 逆に曲がる「ひざ」は実はかかと
+      label: 秘密③
+      narration: 足の真ん中で、逆に曲がって見えるところ。あれは「ひざ」やなくて、実は「かかと」なんよ。
+      quip: ずっと、つま先で立っとったんかい。
+      clips: [assets/clips/flamingo/upside_down.mp4@1-14, assets/clips/flamingo/feed_pair.mp4@0-14]
+    - text: ピンク色は食べ物の色
+      label: 秘密④
+      narration: あのピンク色も、生まれつきやない。エサの藻やエビの色素で染まっとる。ヒナのころは、灰色なんよ。
+      quip: 食べたもんで色が決まるんや。
+      clips: [assets/clips/flamingo/pink_white.mp4@0-14, assets/clips/flamingo/feed_tray.mp4@0-12, assets/clips/flamingo/pale_pair.mp4@0-11]
+  outro: ほかの動物の秘密も知りたかったら、「チャンネル登録」しといてな。
+  outro_label: SEE YOU
+  outro_clips: [assets/clips/flamingo/bath.mp4@0-14, assets/clips/flamingo/flock_wild.mp4@0-11.7]
+  youtube_title: フラミンゴが片足で立つ本当の理由 #shorts #動物 #雑学
+  tags: [フラミンゴ, 動物, 雑学, 豆知識, 片足, shorts]
