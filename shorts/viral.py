@@ -46,7 +46,16 @@ THEMES = {
     # 上にタイトル固定・真ん中に動画（実際の映像を数秒ごとに切り替える）。伸びている動物雑学チャンネルの形
     "viral_clip": {"bg": ((0, 0, 0), (0, 0, 0)), "glow": (0, 0, 0), "hi": (255, 221, 0), "title_hi": (255, 50, 50),
                    "tag_bg": (255, 221, 0), "tag_ink": (10, 10, 10), "badge": (255, 60, 60), "clip": True},
+    # 画面いっぱいの3Dミニストーリー（2026年12月に一番伸びていた雑学チャンネルの形）
+    # タイトル帯なし・小さめの白い字幕・オレンジの擬音（ゴシゴシ等）。model3d + model3d_full と一緒に使う
+    "viral_story": {"bg": ((0, 0, 0), (0, 0, 0)), "glow": (0, 0, 0), "hi": (255, 196, 60),
+                    "tag_bg": (255, 196, 60), "tag_ink": (10, 10, 10), "badge": (255, 120, 40), "story": True,
+                    "sfx": (242, 104, 38), "cap_stroke": (60, 36, 20)},
 }
+
+# viral_story の画面割り（1080x1920）
+STORY_CAP_Y = 1330              # 字幕の中心（画面の7割くらいの高さ。下はYouTubeの表示に隠れるので避ける）
+STORY_SFX = [(300, 560), (760, 620), (330, 760), (740, 480)]  # 擬音を出す位置（中心）。順番に使う
 
 # viral_clip の画面割り（1080x1920）
 CLIP_Y, CLIP_H = 470, 900       # 動画を置く位置と高さ
@@ -541,6 +550,76 @@ def _clip_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir
     return seg
 
 
+# ------------------------------------------------------------ viral_story（画面いっぱいの3Dミニストーリー）
+def _pon(path: Path) -> None:
+    """場面の切りかわりの「ポン」（やわらかい木琴っぽい音）。"""
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi",
+                    "-i", "sine=f=1046:d=0.35:r=24000", "-f", "lavfi", "-i", "sine=f=1568:d=0.35:r=24000",
+                    "-filter_complex", "[0][1]amix=inputs=2:weights=1 0.35,afade=t=out:st=0:d=0.33,volume=0.5",
+                    "-ac", "1", str(path)], check=True)
+
+
+def _sfx_png(text: str, th, font_path: str, out: Path, k: int) -> tuple[int, int]:
+    """擬音の文字（オレンジ＋白ふち、少し傾ける）を透明PNGにする。左上の座標を返す。"""
+    font = ImageFont.truetype(font_path, 104)
+    pad = 40
+    w = int(font.getlength(text)) + pad * 2
+    img = Image.new("RGBA", (w, 104 + pad * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.text((pad, pad + 52), text, font=font, fill=th["sfx"], anchor="lm", stroke_width=11, stroke_fill=(255, 250, 238))
+    img = img.rotate(6 if k % 2 == 0 else -6, resample=Image.BICUBIC, expand=True)
+    img.save(out)
+    cx, cy = STORY_SFX[k % len(STORY_SFX)]
+    x = min(max(10, cx - img.width // 2), W - img.width - 10)
+    return x, cy - img.height // 2
+
+
+def _story_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead, model_dir) -> Path:
+    full = s.narration + s.quip
+    caps = _chunks(full, words, dur, max_chars=14)
+    frames = []
+    for k, (t0, text) in enumerate(caps):
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        _draw_rich(img, _runs(text, "「", "」"), font_path, STORY_CAP_Y, W - 120, 76, th["hi"], 0.13,
+                   min_size=60, max_lines=2, stroke_fill=th["cap_stroke"])
+        p = workdir / f"scene_{i:02d}_{k:02d}.png"
+        img.save(p)
+        start = 0.0 if k == 0 else lead + t0
+        end = lead + caps[k + 1][0] if k + 1 < len(caps) else seg_dur
+        frames.append((p, max(0.1, end - start)))
+    lst = workdir / f"frames_{i:02d}.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\nduration {d:.3f}\n" for p, d in frames)
+                   + f"file '{frames[-1][0].resolve()}'\n", encoding="utf-8")
+    # 擬音: "ゴシゴシ@0.1" → シーンの10%の時点で出して、次の擬音（なければ1.6秒後）まで出す
+    marks = []
+    for spec in s.sfx:
+        text, _, at = spec.partition("@")
+        marks.append((text, float(at or 0) * seg_dur))
+    inputs, chain, last = [], "", "[bm]"
+    for k, (text, t0) in enumerate(marks):
+        t1 = min(seg_dur, marks[k + 1][1] if k + 1 < len(marks) else t0 + 1.6, t0 + 1.8)
+        sp = workdir / f"sfx_{i:02d}_{k}.png"
+        x, y = _sfx_png(text, th, font_path, sp, k + i)
+        inputs += ["-loop", "1", "-framerate", str(FPS), "-i", str(sp)]
+        n = 4 + k
+        # 上からポンと落ちてきて、少し跳ねる
+        yexp = f"{y}-46*max(0,1-(t-{t0:.2f})/0.14)+8*sin(min(1,max(0,(t-{t0:.2f}-0.14)/0.2))*PI)"
+        chain += (f"[{n}:v]format=rgba[s{k}];{last}[s{k}]overlay=x={x}:y='{yexp}':"
+                  f"enable='between(t,{t0:.2f},{t1:.2f})'[o{k}];")
+        last = f"[o{k}]"
+    seg = workdir / f"seg_{i:02d}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-i", str(audio), "-framerate", str(FPS), "-i", str(model_dir / "f_%05d.jpg"),
+                    "-f", "lavfi", "-i", "nullsrc=s=16x16", *inputs,
+                    "-filter_complex",
+                    f"[2:v]scale={W}:{H}:flags=lanczos,unsharp=5:5:0.5,format=rgba[bm];{chain}"
+                    f"[0:v]fps={FPS},format=rgba[cap];{last}[cap]overlay=0:0:eof_action=repeat,format=yuv420p[v]",
+                    "-map", "[v]", "-map", "1:a", "-t", f"{seg_dur:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(seg)], check=True)
+    print(f"[time]   {seg_dur:5.1f}秒  [{s.label}] 字幕{len(caps)}枚  擬音{len(marks)}  3D:{s.anim}")
+    return seg
+
+
 # ------------------------------------------------------------ 本体
 def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bool = False) -> Path:
     th = THEMES.get(plan.style, THEMES["viral"])
@@ -550,7 +629,7 @@ def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bo
     full = bool(plan.model3d and plan.model3d_full)
     base = _base(plan, th, font_path, full)
     boom = workdir / "boom.wav"
-    _boom(boom)
+    _pon(boom) if th.get("story") else _boom(boom)
 
     # 1) 音声と字幕
     jobs = []
@@ -582,6 +661,13 @@ def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bo
     model_dirs = {}
     if plan.model3d:
         model_dirs = _render_3d(plan, jobs, workdir, lead)
+
+    if th.get("story") and full and len(model_dirs) == len(jobs):
+        segs = [_story_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead, model_dirs[i])
+                for i, (s, audio, seg_dur, dur, words) in enumerate(jobs)]
+        total = sum(j[2] for j in jobs)
+        print(f"[time] 合計 {total:.1f}秒")
+        return _finish(plan, cfg, th, segs, total, out)
 
     # 3) 画面を組み立てる
     segs, total = [], 0.0

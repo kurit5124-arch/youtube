@@ -759,3 +759,47 @@
   outro_clips: [assets/clips/capybara/sleepy.mp4@5-11.4, assets/clips/capybara/baby_grass.mp4@0-8]
   youtube_title: 知りたくなかったカピバラの秘密 #shorts #動物 #雑学
   tags: [カピバラ, 動物, 雑学, 豆知識, かわいい, shorts]
+
+# 2026年12月にもう一度、伸びている雑学ショート約820本・30チャンネルを調べた結果を当てはめた回
+#  - いま一番伸びているのは「画面いっぱいの3Dミニストーリー」（箱庭のような部屋・ちびキャラ・擬音の文字・小さい字幕）
+#  - タイトルは「〜してはいけない、本当の理由」。答えはタイトルに書かず、動画の中で明かす
+- title: 金魚の水を全部かえてはいけない理由
+  header: 本当の理由
+  label: 金魚
+  emoji: 🐟
+  style: viral_story
+  model3d: goldfish     # 金魚鉢のある部屋を3Dで描く（model3d/goldfish.html）
+  model3d_full: true
+  voice: {name: ja-JP-NanamiNeural, rate: "+8%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/carefree.mp3
+  bgm_volume: 0.22
+  bgm_credit: "\"Carefree\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  hook: 金魚のために、水を全部とりかえて、水そうをピカピカに洗ってあげた。
+  hook_anim: clean
+  hook_sfx: [ゴシゴシ@0.08, ゴシゴシ@0.32, ピカーン@0.62]
+  points:
+    - text: 全部洗うと金魚が弱ってしまう
+      label: ぐったり
+      anim: sick
+      narration: ところが数日後、金魚がぐったり。いったい何が？
+      sfx: [ぐったり@0.3, "？@0.72"]
+    - text: 水の中のいいバクテリアが毒を分解している
+      label: バクテリア
+      anim: bacteria
+      narration: じつは水の中には、目に見えない「いいバクテリア」がすんでいる。金魚のフンから出る毒を、こっそり分解してくれていたんだ。
+      sfx: [パクッ@0.42, パクパク@0.68]
+    - text: 全部洗うとバクテリアごと流れて毒がたまる
+      label: 洗いすぎ
+      anim: washed
+      narration: 全部洗うと、このバクテリアまで流されてしまう。すると毒が分解されずに、どんどんたまっていく。
+      sfx: [ジャーッ@0.05, じわじわ@0.6]
+    - text: 水替えは3分の1ずつ、カルキを抜いた水で
+      label: 正解
+      anim: change
+      narration: だから水替えは、「3分の1」ずつ。水道水は、カルキを抜いてから入れよう。
+      sfx: [そ〜っと@0.18, トポポ@0.5]
+  outro: ほかの「本当の理由」も知りたかったら、チャンネル登録してね。
+  outro_anim: happy
+  outro_sfx: [ぷくぷく@0.15]
+  youtube_title: 金魚の水を全部かえてはいけない、本当の理由 #shorts #金魚 #雑学
+  tags: [金魚, 水替え, 雑学, 豆知識, 飼い方, shorts]

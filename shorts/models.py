@@ -25,6 +25,7 @@ class Scene:
     credit: str = ""             # 写真の作者・ライセンス（画面の下に小さく出す）
     clips: list[str] = field(default_factory=list)  # style: viral_clip で流す動画（"ファイル@開始-終了" 秒）
     quip: str = ""               # style: viral_clip でナレーションのあとに言うツッコミ（字幕は黄色）
+    sfx: list[str] = field(default_factory=list)  # style: viral_story で出す擬音（"ゴシゴシ@0.1" = シーンの10%の時点）
 
 
 @dataclass
