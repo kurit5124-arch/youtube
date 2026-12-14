@@ -32,7 +32,7 @@
   - 遺失物法
   - 報労金
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -148,7 +148,7 @@
   - 割り込み
   - 軽犯罪法
   - shorts
-  bgm: assets/bgm_law/02_law_thinking.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -269,7 +269,7 @@
   - 硬貨
   - 貨幣損傷等取締法
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -383,7 +383,7 @@
   - 飲酒運転
   - 道路交通法
   - shorts
-  bgm: assets/bgm_law/02_law_thinking.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -487,7 +487,7 @@
   - ネット通販
   - 特定商取引法
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -580,7 +580,7 @@
   - 早生まれ
   - 年齢
   - shorts
-  bgm: assets/bgm_law/02_law_thinking.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -678,7 +678,7 @@
   - ネコババ
   - 刑法
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -776,7 +776,7 @@
   - 時効
   - 民法
   - shorts
-  bgm: assets/bgm_law/02_law_thinking.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -873,7 +873,7 @@
   - 18歳
   - 契約
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -975,7 +975,7 @@
   - 青切符
   - 反則金
   - shorts
-  bgm: assets/bgm_law/02_law_thinking.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -1065,7 +1065,7 @@
   - 民法
   - 18歳
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -1163,7 +1163,7 @@
   - たばこ
   - 成年年齢
   - shorts
-  bgm: assets/bgm_law/02_law_thinking.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -1265,7 +1265,7 @@
   - アルバイト
   - 労働基準法
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -1362,7 +1362,7 @@
   - 深夜手当
   - 労働基準法
   - shorts
-  bgm: assets/bgm_law/02_law_thinking.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -1459,7 +1459,7 @@
   - 退職
   - 民法
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -1556,7 +1556,7 @@
   - 枝
   - 民法改正
   - shorts
-  bgm: assets/bgm_law/02_law_thinking.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -1654,7 +1654,7 @@
   - 相続
   - 民法
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -1746,7 +1746,7 @@
   - 詐欺罪
   - 刑法
   - shorts
-  bgm: assets/bgm_law/02_law_thinking.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -1838,7 +1838,7 @@
   - 時効
   - 当せん金
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -1931,7 +1931,7 @@
   - 口約束
   - 民法
   - shorts
-  bgm: assets/bgm_law/02_law_thinking.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -2021,7 +2021,7 @@
   - 借金
   - 相続放棄
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -2117,7 +2117,7 @@
   - 器物損壊
   - 動物愛護法
   - shorts
-  bgm: assets/bgm_law/02_law_thinking.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -2209,7 +2209,7 @@
   - SNS
   - 公職選挙法
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -2305,7 +2305,7 @@
   - 窃盗
   - 刑法
   - shorts
-  bgm: assets/bgm_law/02_law_thinking.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
@@ -2397,7 +2397,7 @@
   - 賃貸
   - 自力救済
   - shorts
-  bgm: assets/bgm_law/01_law_pizzicato.mp3
+  bgm: assets/bgm/03_light_step.mp3
   category_id: 27
   catchphrase: 知らなかった人は、友達にも教えてあげてね！
   scenes:
