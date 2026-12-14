@@ -44,6 +44,11 @@
 - **マシュメロ風＋女性ボーカル＋つらい人に向けた曲**：`--style mello`（`musicvideo/mello.py`、100 BPM、歌入り）。
   歌詞はやさしく前向きに（自分を責めない・ひとりじゃない）。暗さを美化しない。説明文に相談窓口への案内を入れる。
   歌詞は画面下にテロップで出る（`musicvideo/lyrics_overlay.py`、作曲時に sections.json に歌詞のタイミングを保存）。
+- **ボカロ風（カノン進行・日本語の歌）**：`--style vocaloid`（`musicvideo/vocaloid.py`、165 BPM、大サビで半音上がる）。
+  カノン進行は持ち主の指定なので使ってよい（進行に著作権はない）。メロディ・歌詞はオリジナル。
+  日本語の歌はひらがなで書き、1文字（モーラ）に1音。音声合成の単語の区切りに合わせて音を割りあてる（`build_lines`）。
+  歌詞の文字数とメロディの音の数、強い拍がコードの音か、を `_check_melodies` で自動チェック。
+  説明文には「VOCALOID は使っていない合成音声」と書く（VOCALOID はヤマハの商標）。
 - Picsart Media Studio（プラグイン）は曲や歌声は作れない。音の分析（テンポ・キー・盛り上がり）、動画編集、
   SNS 投稿ができる。投稿など外に出すことは、必ず先に確認する。
 
@@ -52,6 +57,7 @@
 ```bash
 python make_music_video.py --landscape                  # 今どきのフューチャーレイブ（128 BPM、既定）
 python make_music_video.py --landscape --style mello    # マシュメロ風・女性ボーカル・やさしい歌詞（100 BPM）
+python make_music_video.py --landscape --style vocaloid # ボカロ風 J-POP・カノン進行・日本語の歌（165 BPM）
 python make_music_video.py --landscape --style walker   # 切ないメロディック EDM（90 BPM）
 python make_music_video.py --landscape --style future   # 明るくエモいフューチャーベース
 python make_music_video.py --landscape --style hard     # 激しいダークシンセ

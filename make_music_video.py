@@ -24,6 +24,7 @@ from musicvideo.future import compose_future
 from musicvideo.walker import compose_walker
 from musicvideo.rave import compose_rave
 from musicvideo.mello import compose_mello
+from musicvideo.vocaloid import compose_vocaloid
 from musicvideo import scenes
 from musicvideo.render import render_video
 from musicvideo.thumbnail import make_thumbnails
@@ -31,7 +32,7 @@ from musicvideo.thumbnail import make_thumbnails
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--style", choices=["rave", "mello", "walker", "future", "hard", "edm", "synthwave"], default="rave",
+    ap.add_argument("--style", choices=["rave", "mello", "vocaloid", "walker", "future", "hard", "edm", "synthwave"], default="rave",
                     help="曲の雰囲気 rave=今どきのフューチャーレイブ（既定） / future=明るくエモいフューチャーベース / walker=切ないメロディックEDM＋女性ボーカル / hard=激しいダークシンセ / edm=フェス系EDM / synthwave=ゆったりめ")
     ap.add_argument("--title", help="画面に出す曲名（既定: hard=OVERDRIVE, edm=SKYLINE, synthwave=NEON DRIVE）")
     ap.add_argument("--subtitle", help="曲名の下の小さい文字")
@@ -58,9 +59,9 @@ def main() -> int:
     ap.add_argument("--workers", type=int, help="並列数（既定: CPU 数）")
     ap.add_argument("--out", type=Path, default=Path("output"), help="出力フォルダ")
     args = ap.parse_args()
-    genre = {"rave": "FUTURE RAVE", "mello": "FUTURE BASS", "walker": "MELODIC EDM", "future": "FUTURE BASS", "hard": "DARKSYNTH", "edm": "EDM",
+    genre = {"rave": "FUTURE RAVE", "mello": "FUTURE BASS", "vocaloid": "J-POP", "walker": "MELODIC EDM", "future": "FUTURE BASS", "hard": "DARKSYNTH", "edm": "EDM",
              "synthwave": "SYNTHWAVE"}[args.style]
-    args.title = args.title or {"rave": "AFTERIMAGE", "mello": "STAY", "walker": "SNOWLIGHT", "future": "AFTERGLOW", "hard": "OVERDRIVE", "edm": "SKYLINE",
+    args.title = args.title or {"rave": "AFTERIMAGE", "mello": "STAY", "vocaloid": "HOSHIZORA", "walker": "SNOWLIGHT", "future": "AFTERGLOW", "hard": "OVERDRIVE", "edm": "SKYLINE",
                                 "synthwave": "NEON DRIVE"}[args.style]
 
     args.subtitle = args.subtitle or f"{genre}  ·  ORIGINAL TRACK"
@@ -77,7 +78,10 @@ def main() -> int:
         audio = args.out / f"{slug}{'_landscape' if args.landscape else ''}.mp3"
         length = args.length or ("long" if args.landscape else "short")
         print(f"[1/3] 作曲中…（{args.style}, seed={args.seed}, {length}）")
-        if args.style == "mello":
+        if args.style == "vocaloid":
+            compose_vocaloid(audio, seed=args.seed, bpm=args.bpm, title=args.title, length=length,
+                             key=2 if args.key is None else args.key)
+        elif args.style == "mello":
             compose_mello(audio, seed=args.seed, bpm=args.bpm, title=args.title, length=length,
                           key=-2 if args.key is None else args.key, voice=args.voice)
         elif args.style == "rave":
@@ -127,7 +131,7 @@ def main() -> int:
 
     if not args.image:
         print("[+] サムネイルを作成中…（a/b/c の3種類）")
-        bpm = f"{args.bpm or {'hard': 140, 'future': 140, 'walker': 90, 'rave': 128, 'mello': 100}.get(args.style, 128):g}"
+        bpm = f"{args.bpm or {'hard': 140, 'future': 140, 'walker': 90, 'rave': 128, 'mello': 100, 'vocaloid': 165}.get(args.style, 128):g}"
         make_thumbnails(audio, args.title, args.out / f"{slug}{suffix}", genre=genre, bpm=bpm, seed=vseed, hue=args.hue,
                         scene=kind)
 
@@ -135,19 +139,23 @@ def main() -> int:
     from musicvideo import piano_samples
     credits = []
     side = Path(audio).with_suffix(".sections.json")
-    ours = side.exists() and json.loads(side.read_text(encoding="utf-8")).get("style") in ("walker", "future", "rave", "mello")
+    ours = side.exists() and json.loads(side.read_text(encoding="utf-8")).get("style") in ("walker", "future", "rave", "mello", "vocaloid")
     if ours and piano_samples.available():
         credits.append(piano_samples.CREDIT)
     # 説明文とハッシュタグを、曲調と背景に合わせて作る
     scene_word = {"neon": "夕日とネオンの道", "city": "夜の海辺の街", "aurora": "オーロラの雪山と湖",
                   "space": "宇宙と惑星", "image": "イラスト"}.get(kind, "イラスト")
     style_tags = {"rave": ["#edm", "#futurerave", "#electronicmusic"], "mello": ["#futurebass", "#edm", "#chillmusic"],
+                  "vocaloid": ["#ボカロ風", "#jpop", "#オリジナル曲", "#カノン進行"],
                   "walker": ["#melodicedm", "#edm", "#electronicmusic"], "future": ["#futurebass", "#edm"],
                   "hard": ["#darksynth", "#synthwave"], "edm": ["#edm", "#electronicmusic"],
                   "synthwave": ["#synthwave", "#retrowave"]}.get(args.style, ["#edm"])
-    gname = genre if args.style in ('edm', 'future', 'walker', 'rave', 'mello') else genre.title()
+    gname = genre if args.style in ('edm', 'future', 'walker', 'rave', 'mello', 'vocaloid') else genre.title()
     description = (f"{args.title} — プログラムで自動作曲したオリジナルの {gname} と、"
                    f"音に合わせて動く「{scene_word}」の映像。\n")
+    if args.style == "vocaloid":
+        description += ("\nカノン進行で作った、ボカロ風のオリジナル曲です。"
+                        "\n※ 歌声は合成音声です（VOCALOID は使っていません）。メロディ・歌詞はオリジナルです。\n")
     if args.style == "mello":
         description += ("\nつらい夜をすごしている人へ。元気じゃなくても大丈夫。ひとりで抱えこまず、"
                         "信頼できる人や相談窓口（厚生労働省「まもろうよ こころ」）に話してみてください。\n"
@@ -157,7 +165,7 @@ def main() -> int:
         description += "\n\n" + "\n".join(credits)
     tags = [t.lstrip("#") for t in style_tags] + ["original music", "music visualizer"]
     meta = {
-        "title": f"{args.title} | {genre if args.style in ('edm', 'future', 'walker', 'rave', 'mello') else genre.title()} Original Track",
+        "title": f"{args.title} | {genre if args.style in ('edm', 'future', 'walker', 'rave', 'mello', 'vocaloid') else genre.title()} Original Track",
         "description": description,
         "tags": tags,
         "credits": credits,

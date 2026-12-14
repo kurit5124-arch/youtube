@@ -6,6 +6,14 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from .scene import SUB_FONT_CANDIDATES, _font
 
+JP_FONT_CANDIDATES = [
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+    "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
+    "/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf",
+    "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf",
+]
+
 
 class LyricOverlay:
     def __init__(self, W, H, lines, fps):
@@ -14,6 +22,9 @@ class LyricOverlay:
         self.lines = sorted(lines)
         self.size = int(min(W, H) * 0.05)
         self.font = _font(SUB_FONT_CANDIDATES, self.size)
+        # 日本語の歌詞なら日本語の字が入ったフォントを使う
+        if any(ord(ch) > 0x3000 for _, _, t in self.lines for ch in t):
+            self.font = _font(JP_FONT_CANDIDATES, int(self.size * 1.05))
         self.cache = {}
 
     def _img(self, text):

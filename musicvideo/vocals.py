@@ -70,11 +70,11 @@ def _norm(w):
     return "".join(c for c in w.lower() if c.isalnum() or c == "'")
 
 
-def tts_phrase(words, voice, rate="-20%"):
+def tts_phrase(words, voice, rate="-20%", joiner=" "):
     """1行まるごと話させて、(音声, [(語, 開始秒, 終了秒)]) を返す（キャッシュ）"""
     import json
     CACHE.mkdir(parents=True, exist_ok=True)
-    text = " ".join(words)
+    text = joiner.join(words)  # 日本語は空白なしでつなぐ（間があかないように）
     key = hashlib.md5(f"phrase|{voice}|{rate}|{text}".encode()).hexdigest()[:16]
     wav, meta = CACHE / f"{key}.wav", CACHE / f"{key}.json"
     if not (wav.exists() and meta.exists()):
@@ -139,13 +139,13 @@ def analyze_word(word: str, voice: str):
     return _ANALYSIS[key]
 
 
-def analyze_phrase(words, voice):
+def analyze_phrase(words, voice, joiner=" "):
     """1行まとめて話させ、語ごとの WORLD パラメータに切り分ける。うまく対応が取れなければ1語ずつにする"""
-    key = (tuple(words), voice)
+    key = (tuple(words), voice, joiner)
     if key in _ANALYSIS:
         return _ANALYSIS[key]
     try:
-        x, bounds = tts_phrase(words, voice)
+        x, bounds = tts_phrase(words, voice, joiner=joiner)
         if [_norm(b[0]) for b in bounds] != [_norm(w) for w in words]:
             raise ValueError("単語の区切りが合わない")
         f0, sp, ap = _world(x)
@@ -200,7 +200,7 @@ def deess(y):
     return y - band * (1 - g)
 
 
-def sing_phrase(phrase, beat, voice, transpose=0, vib_depth=0.17, seed=0):
+def sing_phrase(phrase, beat, voice, transpose=0, vib_depth=0.17, seed=0, glide=17, joiner=" "):
     """フレーズ全体をひと息で歌う。戻り値: (開始秒, 音)"""
     import pyworld as pw
     rng = np.random.default_rng(seed)
@@ -209,7 +209,7 @@ def sing_phrase(phrase, beat, voice, transpose=0, vib_depth=0.17, seed=0):
     for w, ns in phrase:
         sh = float(np.clip(rng.normal(0.004, 0.012), -0.02, 0.03))
         words.append((w, [(p * beat + sh, ln * beat, m + transpose) for p, ln, m in ns]))
-    info = analyze_phrase([w for w, _ in phrase], voice)
+    info = analyze_phrase([w for w, _ in phrase], voice, joiner)
     target_pow = np.mean([a["power"] for a in info])
     maxpre = int(120 / FP)
     t_start = words[0][1][0][0] - (maxpre + 4) * FP / 1000 - 0.35  # 息つぎのぶん早めに
@@ -309,9 +309,9 @@ def sing_phrase(phrase, beat, voice, transpose=0, vib_depth=0.17, seed=0):
             semis[fr(p):fr(p + ln)] = m
     idxs = np.where(~np.isnan(semis))[0]
     semis = np.interp(np.arange(nfr), idxs, semis[idxs])
-    ker = np.hanning(17)
+    ker = np.hanning(glide)  # 音から音へのすべりの長さ（小さいほどボカロのようにくっきり）
     ker /= ker.sum()
-    semis = np.convolve(np.pad(semis, 8, mode="edge"), ker, mode="valid")
+    semis = np.convolve(np.pad(semis, glide // 2, mode="edge"), ker, mode="valid")
     tt = np.arange(nfr) * FP / 1000
     for _, notes in words:
         for p, ln, m in notes:
@@ -378,6 +378,8 @@ def sing_phrase(phrase, beat, voice, transpose=0, vib_depth=0.17, seed=0):
     return t_start, y
 
 
-def render_lyrics(lines, beat: float, voice="en-US-JennyNeural", transpose: int = 0, vib_depth=0.17, seed=0):
+def render_lyrics(lines, beat: float, voice="en-US-JennyNeural", transpose: int = 0, vib_depth=0.17, seed=0,
+                  glide=17, joiner=" "):
     """lines: [(単語, [(拍位置, 長さ[拍], MIDI), ...]), ...] → [(開始秒, 音)]（フレーズごと）"""
-    return [sing_phrase(ph, beat, voice, transpose, vib_depth, seed + k) for k, ph in enumerate(_phrases(lines))]
+    return [sing_phrase(ph, beat, voice, transpose, vib_depth, seed + k, glide, joiner)
+            for k, ph in enumerate(_phrases(lines))]
