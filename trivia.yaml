@@ -1,0 +1,1043 @@
+# 法律雑学シリーズ「知らないと損する法律」の台本
+#   python main.py --story-file trivia.yaml --story-index 0
+# 事実は警察庁・国民生活センター・各自治体などの公開情報で確認（2026年12月時点）。法改正があれば直すこと。
+- title: 落とし物を届けたら、お礼は何割？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #1'
+  youtube_title: '【結論：5〜20%】落とし物を届けたら、お礼をもらう権利がある #shorts'
+  description: '落とし物を届けて持ち主が見つかったら、拾った人は落とし物の価値の5〜20%のお礼（報労金）をもらう権利があります（遺失物法）。
+
+
+    ■ ポイント
+
+    ・拾ってから7日以内に警察へ届けないと、権利はなくなります（お店や駅などの中で拾ったときは24時間以内に施設の人へ）
+
+    ・お店や駅などの中で拾った場合、お礼は施設と半分ずつ（2.5〜10%）
+
+    ・3か月たっても持ち主が見つからなければ、拾った人のものになります（その後2か月以内に引き取りが必要）
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 落とし物
+  - 遺失物法
+  - 報労金
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、落とし物の価値の5%から20%。届けた人は、お礼をもらう権利があります。
+    text: 結論、落とし物の価値の5%から20%。届けた人は、お礼をもらう権利があります。
+    art:
+      bg: street
+      big: 結論：5〜20%
+      big_color: &id001
+      - 80
+      - 200
+      - 255
+      big_y: 1010
+      cast:
+      - who: man2
+        expr: happy
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 遺失物法
+    narration: 落とし物を届けて、持ち主が見つかったら、拾った人はお礼をもらえると、法律で決まっています。
+    text: 落とし物を届けて、持ち主が見つかったら、拾った人はお礼をもらえると、法律で決まっています。
+    art:
+      bg: street
+      cast:
+      - who: man2
+        expr: neutral
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: いくらもらえる？
+    narration: その額は、価値の5%から20%。10万円入りの財布なら、5000円から2万円です。
+    text: その額は、価値の5%から20%。10万円入りの財布なら、5000円から2万円です。
+    art:
+      bg: home
+      shot: document
+      doc_title: 遺失物法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 5〜20%
+      cast: []
+  - label: 注意！
+    narration: ただし、拾ってから7日以内に届けないと、この権利はなくなります。お店や駅の中なら、24時間以内です。
+    text: ただし、拾ってから7日以内に届けないと、この権利はなくなります。お店や駅の中なら、24時間以内です。
+    art:
+      bg: street
+      cast:
+      - who: woman
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 7日以内
+  - label: 見つからないと
+    narration: そして3か月たっても持ち主が見つからなければ、その落とし物は、拾った人のものになります。
+    text: そして3か月たっても持ち主が見つからなければ、その落とし物は、拾った人のものになります。
+    art:
+      bg: home
+      cast:
+      - who: man2
+        expr: happy
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 3か月
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 行列に割り込むと犯罪？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #2'
+  youtube_title: '【結論：軽犯罪法】行列への割り込みは犯罪になることも #shorts'
+  description: '乗り物やイベントの行列に、勢いを見せつけて割り込んだり、列を乱したりすると、軽犯罪法違反になることがあります（軽犯罪法1条13号）。
+
+
+    ■ 罰
+
+    拘留（1日以上30日未満）または科料（1000円以上1万円未満）
+
+
+    ■ ポイント
+
+    「威勢を示して」が条件のため、こっそり割り込んだだけでは当てはまらないとされています。
+
+    軽犯罪法には、ごみのポイ捨てや、うその110番（うその犯罪や災害を公務員に申し出ること）なども書かれています。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 行列
+  - 割り込み
+  - 軽犯罪法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、行列への割り込みは、軽犯罪法違反になることがあります。
+    text: 結論、行列への割り込みは、軽犯罪法違反になることがあります。
+    art:
+      bg: railway
+      big: 結論：軽犯罪法
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man
+        expr: angry
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 軽犯罪法
+    narration: 軽犯罪法では、乗り物やイベントの行列に、勢いを見せつけて割り込むことを禁止しています。
+    text: 軽犯罪法では、乗り物やイベントの行列に、勢いを見せつけて割り込むことを禁止しています。
+    art:
+      bg: railway
+      cast:
+      - who: man
+        expr: angry
+        x: 0.3
+        y: 1840
+        scale: 0.9
+      - who: woman
+        expr: shock
+        x: 0.72
+        y: 1840
+        scale: 0.9
+        flip: true
+      speaker: 1
+  - label: 罰は？
+    narration: 罰は、1日以上30日未満の拘留、または1000円以上1万円未満の科料です。
+    text: 罰は、1日以上30日未満の拘留、または1000円以上1万円未満の科料です。
+    art:
+      bg: home
+      shot: document
+      doc_title: 軽犯罪法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 拘留・科料
+      cast: []
+  - label: ポイント
+    narration: ポイントは、勢いを見せつけて、という部分。こっそり割り込んだだけでは、当てはまらないとされています。
+    text: ポイントは、勢いを見せつけて、という部分。こっそり割り込んだだけでは、当てはまらないとされています。
+    art:
+      bg: street
+      cast:
+      - who: man2
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: ほかにも
+    narration: 軽犯罪法には、ほかにも、ごみのポイ捨てや、うその110番なども書かれています。
+    text: 軽犯罪法には、ほかにも、ごみのポイ捨てや、うその110番なども書かれています。
+    art:
+      bg: net
+      cast:
+      - who: woman
+        expr: shock
+        x: 0.3
+        y: 1840
+        scale: 0.9
+      - who: man
+        expr: worried
+        x: 0.72
+        y: 1840
+        scale: 0.9
+        flip: true
+      speaker: 0
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 10円玉を傷つけると犯罪？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #3'
+  youtube_title: '【結論：犯罪】硬貨をわざと傷つけるのは違法、お札は… #shorts'
+  description: '硬貨（貨幣）を傷つけたり、溶かしたりすることは、貨幣損傷等取締法で禁止されています。
+
+
+    ■ 罰
+
+    1年以下の拘禁刑、または20万円以下の罰金
+
+
+    ■ お札は？
+
+    お札（日本銀行券）を破ったり折ったりすることを罰する法律はありません。ただし、お札や硬貨の偽造・変造は重い犯罪です。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - お金
+  - 硬貨
+  - 貨幣損傷等取締法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、10円玉などの硬貨を、わざと傷つけると、犯罪です。
+    text: 結論、10円玉などの硬貨を、わざと傷つけると、犯罪です。
+    art:
+      bg: home
+      big: 結論：犯罪
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: child
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 貨幣損傷等取締法
+    narration: 貨幣損傷等取締法という法律で、硬貨を傷つけたり、溶かしたりすることが禁止されています。
+    text: 貨幣損傷等取締法という法律で、硬貨を傷つけたり、溶かしたりすることが禁止されています。
+    art:
+      bg: home
+      cast:
+      - who: child
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 罰は？
+    narration: 罰は、1年以下の拘禁刑、または20万円以下の罰金です。
+    text: 罰は、1年以下の拘禁刑、または20万円以下の罰金です。
+    art:
+      bg: home
+      shot: document
+      doc_title: 貨幣損傷等取締法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 1年以下の拘禁刑
+      cast: []
+  - label: お札は？
+    narration: 一方で、お札を破ったり、折ったりしても、罰する法律はありません。
+    text: 一方で、お札を破ったり、折ったりしても、罰する法律はありません。
+    art:
+      bg: home
+      cast:
+      - who: woman
+        expr: shock
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 罰則なし
+  - label: でも
+    narration: ただし、お札も硬貨も、ニセモノを作るのは、とても重い犯罪です。
+    text: ただし、お札も硬貨も、ニセモノを作るのは、とても重い犯罪です。
+    art:
+      bg: street
+      cast:
+      - who: man
+        expr: serious
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: お酒を飲んで自転車に乗ると？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #4'
+  youtube_title: '【結論：拘禁刑も】飲んで自転車に乗ると3年以下の拘禁刑 #shorts'
+  description: '2024年11月1日から、自転車の酒気帯び運転に罰則ができました（道路交通法）。
+
+
+    ■ 罰
+
+    ・運転した人：3年以下の拘禁刑または50万円以下の罰金
+
+    ・自転車を貸した人：同じく3年以下の拘禁刑または50万円以下の罰金
+
+    ・お酒を出した人、一緒に乗せてもらった人：2年以下の拘禁刑または30万円以下の罰金
+
+
+    ■ さらに
+
+    2026年4月から、自転車の交通違反にも青切符（反則金）が使われています（16歳以上）。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 自転車
+  - 飲酒運転
+  - 道路交通法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、お酒を飲んで自転車に乗ると、3年以下の拘禁刑になることがあります。
+    text: 結論、お酒を飲んで自転車に乗ると、3年以下の拘禁刑になることがあります。
+    art:
+      bg: street
+      big: 結論：拘禁刑も
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 2024年11月から
+    narration: 2024年11月から、自転車の酒気帯び運転に、罰則ができました。
+    text: 2024年11月から、自転車の酒気帯び運転に、罰則ができました。
+    art:
+      bg: street
+      cast:
+      - who: man
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 罰は？
+    narration: 罰は、3年以下の拘禁刑、または50万円以下の罰金です。
+    text: 罰は、3年以下の拘禁刑、または50万円以下の罰金です。
+    art:
+      bg: home
+      shot: document
+      doc_title: 道路交通法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 3年以下の拘禁刑
+      cast: []
+  - label: 周りの人も
+    narration: 自転車を貸した人や、お酒を出した人も、罰せられることがあります。
+    text: 自転車を貸した人や、お酒を出した人も、罰せられることがあります。
+    art:
+      bg: home
+      cast:
+      - who: man2
+        expr: shock
+        x: 0.3
+        y: 1840
+        scale: 0.9
+      - who: woman
+        expr: worried
+        x: 0.72
+        y: 1840
+        scale: 0.9
+        flip: true
+      speaker: 0
+      big: 貸した人も
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: ネット通販はクーリングオフできる？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #5'
+  youtube_title: '【結論：できない】ネット通販にクーリングオフはない #shorts'
+  description: 'クーリングオフは、訪問販売や電話勧誘販売などで、決められた期間内なら契約をやめられる仕組みです。自分から申し込む通信販売（ネット通販など）にはありません。
+
+
+    ■ ネット通販の返品
+
+    お店が決めた返品ルール（返品特約）に従います。
+
+    返品ルールが書かれていない場合は、商品を受け取った日を含めて8日以内なら返品できます（送料は自分で負担）。
+
+
+    困ったら消費者ホットライン188へ。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - クーリングオフ
+  - ネット通販
+  - 特定商取引法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、ネット通販には、クーリングオフはありません。
+    text: 結論、ネット通販には、クーリングオフはありません。
+    art:
+      bg: home
+      big: 結論：できない
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: woman
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: man2
+        expr: worried
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: クーリングオフとは
+    narration: クーリングオフは、訪問販売などで、8日以内なら契約をやめられる仕組みです。
+    text: クーリングオフは、訪問販売などで、8日以内なら契約をやめられる仕組みです。
+    art:
+      bg: home
+      cast:
+      - who: woman
+        expr: neutral
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: ネット通販は
+    narration: でも、自分から申し込むネット通販は、対象外。返品できるかは、お店の返品ルールで決まります。
+    text: でも、自分から申し込むネット通販は、対象外。返品できるかは、お店の返品ルールで決まります。
+    art:
+      bg: net
+      cast:
+      - who: woman
+        expr: shock
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 対象外
+  - label: ルールがないと
+    narration: ただ、お店が返品ルールを書いていなければ、受け取って8日以内なら返品できます。送料は自分で払います。
+    text: ただ、お店が返品ルールを書いていなければ、受け取って8日以内なら返品できます。送料は自分で払います。
+    art:
+      bg: home
+      shot: document
+      doc_title: 特定商取引法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 8日以内
+      cast: []
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 法律では、誕生日の前日に年をとる
+  header: 知らないと損する法律
+  subheader: '法律雑学 #6'
+  youtube_title: '【結論：前日】法律では誕生日の前の日に年をとる #shorts'
+  description: '年齢計算ニ関スル法律（1902年・明治35年）では、年齢は生まれた日から数え、誕生日の前日が終わるときに1つ年をとります。
+
+
+    ■ 4月1日生まれ
+
+    3月31日の終わりに年をとるため、4月2日生まれの子より1つ上の学年になります。これが「4月1日生まれは早生まれ」の理由です。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 誕生日
+  - 早生まれ
+  - 年齢
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、法律では、誕生日の前の日に、1つ年をとります。
+    text: 結論、法律では、誕生日の前の日に、1つ年をとります。
+    art:
+      bg: home
+      big: 結論：前日
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: child
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: mother
+        expr: happy
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 年齢の数え方
+    narration: 年齢計算に関する法律では、年齢は生まれた日から数えて、誕生日の前の日が終わるときに、1つ年をとります。
+    text: 年齢計算に関する法律では、年齢は生まれた日から数えて、誕生日の前の日が終わるときに、1つ年をとります。
+    art:
+      bg: home
+      cast:
+      - who: mother
+        expr: neutral
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 4月1日生まれ
+    narration: だから4月1日生まれの人は、3月31日に年をとります。そのため、4月2日生まれの子より、1つ上の学年になるんです。
+    text: だから4月1日生まれの人は、3月31日に年をとります。そのため、4月2日生まれの子より、1つ上の学年になるんです。
+    art:
+      bg: school
+      cast:
+      - who: child
+        expr: shock
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 早生まれ
+  - label: いつの法律？
+    narration: この法律ができたのは、明治35年。今から120年以上前です。
+    text: この法律ができたのは、明治35年。今から120年以上前です。
+    art:
+      bg: home
+      shot: document
+      doc_title: 年齢計算ニ関スル法律
+      doc_sub: 条　文
+      stamp: 法律
+      big: 明治35年
+      cast: []
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 拾ったお金を自分のものにすると？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #7'
+  youtube_title: '【結論：犯罪】拾ったお金のネコババは遺失物等横領罪 #shorts'
+  description: '道で拾ったお金や物を届けずに自分のものにすると、遺失物等横領罪（刑法254条）になることがあります。いわゆる「ネコババ」です。
+
+
+    ■ 罰
+
+    1年以下の拘禁刑、または10万円以下の罰金もしくは科料
+
+
+    ■ 正しくは
+
+    拾ったら交番や警察署へ。お店や駅などの中で拾ったら、その施設の人に渡せば大丈夫です。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 落とし物
+  - ネコババ
+  - 刑法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、道で拾ったお金を、届けずに自分のものにすると、犯罪です。
+    text: 結論、道で拾ったお金を、届けずに自分のものにすると、犯罪です。
+    art:
+      bg: street
+      big: 結論：犯罪
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man2
+        expr: happy
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: ネコババ
+    narration: 遺失物等横領罪、いわゆるネコババです。少ない金額でも、当てはまることがあります。
+    text: 遺失物等横領罪、いわゆるネコババです。少ない金額でも、当てはまることがあります。
+    art:
+      bg: street
+      cast:
+      - who: man2
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 罰は？
+    narration: 罰は、1年以下の拘禁刑、または10万円以下の罰金か、科料です。
+    text: 罰は、1年以下の拘禁刑、または10万円以下の罰金か、科料です。
+    art:
+      bg: home
+      shot: document
+      doc_title: 刑法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 1年以下の拘禁刑
+      cast: []
+  - label: 正しくは
+    narration: 拾ったら、交番に届けましょう。お店や駅の中なら、お店の人に渡せば大丈夫です。
+    text: 拾ったら、交番に届けましょう。お店や駅の中なら、お店の人に渡せば大丈夫です。
+    art:
+      bg: street
+      cast:
+      - who: man2
+        expr: happy
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 交番へ
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 借りたお金は5年で時効？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #8'
+  youtube_title: '【結論：5年】借金の時効は5年、でも勝手には消えない #shorts'
+  description: '2020年4月の民法改正で、お金を返してもらう権利は、返してもらえると知った時から5年で時効になるのが基本になりました。
+
+
+    ■ 注意
+
+    ・時効は自動では成立しません。相手に「時効です」と伝える「時効の援用」が必要です
+
+    ・途中で一部でも返したり、借りていることを認めたりすると、時効はリセットされます（時効の更新）
+
+
+    借金に困ったら、法テラスなどに相談できます。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 借金
+  - 時効
+  - 民法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、借りたお金は、5年で時効になることがあります。
+    text: 結論、借りたお金は、5年で時効になることがあります。
+    art:
+      bg: home
+      big: 結論：5年
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man
+        expr: worried
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 民法改正
+    narration: 2020年の民法改正で、お金を返してもらえると知った時から、5年たつと時効になるのが基本になりました。
+    text: 2020年の民法改正で、お金を返してもらえると知った時から、5年たつと時効になるのが基本になりました。
+    art:
+      bg: home
+      cast:
+      - who: woman
+        expr: neutral
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: でも注意
+    narration: ただし、自動で消えるわけではありません。時効です、と相手に伝える、時効の援用が必要です。
+    text: ただし、自動で消えるわけではありません。時効です、と相手に伝える、時効の援用が必要です。
+    art:
+      bg: home
+      cast:
+      - who: man
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 時効の援用
+  - label: リセット
+    narration: それに、途中で少しでも返したり、借りていると認めたりすると、時効はリセットされます。
+    text: それに、途中で少しでも返したり、借りていると認めたりすると、時効はリセットされます。
+    art:
+      bg: home
+      shot: document
+      doc_title: 民　法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 時効の更新
+      cast: []
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 18歳の契約は取り消せる？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #9'
+  youtube_title: '【結論：取り消せない】18歳は親の同意なしの契約を取り消せない #shorts'
+  description: '2022年4月から、成年年齢が20歳から18歳に下がりました。
+
+    未成年が親の同意なしにした契約は、原則として取り消せますが、18歳・19歳は大人なので、この取り消しができません。
+
+
+    ■ 気をつけたいこと
+
+    高額なローン、もうけ話の勧誘、エステや情報商材の契約など。
+
+    困ったら消費者ホットライン188へ。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 成年年齢
+  - 18歳
+  - 契約
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、18歳が、親の同意なしでした契約は、取り消せません。
+    text: 結論、18歳が、親の同意なしでした契約は、取り消せません。
+    art:
+      bg: home
+      big: 結論：取り消せない
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: child
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: mother
+        expr: worried
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 成年年齢
+    narration: 2022年4月から、大人になる年齢が、20歳から18歳に下がりました。
+    text: 2022年4月から、大人になる年齢が、20歳から18歳に下がりました。
+    art:
+      bg: home
+      cast:
+      - who: mother
+        expr: neutral
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 未成年なら
+    narration: 未成年が、親の同意なしに契約した場合は、あとから取り消せます。でも18歳からは大人なので、これができません。
+    text: 未成年が、親の同意なしに契約した場合は、あとから取り消せます。でも18歳からは大人なので、これができません。
+    art:
+      bg: home
+      shot: document
+      doc_title: 民　法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 取り消せる
+      cast: []
+  - label: 気をつけて
+    narration: 高い商品のローンや、もうけ話の勧誘には、特に気をつけましょう。困ったら、消費者ホットライン188に相談できます。
+    text: 高い商品のローンや、もうけ話の勧誘には、特に気をつけましょう。困ったら、消費者ホットライン188に相談できます。
+    art:
+      bg: net
+      cast:
+      - who: child
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: '188'
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 自転車の傘差し運転は反則金？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #10'
+  youtube_title: '【結論：5000円】自転車の傘差し運転は反則金5000円 #shorts'
+  description: '2026年4月から、16歳以上の自転車の交通違反にも青切符（交通反則通告制度）が使われるようになりました。
+
+
+    ■ 反則金の例
+
+    ・傘差し運転：5000円
+
+    ・ながらスマホ：1万2000円
+
+    ・信号無視：6000円
+
+
+    反則金を期限内に払えば、裁判にならず前科もつきません。
+
+    ※傘差し運転の禁止は、各都道府県の公安委員会規則で決められています。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 自転車
+  - 青切符
+  - 反則金
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、自転車の傘差し運転は、反則金5000円です。
+    text: 結論、自転車の傘差し運転は、反則金5000円です。
+    art:
+      bg: street
+      big: 結論：5000円
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: worried
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 2026年4月から
+    narration: 2026年4月から、16歳以上の自転車の交通違反にも、青切符が使われるようになりました。
+    text: 2026年4月から、16歳以上の自転車の交通違反にも、青切符が使われるようになりました。
+    art:
+      bg: street
+      cast:
+      - who: man
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 青切符とは
+    narration: 青切符は、反則金を払えば、裁判にならず、前科もつかない仕組みです。
+    text: 青切符は、反則金を払えば、裁判にならず、前科もつかない仕組みです。
+    art:
+      bg: home
+      shot: document
+      doc_title: 道路交通法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 青切符
+      cast: []
+  - label: ほかの違反
+    narration: ほかにも、ながらスマホは1万2000円、信号無視は6000円です。
+    text: ほかにも、ながらスマホは1万2000円、信号無視は6000円です。
+    art:
+      bg: street
+      cast:
+      - who: woman
+        expr: shock
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 1万2000円
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった

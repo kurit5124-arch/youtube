@@ -33,7 +33,7 @@ def plan_story(st: dict, date: dt.date) -> VideoPlan:
         if sc.get("choices"):
             narr = _s(sc["narration"])
             if not end_cta:  # 投票で終わる。最後の一言で最初の問いに戻る（ループ）
-                narr += CATCHPHRASE
+                narr += st.get("catchphrase", CATCHPHRASE)
             scenes.append(Scene(kind="case", label=sc.get("label", "あなたはどう思う？"), text=sc["text"],
                                 choices=[f"A {sc['choices'][0]}", f"B {sc['choices'][1]}"],
                                 narration=narr))

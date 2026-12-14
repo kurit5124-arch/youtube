@@ -605,8 +605,8 @@ class SceneAnimator:
         pd = ImageDraw.Draw(paper)
         pd.rectangle([14, 16, pw + 18, ph + 20], fill=(0, 0, 0, 90))
         pd.rectangle([0, 0, pw, ph], fill=(252, 248, 236), outline=INK, width=4)
-        pd.text((pw / 2, 90), "判　決", font=self.f(84), fill=INK, anchor="mm")
-        pd.text((80, 200), "主　文", font=self.f(46), fill=INK, anchor="lm")
+        pd.text((pw / 2, 90), self.art.get("doc_title", "判　決"), font=self.f(84 if len(self.art.get("doc_title", "判　決")) <= 6 else 60), fill=INK, anchor="mm")
+        pd.text((80, 200), self.art.get("doc_sub", "主　文"), font=self.f(46), fill=INK, anchor="lm")
         for k, ln in enumerate((0.82, 0.7, 0.86)):
             pd.rectangle([80, 520 + k * 60, 80 + (pw - 160) * ln, 540 + k * 60], fill=(200, 196, 186))
         key = self.art.get("big") or self.s.label
@@ -629,7 +629,7 @@ class SceneAnimator:
             st = Image.new("RGBA", (260, 260), (0, 0, 0, 0))
             sd = ImageDraw.Draw(st)
             sd.ellipse([10, 10, 250, 250], outline=(210, 30, 30), width=14)
-            sd.text((130, 130), "判決", font=self.f(84), fill=(210, 30, 30), anchor="mm")
+            sd.text((130, 130), self.art.get("stamp", "判決"), font=self.f(84), fill=(210, 30, 30), anchor="mm")
             _paste_scaled(img, st, W / 2 + 270, 1560, 2.0 - 1.0 * _ease_out(s_), angle=-14)
         return img
 
@@ -797,7 +797,7 @@ class SceneAnimator:
         if self.idx > 0:
             ev.append(("whoosh", 0.0))
         if self.art.get("big"):
-            court = self.art.get("bg") == "courtroom" and self.mascot_on
+            court = (self.art.get("bg") == "courtroom" or self.art.get("shot") == "document") and self.mascot_on
             ev.append(("gavel" if court else "impact", 0.0 if self.idx == 0 else 0.25))
         if self.art.get("cta_mini"):
             ev.append(("pop", self._word_time("登録", 0.75)))
