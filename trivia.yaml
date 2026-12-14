@@ -1041,3 +1041,1425 @@
     choices:
     - 知ってた
     - 知らなかった
+- title: 結婚できる年齢は何歳？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #11'
+  youtube_title: '【結論：男女とも18歳】結婚できる年齢が変わっていた #shorts'
+  description: '2022年4月から、結婚できる年齢は男女とも18歳になりました（民法731条）。
+
+    それまでは、男性18歳・女性16歳で、未成年の結婚には親の同意が必要でした。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 結婚
+  - 民法
+  - 18歳
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、結婚できる年齢は、男女とも18歳です。
+    text: 結論、結婚できる年齢は、男女とも18歳です。
+    art:
+      bg: home
+      big: 結論：男女とも18歳
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: happy
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 昔は
+    narration: 2022年3月までは、男性は18歳、女性は16歳から結婚できました。
+    text: 2022年3月までは、男性は18歳、女性は16歳から結婚できました。
+    art:
+      bg: home
+      cast:
+      - who: woman
+        expr: shock
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 女性は16歳
+  - label: 今は
+    narration: 2022年4月からは、男女とも18歳。大人になる年齢と同じになり、親の同意もいらなくなりました。
+    text: 2022年4月からは、男女とも18歳。大人になる年齢と同じになり、親の同意もいらなくなりました。
+    art:
+      bg: home
+      shot: document
+      doc_title: 民　法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 男女とも18歳
+      cast: []
+  - label: 理由
+    narration: 男女で差をつける理由はない、という考えから、そろえられました。
+    text: 男女で差をつける理由はない、という考えから、そろえられました。
+    art:
+      bg: net
+      cast:
+      - who: man2
+        expr: neutral
+        x: 0.3
+        y: 1840
+        scale: 0.9
+      - who: woman
+        expr: happy
+        x: 0.72
+        y: 1840
+        scale: 0.9
+        flip: true
+      speaker: 0
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 18歳になったらお酒は飲める？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #12'
+  youtube_title: '【結論：20歳から】大人は18歳でもお酒は20歳から #shorts'
+  description: '2022年4月から、成年年齢は18歳になりました。
+
+    でも、お酒とたばこは今も20歳から。競馬・競輪などの公営ギャンブルも20歳からです。
+
+    お酒やたばこは、健康への影響などを考えて、20歳のままにされました。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - お酒
+  - たばこ
+  - 成年年齢
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、18歳で大人になっても、お酒は20歳からです。
+    text: 結論、18歳で大人になっても、お酒は20歳からです。
+    art:
+      bg: home
+      big: 結論：20歳から
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man2
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: worried
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 大人は18歳
+    narration: 2022年4月から、大人になる年齢は18歳になりました。
+    text: 2022年4月から、大人になる年齢は18歳になりました。
+    art:
+      bg: home
+      cast:
+      - who: man2
+        expr: happy
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: でも
+    narration: でも、お酒とたばこは、今も20歳から。法律の名前も、二十歳未満ノ者ノ飲酒ノ禁止ニ関スル法律に変わりました。
+    text: でも、お酒とたばこは、今も20歳から。法律の名前も、二十歳未満ノ者ノ飲酒ノ禁止ニ関スル法律に変わりました。
+    art:
+      bg: home
+      shot: document
+      doc_title: 飲酒の禁止に関する法律
+      doc_sub: 条　文
+      stamp: 法律
+      big: 20歳から
+      cast: []
+  - label: ほかにも
+    narration: 競馬や競輪などの公営ギャンブルも、20歳からです。
+    text: 競馬や競輪などの公営ギャンブルも、20歳からです。
+    art:
+      bg: street
+      cast:
+      - who: woman
+        expr: shock
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: ギャンブルも
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: アルバイトでも有給休暇はもらえる？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #13'
+  youtube_title: '【結論：もらえる】バイト・パートでも有給休暇がある #shorts'
+  description: 'アルバイトやパートでも、条件を満たせば有給休暇がもらえます（労働基準法39条）。
+
+
+    ■ 条件
+
+    ・6か月続けて働いている
+
+    ・決められた日の8割以上出勤している
+
+
+    ■ 日数（最初の年）
+
+    週5日以上：10日、週4日：7日、週3日：5日、週2日：3日、週1日：1日
+
+    ※週30時間以上なら週の日数に関係なく10日
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 有給休暇
+  - アルバイト
+  - 労働基準法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、アルバイトやパートでも、有給休暇はもらえます。
+    text: 結論、アルバイトやパートでも、有給休暇はもらえます。
+    art:
+      bg: home
+      big: 結論：もらえる
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man2
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: happy
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 条件
+    narration: 6か月続けて働いて、決められた日の8割以上出勤していれば、有給休暇がもらえます。
+    text: 6か月続けて働いて、決められた日の8割以上出勤していれば、有給休暇がもらえます。
+    art:
+      bg: home
+      cast:
+      - who: woman
+        expr: neutral
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 何日？
+    narration: 週5日働くなら10日。週3日でも5日、週1日でも1日もらえます。
+    text: 週5日働くなら10日。週3日でも5日、週1日でも1日もらえます。
+    art:
+      bg: home
+      shot: document
+      doc_title: 労働基準法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 週5日なら10日
+      cast: []
+  - label: 知らないと損
+    narration: お店に、有給はない、と言われても、法律で決まった権利です。
+    text: お店に、有給はない、と言われても、法律で決まった権利です。
+    art:
+      bg: net
+      cast:
+      - who: man2
+        expr: angry
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 法律の権利
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 残業代は何倍？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #14'
+  youtube_title: '【結論：1.25倍以上】残業代・深夜手当のルール #shorts'
+  description: '1日8時間・週40時間を超えて働いたら、残業代は通常の1.25倍以上（労働基準法37条）。
+
+
+    ■ もっと増えるとき
+
+    ・夜10時〜朝5時の深夜：さらに0.25倍以上
+
+    ・法定休日の労働：1.35倍以上
+
+    ・1か月60時間を超える残業：1.5倍以上（2023年4月から中小企業も）
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 残業代
+  - 深夜手当
+  - 労働基準法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、残業代は、普段の給料の1.25倍以上です。
+    text: 結論、残業代は、普段の給料の1.25倍以上です。
+    art:
+      bg: home
+      big: 結論：1.25倍以上
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: worried
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 残業とは
+    narration: 1日8時間、または週40時間を超えて働いた分が、残業です。
+    text: 1日8時間、または週40時間を超えて働いた分が、残業です。
+    art:
+      bg: home
+      cast:
+      - who: man
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 深夜は
+    narration: 夜10時から朝5時までは、さらに0.25倍が上乗せ。深夜の残業なら1.5倍以上です。
+    text: 夜10時から朝5時までは、さらに0.25倍が上乗せ。深夜の残業なら1.5倍以上です。
+    art:
+      bg: home
+      shot: document
+      doc_title: 労働基準法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 深夜は1.5倍
+      cast: []
+  - label: 月60時間超
+    narration: 1か月に60時間を超える残業は、1.5倍以上。2023年からは中小企業も同じです。
+    text: 1か月に60時間を超える残業は、1.5倍以上。2023年からは中小企業も同じです。
+    art:
+      bg: net
+      cast:
+      - who: woman
+        expr: shock
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 1.5倍
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: バイトは何日前に言えば辞められる？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #15'
+  youtube_title: '【結論：2週間前】バイトは2週間前に言えば辞められる #shorts'
+  description: '期間の決まっていない雇用契約なら、辞めると伝えてから2週間たてば、契約は終わります（民法627条）。
+
+
+    ■ 注意
+
+    ・「3月末まで」など期間が決まった契約は、原則として途中では辞められません（やむを得ない理由があれば別）
+
+    ・就業規則に「1か月前」とあっても、法律では2週間とされています
+
+    円満に辞めるためにも、早めに伝えるのがおすすめです。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - アルバイト
+  - 退職
+  - 民法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、バイトは、2週間前に伝えれば辞められます。
+    text: 結論、バイトは、2週間前に伝えれば辞められます。
+    art:
+      bg: home
+      big: 結論：2週間前
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man2
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: happy
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 民法
+    narration: 期間の決まっていない契約なら、辞めると伝えて2週間たてば、契約は終わります。
+    text: 期間の決まっていない契約なら、辞めると伝えて2週間たてば、契約は終わります。
+    art:
+      bg: home
+      cast:
+      - who: man2
+        expr: neutral
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 店のルールより
+    narration: お店のルールに1か月前と書いてあっても、法律では2週間とされています。
+    text: お店のルールに1か月前と書いてあっても、法律では2週間とされています。
+    art:
+      bg: home
+      shot: document
+      doc_title: 民　法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 2週間
+      cast: []
+  - label: ただし
+    narration: ただし、3月末まで、のように期間が決まった契約は、原則、途中では辞められません。
+    text: ただし、3月末まで、のように期間が決まった契約は、原則、途中では辞められません。
+    art:
+      bg: home
+      cast:
+      - who: woman
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 期間がある契約は別
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 隣の家の木の枝、自分で切れる？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #16'
+  youtube_title: '【結論：切れる場合も】越境した枝のルールが変わった #shorts'
+  description: '2023年4月の民法改正で、隣の木の枝が境界を越えてきたとき、次の場合は自分で切れるようになりました（民法233条）。
+
+    ・切るように頼んだのに、相当の期間（2週間ほど）たっても切ってくれない
+
+    ・持ち主が分からない、どこにいるか分からない
+
+    ・急いで切る必要がある
+
+
+    根っこは、前から自分で切ることができます。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 越境
+  - 枝
+  - 民法改正
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、隣の家の木の枝、自分で切れる場合があります。
+    text: 結論、隣の家の木の枝、自分で切れる場合があります。
+    art:
+      bg: street
+      big: 結論：切れる場合も
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: elder_woman
+        expr: worried
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 昔は
+    narration: 前は、枝が伸びてきても、自分では切れず、持ち主に切ってもらうしかありませんでした。
+    text: 前は、枝が伸びてきても、自分では切れず、持ち主に切ってもらうしかありませんでした。
+    art:
+      bg: street
+      cast:
+      - who: man
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 2023年から
+    narration: 2023年4月からは、頼んでも2週間ほど切ってくれないときなどは、自分で切れます。
+    text: 2023年4月からは、頼んでも2週間ほど切ってくれないときなどは、自分で切れます。
+    art:
+      bg: home
+      shot: document
+      doc_title: 民　法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 自分で切れる
+      cast: []
+  - label: 根っこは
+    narration: ちなみに、根っこは、前から自分で切ることができます。
+    text: ちなみに、根っこは、前から自分で切ることができます。
+    art:
+      bg: home
+      cast:
+      - who: elder_woman
+        expr: neutral
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 根っこはOK
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 遺言書はパソコンで書いてもいい？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #17'
+  youtube_title: '【結論：ダメ】手書きの遺言はパソコンNG、でも目録はOK #shorts'
+  description: '自分で書く遺言書（自筆証書遺言）は、本文・日付・名前を全部手書きし、はんこを押す必要があります（民法968条）。パソコンで書いた本文は無効です。
+
+
+    ■ 2019年から
+
+    財産の一覧（財産目録）は、パソコンで作ったものや通帳のコピーでもOKになりました（各ページに署名とはんこが必要）。
+
+
+    ■ 2020年から
+
+    法務局で遺言書を預かってもらえる制度が始まりました。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 遺言書
+  - 相続
+  - 民法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、自分で書く遺言書の本文は、パソコンで書くと無効です。
+    text: 結論、自分で書く遺言書の本文は、パソコンで書くと無効です。
+    art:
+      bg: home
+      big: 結論：ダメ
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: elder_man
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 手書きで
+    narration: 本文、日付、名前を全部手書きして、はんこを押す必要があります。
+    text: 本文、日付、名前を全部手書きして、はんこを押す必要があります。
+    art:
+      bg: home
+      cast:
+      - who: elder_man
+        expr: serious
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: でも
+    narration: ただ2019年から、財産の一覧だけは、パソコンで作ってもよくなりました。
+    text: ただ2019年から、財産の一覧だけは、パソコンで作ってもよくなりました。
+    art:
+      bg: home
+      shot: document
+      doc_title: 民　法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 目録はOK
+      cast: []
+  - label: 預けられる
+    narration: 2020年からは、法務局で遺言書を預かってもらうこともできます。
+    text: 2020年からは、法務局で遺言書を預かってもらうこともできます。
+    art:
+      bg: home
+      cast:
+      - who: woman
+        expr: happy
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 法務局
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: お釣りが多いのに黙っていたら？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #18'
+  youtube_title: '【結論：犯罪の可能性】多すぎるお釣りを黙って受け取ると #shorts'
+  description: 'お釣りが多いとその場で気づいたのに、黙って受け取ると、詐欺罪になる可能性があります。
+
+    家に帰ってから気づいて、そのまま返さない場合は、遺失物等横領罪になる可能性があります。
+
+    気づいたら、お店に返しましょう。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - お釣り
+  - 詐欺罪
+  - 刑法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、多すぎるお釣りを、気づいて黙って受け取ると、犯罪になる可能性があります。
+    text: 結論、多すぎるお釣りを、気づいて黙って受け取ると、犯罪になる可能性があります。
+    art:
+      bg: street
+      big: 結論：犯罪の可能性
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man2
+        expr: happy
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: その場で気づいたら
+    narration: その場で気づいたのに、黙って受け取ると、詐欺罪になる可能性があります。
+    text: その場で気づいたのに、黙って受け取ると、詐欺罪になる可能性があります。
+    art:
+      bg: street
+      cast:
+      - who: man2
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 詐欺罪
+  - label: あとで気づいたら
+    narration: 家に帰ってから気づいて、そのまま返さないと、遺失物等横領罪になる可能性があります。
+    text: 家に帰ってから気づいて、そのまま返さないと、遺失物等横領罪になる可能性があります。
+    art:
+      bg: home
+      shot: document
+      doc_title: 刑　法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 遺失物等横領罪
+      cast: []
+  - label: 正しくは
+    narration: 気づいたら、お店に返しましょう。お店の人も、きっと助かります。
+    text: 気づいたら、お店に返しましょう。お店の人も、きっと助かります。
+    art:
+      bg: street
+      cast:
+      - who: man2
+        expr: happy
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 宝くじの当たりには期限がある？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #19'
+  youtube_title: '【結論：1年】宝くじの当せん金は1年で受け取れなくなる #shorts'
+  description: '宝くじの当せん金は、支払い開始日から1年たつと受け取れなくなります。
+
+    毎年、受け取られないままの当せん金が、何十億円もあると言われています。
+
+    買った宝くじは、必ず当せん番号を確かめましょう。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 宝くじ
+  - 時効
+  - 当せん金
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、宝くじの当たりは、1年で受け取れなくなります。
+    text: 結論、宝くじの当たりは、1年で受け取れなくなります。
+    art:
+      bg: home
+      big: 結論：1年
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 期限
+    narration: 当せん金は、支払いが始まった日から、1年たつと受け取れません。
+    text: 当せん金は、支払いが始まった日から、1年たつと受け取れません。
+    art:
+      bg: home
+      cast:
+      - who: man
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 受け取られないお金
+    narration: 受け取られないままの当せん金は、毎年何十億円もあると言われています。
+    text: 受け取られないままの当せん金は、毎年何十億円もあると言われています。
+    art:
+      bg: home
+      shot: document
+      doc_title: 当せん金付証票法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 1年
+      cast: []
+  - label: 確かめよう
+    narration: 買った宝くじは、引き出しに入れたままにせず、必ず確かめましょう。
+    text: 買った宝くじは、引き出しに入れたままにせず、必ず確かめましょう。
+    art:
+      bg: home
+      cast:
+      - who: woman
+        expr: happy
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 必ず確認
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 口約束でも契約は成立する？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #20'
+  youtube_title: '【結論：成立する】契約書がなくても口約束で契約できる #shorts'
+  description: '契約は、原則として口約束でも成立します（民法522条2項）。契約書は、言った言わないを防ぐための証拠です。
+
+
+    ■ 例外
+
+    保証人になる契約など、書面が必要な契約もあります（民法446条2項）。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 契約
+  - 口約束
+  - 民法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、契約は、口約束でも成立します。
+    text: 結論、契約は、口約束でも成立します。
+    art:
+      bg: home
+      big: 結論：成立する
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: worried
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 民法
+    narration: 民法では、契約に書面はいらない、と決められています。
+    text: 民法では、契約に書面はいらない、と決められています。
+    art:
+      bg: home
+      cast:
+      - who: woman
+        expr: neutral
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 契約書は
+    narration: 契約書は、言った言わないのトラブルを防ぐための、証拠なんです。
+    text: 契約書は、言った言わないのトラブルを防ぐための、証拠なんです。
+    art:
+      bg: home
+      shot: document
+      doc_title: 民　法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 口約束でもOK
+      cast: []
+  - label: 例外
+    narration: ただし、保証人になる契約などは、書面がないと成立しません。
+    text: ただし、保証人になる契約などは、書面がないと成立しません。
+    art:
+      bg: net
+      cast:
+      - who: man
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 保証人は書面
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 借金も相続される？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #21'
+  youtube_title: '【結論：される】借金も相続、放棄は3か月以内 #shorts'
+  description: '相続では、預金や家だけでなく、借金も引き継ぎます。
+
+    借金の方が多いときは「相続放棄」ができますが、相続が始まったことを知った時から3か月以内に、家庭裁判所で手続きする必要があります（民法915条）。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 相続
+  - 借金
+  - 相続放棄
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、親の借金も、相続されます。
+    text: 結論、親の借金も、相続されます。
+    art:
+      bg: home
+      big: 結論：される
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man2
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 相続とは
+    narration: 相続では、預金や家だけでなく、借金も引き継ぎます。
+    text: 相続では、預金や家だけでなく、借金も引き継ぎます。
+    art:
+      bg: home
+      cast:
+      - who: woman
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 相続放棄
+    narration: 借金の方が多いときは、相続放棄ができます。ただし3か月以内に、家庭裁判所での手続きが必要です。
+    text: 借金の方が多いときは、相続放棄ができます。ただし3か月以内に、家庭裁判所での手続きが必要です。
+    art:
+      bg: home
+      shot: document
+      doc_title: 民　法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 3か月以内
+      cast: []
+  - label: 注意
+    narration: 3か月を過ぎると、原則として借金も引き継いだことになります。
+    text: 3か月を過ぎると、原則として借金も引き継いだことになります。
+    art:
+      bg: home
+      cast:
+      - who: man2
+        expr: shock
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 3か月
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: ペットは法律では「物」？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #22'
+  youtube_title: '【結論：物】ペットを傷つけると器物損壊罪 #shorts'
+  description: '法律では、ペットは「物」として扱われます。そのため、他人のペットを傷つけると、器物損壊罪になることがあります（刑法261条）。
+
+
+    ■ 罰
+
+    3年以下の拘禁刑、または30万円以下の罰金もしくは科料
+
+
+    さらに動物愛護法では、犬や猫などをむやみに殺したり傷つけたりすると、5年以下の拘禁刑または500万円以下の罰金です。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - ペット
+  - 器物損壊
+  - 動物愛護法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、法律では、ペットは物として扱われます。
+    text: 結論、法律では、ペットは物として扱われます。
+    art:
+      bg: home
+      big: 結論：物
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: woman
+        expr: sad
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: man
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 器物損壊罪
+    narration: だから、他人のペットを傷つけると、器物損壊罪になることがあります。
+    text: だから、他人のペットを傷つけると、器物損壊罪になることがあります。
+    art:
+      bg: street
+      cast:
+      - who: woman
+        expr: sad
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 罰は？
+    narration: 罰は、3年以下の拘禁刑、または30万円以下の罰金か、科料です。
+    text: 罰は、3年以下の拘禁刑、または30万円以下の罰金か、科料です。
+    art:
+      bg: home
+      shot: document
+      doc_title: 刑　法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 器物損壊罪
+      cast: []
+  - label: 動物愛護法
+    narration: さらに動物愛護法では、犬や猫を傷つけると、5年以下の拘禁刑、または500万円以下の罰金です。
+    text: さらに動物愛護法では、犬や猫を傷つけると、5年以下の拘禁刑、または500万円以下の罰金です。
+    art:
+      bg: home
+      cast:
+      - who: man
+        expr: angry
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 500万円以下
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 17歳がSNSで「投票して」は違反？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #23'
+  youtube_title: '【結論：違反】18歳未満は選挙運動ができない #shorts'
+  description: '18歳未満の人は、選挙運動をすることが禁止されています（公職選挙法137条の2）。
+
+    SNSで特定の候補者への投票を呼びかける投稿や、その投稿を広める（リポストする）ことも、選挙運動にあたる可能性があります。
+
+    選挙について調べたり、意見を考えたりすることは自由です。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 選挙
+  - SNS
+  - 公職選挙法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、18歳未満の人が、SNSで投票を呼びかけるのは違反です。
+    text: 結論、18歳未満の人が、SNSで投票を呼びかけるのは違反です。
+    art:
+      bg: net
+      big: 結論：違反
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: child
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: worried
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 公職選挙法
+    narration: 18歳未満の人は、選挙運動をすることが禁止されています。
+    text: 18歳未満の人は、選挙運動をすることが禁止されています。
+    art:
+      bg: net
+      cast:
+      - who: child
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: SNSも
+    narration: 特定の候補者への投票を呼びかける投稿や、それを広めることも、選挙運動にあたる可能性があります。
+    text: 特定の候補者への投票を呼びかける投稿や、それを広めることも、選挙運動にあたる可能性があります。
+    art:
+      bg: home
+      shot: document
+      doc_title: 公職選挙法
+      doc_sub: 条　文
+      stamp: 法律
+      big: SNSもダメ
+      cast: []
+  - label: でも
+    narration: 選挙について調べたり、自分の意見を考えたりするのは自由です。
+    text: 選挙について調べたり、自分の意見を考えたりするのは自由です。
+    art:
+      bg: school
+      cast:
+      - who: child
+        expr: happy
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 調べるのは自由
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: お店のコンセントで勝手に充電すると？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #24'
+  youtube_title: '【結論：窃盗の可能性】電気も盗めば窃盗罪 #shorts'
+  description: '刑法では、電気は「財物」とみなされます（刑法245条）。そのため、お店などのコンセントを無断で使うと、窃盗罪になる可能性があります。
+
+
+    ■ 窃盗罪の罰
+
+    10年以下の拘禁刑、または50万円以下の罰金
+
+
+    使っていいと書かれた場所や、お店の人の許可があれば大丈夫です。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 電気
+  - 窃盗
+  - 刑法
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、お店のコンセントで、勝手に充電すると、窃盗罪になる可能性があります。
+    text: 結論、お店のコンセントで、勝手に充電すると、窃盗罪になる可能性があります。
+    art:
+      bg: street
+      big: 結論：窃盗の可能性
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man2
+        expr: happy
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 電気も
+    narration: 刑法では、電気も、盗めば窃盗になると決められています。
+    text: 刑法では、電気も、盗めば窃盗になると決められています。
+    art:
+      bg: street
+      cast:
+      - who: man2
+        expr: shock
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 罰は？
+    narration: 窃盗罪の罰は、10年以下の拘禁刑、または50万円以下の罰金です。
+    text: 窃盗罪の罰は、10年以下の拘禁刑、または50万円以下の罰金です。
+    art:
+      bg: home
+      shot: document
+      doc_title: 刑　法
+      doc_sub: 条　文
+      stamp: 法律
+      big: 電気も財物
+      cast: []
+  - label: 正しくは
+    narration: 充電していい、と書いてある場所か、お店の人の許可があれば大丈夫です。
+    text: 充電していい、と書いてある場所か、お店の人の許可があれば大丈夫です。
+    art:
+      bg: home
+      cast:
+      - who: woman
+        expr: happy
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 許可をもらう
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
+- title: 家賃を滞納したら勝手に追い出される？
+  header: 知らないと損する法律
+  subheader: '法律雑学 #25'
+  youtube_title: '【結論：できない】大家さんでも勝手に鍵を替えるのは違法 #shorts'
+  description: '家賃を滞納していても、大家さんが勝手に鍵を替えたり、荷物を運び出したりすることはできません。法律の手続きを使わずに自分で取り立てる「自力救済」は、禁止されているからです。
+
+    大家さんが追い出すには、裁判などの手続きが必要です。
+
+    もちろん、家賃は払う義務があります。困ったら早めに相談しましょう。
+
+
+    ※一般的な法律の知識をまとめたもので、個別の事情によって結論が変わることがあります。困ったときは弁護士や公的な相談窓口に相談してください。
+
+
+    #法律雑学 #知らないと損 #法律 #雑学 #shorts
+
+    '
+  tags:
+  - 法律雑学
+  - 知らないと損
+  - 法律
+  - 雑学
+  - 家賃
+  - 賃貸
+  - 自力救済
+  - shorts
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 27
+  catchphrase: 知らなかった人は、友達にも教えてあげてね！
+  scenes:
+  - label: 法律雑学
+    narration: 結論、家賃を滞納していても、大家さんが勝手に追い出すことはできません。
+    text: 結論、家賃を滞納していても、大家さんが勝手に追い出すことはできません。
+    art:
+      bg: home
+      big: 結論：できない
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+      - who: elder_man
+        expr: angry
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+  - label: 自力救済
+    narration: 法律の手続きを使わず、自分で取り立てる自力救済は、禁止されています。
+    text: 法律の手続きを使わず、自分で取り立てる自力救済は、禁止されています。
+    art:
+      bg: home
+      cast:
+      - who: elder_man
+        expr: angry
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+  - label: 勝手に鍵を替えると
+    narration: 勝手に鍵を替えたり、荷物を運び出したりすると、大家さんが責任を問われることがあります。
+    text: 勝手に鍵を替えたり、荷物を運び出したりすると、大家さんが責任を問われることがあります。
+    art:
+      bg: home
+      shot: document
+      doc_title: 判　例
+      doc_sub: 条　文
+      stamp: 法律
+      big: 自力救済の禁止
+      cast: []
+  - label: でも
+    narration: もちろん、家賃は払う義務があります。困ったら、早めに相談しましょう。
+    text: もちろん、家賃は払う義務があります。困ったら、早めに相談しましょう。
+    art:
+      bg: home
+      cast:
+      - who: man
+        expr: worried
+        x: 0.5
+        y: 1840
+        scale: 0.9
+      speaker: 0
+      big: 払う義務はある
+  - label: 知ってた？
+    narration: この法律、知ってましたか？Aなら知ってた、Bなら知らなかった。
+    text: この法律、知ってましたか？
+    choices:
+    - 知ってた
+    - 知らなかった
