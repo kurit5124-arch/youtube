@@ -1,17 +1,16 @@
 # ===== 「ソラの宇宙ヤバ図鑑」チャンネルの設定 =====
-# 伸びている宇宙・科学系ショート（962チャンネル）の分析をもとに設計（README 参照）
-style: space                 # shorts/space.py で作る
+# 一番伸びている雑学ショートの型（黒背景＋本物の映像＋上にツッコミ文＋下に字幕）で作る。README 参照。
+style: footage               # shorts/footage.py で作る（台本は stories.yaml、映像は assets/footage.yaml）
 channel_name: ソラの宇宙ヤバ図鑑
 hashtag: "#ソラの宇宙"        # タイトルにはこのハッシュタグ1つだけ
 timezone: Asia/Tokyo
-max_seconds: 95
-scene_gap: 0.15
-robot_voice: true            # ソラの声を少しロボットっぽくする
-bgm_dir: assets/bgm_space    # scripts/make_bgm.py space で作った宇宙っぽい曲
-bgm_volume: 0.13
+max_seconds: 70
+bgm_dir: assets/bgm_space
+bgm_volume: 0.10
 voice:
   name: ja-JP-NanamiNeural
-  rate: "+15%"
+  rate: "+12%"
+  pitch: "+0Hz"
 upload:
   privacy: public
   category_id: 28            # 28 = 科学と技術

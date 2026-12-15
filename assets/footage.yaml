@@ -1,0 +1,50 @@
+# NASA の実写・公式映像から「文字や人が映っていない部分」だけを切り出した一覧。
+# url の動画の start 秒から dur 秒を使う（動画を作るときに必要な部分だけ取りに行く）。
+# NASA の映像は基本的に自由に使える（NASA が宣伝しているように見せるのはダメ）。説明欄に出典を書く。
+# 一覧: https://images.nasa.gov
+sources:
+  sun0: GSFC_20160426_SDO_m12224_SolarFlare_4K
+  sun7: GSFC_20110421_SDO_m10748_Year1
+  jup3: GSFC_20180313_Jupiter_m12878_GreatRedSpot
+  launch0: Ultimate Saturn V Launch w Enhanced Sound
+  sat3: GSFC_20121025_Saturn_m11038_Storm
+  sat1: GSFC_20170912_Cassini_m12709_CIRS_Short
+  iss1: GSFC_20180105_GOLD_m12817_Airglow_Milkyway
+  iss2: GSFC_20180124_m12825_ISS_Airglow
+  earth0: GSFC_20150420_Orbit_m11858_2014
+  mars5: "JPL-20210222-M2020f-0002-NASA’S Perseverance Rover’s First 360 View of Mars"
+  mars7: JPL-20201221-M2020f-0001-Perseverance Arrives at Mars - UHD Master
+  bh5: JPL-20250409-NUSTARf-0001-Hunting_Hidden_Black_Holes_2160cc
+  gal0: GSFC_20080520_HST_m10223_COS
+
+clips:            # 名前: [元の動画, 開始秒, 長さ秒, (拡大率：端の小さい文字を切るとき)]
+  sun_disk:    [sun0, 10.5, 5]
+  sun_flare:   [sun0, 24, 13]
+  sun_flare2:  [sun0, 54, 8]
+  sun_loops:   [sun7, 21, 26]
+  sun_spots:   [sun7, 52, 6]
+  sun_red:     [sun7, 86, 12]
+  jup_globe:   [jup3, 21.5, 5.5]
+  jup_spot:    [jup3, 28.5, 3]
+  jup_grs:     [jup3, 34, 7.5]
+  jup_far:     [jup3, 47, 2.8]
+  launch_engines: [launch0, 62, 26]
+  launch_lift: [launch0, 100, 20]
+  launch_sky:  [launch0, 140, 28]
+  sat_rings:   [sat3, 5.8, 7]
+  sat_ring2:   [sat3, 122.5, 3.5]
+  sat_cloud:   [sat1, 365, 8]
+  sat_cassini: [sat1, 356, 8]
+  mars_entry:  [mars7, 8, 11]
+  mars_ground: [mars7, 19, 7]
+  mars_land:   [mars7, 27, 19]
+  mars_pano:   [mars5, 3, 23]
+  galaxy_core: [gal0, 0, 12]
+  galaxy_zoom: [gal0, 13, 17]
+  cosmic_web:  [gal0, 132, 55]
+  bh_disk:     [bh5, 64.5, 3.5, 1.25]
+  bh_lens:     [bh5, 78.5, 2.5, 1.12]
+  bh_m:        [bh5, 137, 3.5, 1.12]
+  earth_night: [earth0, 175.5, 7.5]
+  iss_night:   [iss2, 1, 20]
+  iss_milky:   [iss1, 3.5, 14]
