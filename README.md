@@ -141,6 +141,8 @@ python scripts/build_affiliate_site.py              # まとめページを site
   タイトルは「〜してはいけない、本当の理由」のように答えを書かずに止める。場面の切りかわりは「ドン」ではなくやわらかい「ポン」。
   例は `topics.yaml` 末尾の金魚（`model3d: goldfish` … `clean` 洗ってピカピカ / `sick` ぐったり / `bacteria` バクテリアが毒を食べる /
   `washed` 洗うとバクテリアが流される / `change` 3分の1だけ水替え / `happy` 元気にぷくぷく）
+- **映像の入手先**… まず Wikimedia Commons（CC ライセンス）。混んでいて取れないときは Mixkit（無料・商用OK・クレジット任意、API キー不要）を使う:
+  `python3 tools/mixkit.py search hippo` → `python3 tools/mixkit.py get 11006 11015 -o 作業フォルダ`。Pexels は新しい API キーの発行を止めているので使えない。
 - **英語版（`lang: en`）**… YouTube を一番見ている国はインド、2位がアメリカなので、同じネタを英語でも出せるようにした。
   声は英語（例: `en-US-AndrewNeural`）、字幕は2〜5語ずつ・スペースでだけ改行し、ツッコミとナレーションの字幕は混ぜない。説明欄は `description:` に英語で書く。
 - **視聴維持率モード（`loop: true`）**… 約59秒のキリン回の視聴維持率が29.6%だったので、離脱しやすい所をつぶす設定。

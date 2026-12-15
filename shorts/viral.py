@@ -539,8 +539,8 @@ def _clip_layer(plan: VideoPlan, scene, th, font_path: str) -> Image.Image:
         d.rounded_rectangle([28, CLIP_Y + 26, 28 + bw, CLIP_Y + 100], radius=37, fill=th["badge"],
                             outline=(255, 255, 255), width=5)
         d.text((28 + bw / 2, CLIP_Y + 63), scene.label, font=bf, fill=(255, 255, 255), anchor="mm")
-    credit = scene.credit or ((("Footage: Wikimedia Commons (credits in description)" if plan.lang == "en"
-                                else "映像: Wikimedia Commons（作者・ライセンスは説明欄）")) if scene.clips else "")
+    credit = scene.credit or ((("Footage credits and licenses in description" if plan.lang == "en"
+                                else "映像の出典・ライセンスは説明欄")) if scene.clips else "")
     if credit:
         cf = ImageFont.truetype(font_path, 22)
         d.text((W - 20, CLIP_Y + CLIP_H + 10), credit, font=cf, fill=(140, 140, 140), anchor="ra")
