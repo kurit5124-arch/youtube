@@ -49,3 +49,4 @@ class VideoPlan:
     headline: str = ""           # style: viral のとき画面上部に出しっぱなしにするタイトル（{ }で強調）
     model3d: str = ""            # 3Dモデルのアニメーションを入れる（model3d/<名前>.html。例: cat）
     model3d_full: bool = False   # True なら背景ごと3Dで画面いっぱいに描く（例: fox）
+    loop: bool = False           # 視聴維持率モード: 締めのあいさつなし・最後の一言が最初につながる・テンポ速め

@@ -30,7 +30,7 @@ USER_AGENT = os.environ.get(
 
 def _sentence(text: str) -> str:
     text = text.strip()
-    return text if text.endswith(("。", "！", "？", "!", "?")) else text + "。"
+    return text if text.endswith(("。", "！", "？", "!", "?", "、", "…")) else text + "。"  # 「、」終わり = 最初の一言につなげる（loop）
 
 
 def _shorten(text: str, limit: int) -> str:
@@ -301,12 +301,13 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
                             **({k: p.get(k, "") for k in ("top", "photo", "credit", "quip")} if isinstance(p, dict) else {}),
                             clips=list(p.get("clips") or []) if isinstance(p, dict) else [],
                             sfx=list(p.get("sfx") or []) if isinstance(p, dict) else []))
-    scenes.append(Scene(kind="outro", label=t.get("outro_label", "SEE YOU"),
-                        text=t.get("outro_text", "チャンネル登録\nしてね！"), emoji=t.get("outro_emoji", "🙌"),
-                        anim=t.get("outro_anim", "outro"),
-                        top=t.get("outro_top", ""), photo=t.get("outro_photo", ""), credit=t.get("outro_credit", ""),
-                        clips=list(t.get("outro_clips") or []), sfx=list(t.get("outro_sfx") or []),
-                        narration=t.get("outro", cfg.get("outro_narration", "明日もお楽しみに！チャンネル登録よろしくお願いします。"))))
+    if not t.get("loop"):  # loop: true のときは「チャンネル登録してね」で終わらない（そこで離脱されるため）
+        scenes.append(Scene(kind="outro", label=t.get("outro_label", "SEE YOU"),
+                            text=t.get("outro_text", "チャンネル登録\nしてね！"), emoji=t.get("outro_emoji", "🙌"),
+                            anim=t.get("outro_anim", "outro"),
+                            top=t.get("outro_top", ""), photo=t.get("outro_photo", ""), credit=t.get("outro_credit", ""),
+                            clips=list(t.get("outro_clips") or []), sfx=list(t.get("outro_sfx") or []),
+                            narration=t.get("outro", cfg.get("outro_narration", "明日もお楽しみに！チャンネル登録よろしくお願いします。"))))
 
     tags = t.get("tags", ["雑学", "shorts"])
     desc = t.get("description") or "\n".join(
@@ -324,7 +325,8 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
                      products=list(t.get("products") or []),
                      voice=dict(t.get("voice") or {}), style=t.get("style", ""), bgm=t.get("bgm", ""),
                      bgm_volume=t.get("bgm_volume"), headline=t.get("headline", ""),
-                     model3d=t.get("model3d", ""), model3d_full=bool(t.get("model3d_full", False)))
+                     model3d=t.get("model3d", ""), model3d_full=bool(t.get("model3d_full", False)),
+                     loop=bool(t.get("loop", False)))
 
 
 def make_plan(source: str, date: dt.date, cfg: dict, root: Path, topic_index: int | None = None,

@@ -250,18 +250,21 @@ def render_segment(image: Path, audio: Path, dur: float, out: Path, zoom: float 
           "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(out)])
 
 
-def finalize(segments: list[Path], total: float, out: Path, bgm: Path | None, bgm_volume: float, accent) -> None:
+def finalize(segments: list[Path], total: float, out: Path, bgm: Path | None, bgm_volume: float, accent,
+             loop: bool = False) -> None:
+    """loop=True: 進み具合バーも BGM のフェードアウトも付けない（終わりが分からず、そのまま頭に戻る）。"""
     lst = out.with_suffix(".txt")
     lst.write_text("".join(f"file '{p.resolve()}'\n" for p in segments), encoding="utf-8")
     color = "0x%02x%02x%02x" % accent
     inputs = ["-f", "concat", "-safe", "0", "-i", str(lst),
               "-f", "lavfi", "-i", f"color=c={color}:s={W}x14:r={FPS}"]
     # 画面上端に動画全体の進み具合バー
-    fc = f"[0:v][1:v]overlay=x='-W+W*t/{total:.3f}':y=0:shortest=1[v]"
+    fc = "[0:v]null[v]" if loop else f"[0:v][1:v]overlay=x='-W+W*t/{total:.3f}':y=0:shortest=1[v]"
     amap = "0:a"
     if bgm:
         inputs += ["-stream_loop", "-1", "-i", str(bgm)]
-        fc += (f";[2:a]volume={bgm_volume},afade=t=out:st={max(0, total - 1.5):.2f}:d=1.5[b];"
+        fade = "" if loop else f",afade=t=out:st={max(0, total - 1.5):.2f}:d=1.5"
+        fc += (f";[2:a]volume={bgm_volume}{fade}[b];"
                "[0:a][b]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]")
         amap = "[a]"
     _run([*inputs, "-filter_complex", fc, "-map", "[v]", "-map", amap, "-t", f"{total:.3f}",

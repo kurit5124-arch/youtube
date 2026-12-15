@@ -897,3 +897,45 @@
   outro_clips: [assets/clips/giraffe/stand_full.mp4@8-15, assets/clips/giraffe/neck_eat.mp4@6-17]
   youtube_title: キリンがほとんど寝ない本当の理由 #shorts #動物 #雑学
   tags: [キリン, 動物, 雑学, 豆知識, 睡眠, shorts]
+
+# 視聴維持率モード（loop: true）。前のキリン回（約59秒）の維持率が29.6%だったので、離脱ポイントを全部つぶした版
+#  - 30秒台に短縮（秘密は3つ）／声を速く（+22%）／映像は1.7秒ごとに切り替え／場面の間を詰める
+#  - 1秒目にいちばん強い画（足を広げて水を飲むキリン）と結論を出す。「3つ目が一番ヤバい」で最後まで引っぱる
+#  - 「チャンネル登録してね」の締めをやめ、最後の一言「こんな体やから、」→ 最初の「キリンは、ほとんど寝ない。」にループ
+#  - 進み具合バーと BGM のフェードアウトも消して、終わりが分からないようにする
+- title: キリンがほとんど寝ない本当の理由（ループ版）
+  header: 動物の雑学
+  headline: "ほとんど寝ないのは\n{キリン}の秘密"
+  label: キリン
+  emoji: 🦒
+  style: viral_clip
+  loop: true
+  voice: {name: ja-JP-KeitaNeural, rate: "+22%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/monkeys_spinning_monkeys.mp3
+  bgm_volume: 0.3
+  bgm_credit: "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits:
+    - "Lennart Hessel / Wikimedia Commons / CC BY 3.0"
+    - "Frank Vincentz / Wikimedia Commons / CC BY-SA 3.0"
+    - "MZaplotnik / Wikimedia Commons / CC BY 3.0"
+    - "flowcomm (Flickr) / Wikimedia Commons / CC BY 2.0"
+  hook: キリンは、ほとんど寝ない。1回に、たった数分ずつや。
+  hook_quip: 3つ目の秘密が、一番ヤバいで。
+  hook_clips: [assets/clips/giraffe/drink.mp4@0-3.3, assets/clips/giraffe/wild_eat.mp4@0-10]
+  points:
+    - text: 寝転ぶとライオンに狙われる
+      label: 秘密①
+      narration: 寝転ぶと、起きるのに時間がかかる。そのすきに、ライオンに狙われるんよ。
+      quip: 水飲むときも命がけや。
+      clips: [assets/clips/giraffe/wild_eat.mp4@10-31, assets/clips/giraffe/drink.mp4@0-3.3]
+    - text: 首の骨は人間と同じ7個
+      label: 秘密②
+      narration: しかも、あの長い首の骨は、人間と同じ「7個」。1個1個が、めちゃくちゃ長い。
+      quip: 数はふつうなんかい。
+      clips: [assets/clips/giraffe/neck_body.mp4@0-16, assets/clips/giraffe/zoo_stand.mp4@0-12, assets/clips/giraffe/neck_eat.mp4@0-17]
+    - text: 心臓は11kgで血圧は人の2倍以上
+      label: 秘密③
+      narration: 頭まで血を送るために、心臓は約11キロ。血圧は人間の2倍以上。こんな体やから、
+      clips: [assets/clips/giraffe/zoo_pair.mp4@0-20, assets/clips/giraffe/head.mp4@0-7, assets/clips/giraffe/stand_full.mp4@0-15]
+  youtube_title: キリンがほとんど寝ない本当の理由 #shorts #動物 #雑学
+  tags: [キリン, 動物, 雑学, 豆知識, 睡眠, shorts]

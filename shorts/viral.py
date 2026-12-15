@@ -60,6 +60,7 @@ STORY_SFX = [(300, 560), (760, 620), (330, 760), (740, 480)]  # 擬音を出す�
 # viral_clip の画面割り（1080x1920）
 CLIP_Y, CLIP_H = 470, 900       # 動画を置く位置と高さ
 CLIP_SHOT = 2.6                 # 1カットの長さ（秒）。これくらいで次の映像に切り替える
+CLIP_SHOT_LOOP = 1.7            # loop モードはもっと速く切り替える（目を飽きさせない）
 CLIP_CAP_Y = 1590               # 字幕の中心
 
 # viral_band の画面割り（1080x1920）
@@ -449,7 +450,7 @@ def _probe_len(p: Path) -> float:
         return 0.0
 
 
-def _clip_video(scene, seg_dur: float, workdir: Path, i: int) -> Path | None:
+def _clip_video(scene, seg_dur: float, workdir: Path, i: int, shot_len: float = CLIP_SHOT) -> Path | None:
     """シーンの長さぶん、指定の動画を CLIP_SHOT 秒ずつ切り替えてつなげる（1080 x CLIP_H、音なし）。"""
     specs = [_parse_clip(c) for c in scene.clips]
     specs = [(p, a, b) for p, a, b in specs if p.exists() and b - a > 0.5]
@@ -461,7 +462,7 @@ def _clip_video(scene, seg_dur: float, workdir: Path, i: int) -> Path | None:
         start = used.get(k % len(specs), a)  # 同じ映像を2回使うときは続きから
         if b - start < 1.0:
             start = a
-        d = min(CLIP_SHOT, seg_dur - t, b - start)
+        d = min(shot_len, seg_dur - t, b - start)
         shots.append((p, start, d))
         used[k % len(specs)] = start + d
         t += d
@@ -508,7 +509,7 @@ def _clip_layer(plan: VideoPlan, scene, th, font_path: str) -> Image.Image:
 
 
 def _clip_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead) -> Path:
-    video = _clip_video(s, seg_dur, workdir, i)
+    video = _clip_video(s, seg_dur, workdir, i, CLIP_SHOT_LOOP if plan.loop else CLIP_SHOT)
     if video is None:  # 動画がなければ写真版で代用
         return _band_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead)
     lp = workdir / f"cliplayer_{i:02d}.png"
@@ -625,6 +626,8 @@ def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bo
     th = THEMES.get(plan.style, THEMES["viral"])
     font_path = _font(cfg.get("font"))
     gap = float(cfg.get("scene_gap", 0.2))
+    if plan.loop:  # 場面の間の「間」を詰める
+        gap = 0.06
     lead = 0.25  # 「ドン」のあとに声が始まるまで
     full = bool(plan.model3d and plan.model3d_full)
     base = _base(plan, th, font_path, full)
@@ -636,7 +639,7 @@ def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bo
     for i, s in enumerate(plan.scenes):
         voice = workdir / f"voice_{i:02d}.mp3"
         dur, words = tts.synthesize_words(s.narration + s.quip, voice, cfg, allow_silent)
-        seg_dur = lead + dur + gap
+        seg_dur = lead + dur + (0.0 if plan.loop and i == len(plan.scenes) - 1 else gap)
         audio = workdir / f"audio_{i:02d}.wav"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(boom), "-i", str(voice),
                         "-filter_complex", f"[1]adelay={int(lead * 1000)}[v];[0][v]amix=inputs=2:normalize=0:duration=longest,"
@@ -739,7 +742,7 @@ def _finish(plan, cfg, th, segs, total, out):
         bgm = bgms[plan.seed % len(bgms)] if bgms else None
     vol = plan.bgm_volume if plan.bgm_volume is not None else float(cfg.get("bgm_volume", 0.12))
     out.parent.mkdir(parents=True, exist_ok=True)
-    render.finalize(segs, total, out, bgm, vol, th["badge"])
+    render.finalize(segs, total, out, bgm, vol, th["badge"], loop=plan.loop)
     global last_total
     last_total = total
     return out
