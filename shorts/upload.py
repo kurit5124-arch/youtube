@@ -40,8 +40,8 @@ def upload(video: Path, plan: VideoPlan, cfg: dict) -> str:
             "description": plan.description[:4900],
             "tags": plan.tags[:30],
             "categoryId": str(uc.get("category_id", 27)),  # 27 = Education
-            "defaultLanguage": "ja",
-            "defaultAudioLanguage": "ja",
+            "defaultLanguage": plan.lang or "ja",  # 英語版（lang: en）は英語として登録 → 英語圏におすすめされやすい
+            "defaultAudioLanguage": plan.lang or "ja",
         },
         "status": {
             "privacyStatus": uc.get("privacy", "private"),
