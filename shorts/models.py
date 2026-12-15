@@ -22,6 +22,8 @@ class Scene:
     speaker: str = ""            # しゃべる人（host / guest）。空ならナレーション
     expr: str = ""               # アシスタントの表情（surprised / happy / love）
     images: list[str] = field(default_factory=list)  # 商品写真（ローカルのファイル）
+    talker: str = ""             # 掛け合い解説でしゃべるキャラ（hakase / joshu）
+    keep_card: bool = False      # 前の場面と同じカード（飛び出しアニメなし）
 
 
 @dataclass
@@ -39,3 +41,5 @@ class VideoPlan:
     max_seconds: float | None = None  # この動画の最大秒数（None なら config の max_seconds）
     products: list[dict] = field(default_factory=list)  # 紹介する商品（affiliate 用。topics.yaml の products:）
     presenter: dict = field(default_factory=dict)  # テレビショッピング風の登場人物（config の presenter:）
+    layout: str = ""             # "talk" = 下にキャラが並ぶ掛け合い解説
+    cast: dict = field(default_factory=dict)  # 掛け合いのキャラ {"hakase": {"name","emoji"}, ...}

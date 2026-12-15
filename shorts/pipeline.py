@@ -27,6 +27,10 @@ def build_video(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_sile
             audios.append((a, dur + 0.6 + gap + 0.3))  # 正解を見せる時間を少し長めに
         else:
             voice = (plan.presenter.get(s.speaker) or {}).get("voice") if s.speaker else None
+            if s.talker:  # 掛け合い解説：キャラごとの声
+                voice = (plan.cast.get(s.talker) or {}).get("voice") or (
+                    {"name": "ja-JP-KeitaNeural", "rate": "+12%", "pitch": "-4Hz"} if s.talker == "hakase"
+                    else {"name": "ja-JP-NanamiNeural", "rate": "+22%", "pitch": "+18Hz"})
             audios.append((a, tts.synthesize(s.narration, a, cfg, allow_silent, voice) + gap))
     print(f"[time] 合計 {sum(d for _, d in audios):.1f}秒 / 上限 {max_len}秒")
     for s_, (_, d) in zip(plan.scenes, audios):

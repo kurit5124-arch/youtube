@@ -26,7 +26,8 @@ captions: true       # 声に合わせた大きな字幕（音を消して見る
 outro_narration: 明日もお楽しみに！チャンネル登録よろしくお願いします。
 
 today:
-  format: quiz           # quiz = 3択「何年？」クイズ / list = 出来事の紹介
+  format: story          # story = 博士と助手の掛け合い解説（人気の知識系チャンネルの型） / quiz = 3択クイズ / list = 紹介
+  story_max_seconds: 65
   quiz_max_chars: 36     # クイズの問題文の最大文字数
   host_name: ふくろう博士   # 毎回出てくる進行役（人気チャンネルは進行役が固定されている）
   host_emoji: "🦉"

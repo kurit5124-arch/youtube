@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from . import render
+from . import illust, render
 from .models import Scene, VideoPlan
 
 W, H, FPS = render.W, render.H, render.FPS
@@ -106,6 +106,32 @@ def draw_caption(img: Image.Image, text: str, font_path: str, y: int = 1475) -> 
            stroke_width=max(6, size // 9), stroke_fill=(15, 15, 20))
 
 
+# ---------------------------------------------------------------- 掛け合いのキャラ（画面の下）
+CAST_POS = {"hakase": 290, "joshu": 760}
+
+
+def cast_images(plan: VideoPlan) -> dict:
+    out = {}
+    for role, info in (plan.cast or {}).items():
+        em = info.get("emoji", "🙂")
+        out[role] = {"on": illust.image(em, 250), "off": illust.image(em, 200, alpha=0.55)}
+    return out
+
+
+def draw_cast(img: Image.Image, plan: VideoPlan, scene: Scene, t: float, imgs: dict) -> None:
+    """しゃべっているキャラは大きく・跳ねる。もう一人は小さく薄く。"""
+    for role, cx in CAST_POS.items():
+        pair = imgs.get(role)
+        if not pair:
+            continue
+        talking = scene.talker == role
+        im = pair["on" if talking else "off"]
+        if im is None:
+            continue
+        bob = -abs(math.sin(2 * math.pi * t * 2.2)) * 22 if talking else 0
+        img.paste(im, (int(cx - im.width / 2), int(1600 - im.height + bob)), im)
+
+
 class Confetti:
     def __init__(self, seed: int, n: int = 80):
         rng = random.Random(seed)
@@ -151,11 +177,12 @@ def render_segment(plan: VideoPlan, scene: Scene, idx: int, total: int, font_pat
     static.alpha_composite(L["card"])
     static_rgb = static.convert("RGB")
 
-    entering = not (scene.countdown or scene.reveal)  # カウントダウン・正解発表は同じカードの続きなので飛び出さない
+    entering = not (scene.countdown or scene.reveal or scene.keep_card)  # カウントダウン・正解発表は同じカードの続きなので飛び出さない
     pop = scene.reveal
     confetti = Confetti(plan.seed * 100 + idx) if scene.reveal else None
     floats = [(em, x, y, i * 1.3) for i, (em, x, y) in enumerate(L["floats"])]
 
+    cast_imgs = cast_images(plan) if plan.layout == "talk" else {}
     frames = max(1, int(round(dur * FPS)))
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -196,10 +223,12 @@ def render_segment(plan: VideoPlan, scene: Scene, idx: int, total: int, font_pat
                                       scale=1.35 - 0.35 * _ease_out(k))
             if confetti:
                 confetti.draw(frame, t)
+            if plan.layout == "talk":
+                draw_cast(frame, plan, scene, t, cast_imgs)
             if captions:
                 cur = next((c for a, b, c in captions if a <= t < b), None)
                 if cur:
-                    draw_caption(frame, cur, font_path)
+                    draw_caption(frame, cur, font_path, y=1268 if plan.layout == "talk" else 1475)
             proc.stdin.write(frame.tobytes())
     finally:
         proc.stdin.close()

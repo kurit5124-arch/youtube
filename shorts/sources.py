@@ -97,6 +97,12 @@ def plan_today(date: dt.date, cfg: dict, wikitext_src: str | None = None) -> Vid
     min_year = tc.get("min_year", 1600)
     max_chars = tc.get("max_chars", 60)
 
+    if tc.get("format", "quiz") == "story":
+        links = wikitext.event_links(next((v for k, v in secs.items() if "できごと" in k or "出来事" in k), ""))
+        use_obs = tc.get("include_observance", True)
+        best = wikitext.best_observance(obs) if use_obs else None
+        return _story_today(date, events, links, best, japan_holiday(date), cfg, rng)
+
     quiz = tc.get("format", "quiz") == "quiz"
     if quiz:
         # クイズは3問を58秒に収めるため、1文目が短い出来事だけを使う
@@ -312,6 +318,172 @@ def _quiz_today(date, md, picked, obs, cfg, rng, holiday: str | None = None,
     )
     return plan
 
+
+
+# ---------------------------------------------------------------- story（掛け合い解説）
+WIKI_SUMMARY = "https://ja.wikipedia.org/api/rest_v1/page/summary/"
+GENERIC_LINKS = {"日本", "東京", "東京都", "大阪", "京都", "アメリカ合衆国", "アメリカ", "イギリス", "フランス", "ドイツ",
+                 "イタリア", "中国", "中華人民共和国", "ロシア", "ソビエト連邦", "韓国", "大韓民国", "北朝鮮", "インド",
+                 "日本国政府", "内閣総理大臣", "天皇", "国際連合", "世界", "ヨーロッパ", "アジア"}
+
+
+def fetch_summary(title: str) -> str:
+    """Wikipedia の記事の要約（最初の数文）。取れなければ空。"""
+    from urllib.parse import quote
+    if os.environ.get("SUMMARY_FILE"):  # 動作確認用：ネットを使わずファイルから読む
+        import json
+        return json.loads(Path(os.environ["SUMMARY_FILE"]).read_text(encoding="utf-8")).get(title, "")
+    headers = {"User-Agent": USER_AGENT, "Api-User-Agent": USER_AGENT}
+    for n in range(3):
+        try:
+            r = requests.get(WIKI_SUMMARY + quote(title.replace(" ", "_"), safe=""), headers=headers, timeout=20)
+            if r.status_code == 404:
+                return ""
+            r.raise_for_status()
+            return r.json().get("extract", "") or ""
+        except Exception as e:  # noqa: BLE001
+            print(f"[warn] 要約の取得に失敗 ({title}, {n + 1}回目): {e}")
+            time.sleep(3 * (n + 1))
+    return ""
+
+
+def _clean_summary(text: str) -> list[str]:
+    """要約を読み上げやすい文に分ける（読み仮名・英語表記のカッコを取る）。"""
+    text = re.sub(r"[（(][^（）()]*[）)]", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    out = []
+    for sent in re.split(r"(?<=。)", text):
+        sent = sent.strip()
+        if len(sent) < 8:
+            continue
+        out.append(sent if len(sent) <= 70 else _shorten(sent.rstrip("。"), 70) + "。")
+    return out
+
+
+_PAST = [("の放送開始", "の放送が始まった"), ("の運行開始", "の運行が始まった"), ("の営業開始", "の営業が始まった"),
+         ("される", "された"), ("れる", "れた"), ("する", "した"), ("なる", "なった"), ("まる", "まった"),
+         ("開始", "開始した"), ("発生", "発生した"), ("開業", "開業した"), ("開通", "開通した"), ("開幕", "開幕した"),
+         ("誕生", "誕生した"), ("成立", "成立した"), ("完成", "完成した"), ("竣工", "竣工した"), ("創刊", "創刊された"),
+         ("開催", "開催された"), ("制定", "制定された"), ("採択", "採択された"), ("設立", "設立された"),
+         ("発売", "発売された"), ("公開", "公開された"), ("放送", "放送された"), ("締結", "締結された"),
+         ("発表", "発表された"), ("施行", "施行された"), ("公布", "公布された"), ("初演", "初演された")]
+
+
+def _past(text: str) -> str:
+    """Wikipedia の「〜される」「〜開始」を「〜された」「〜開始した」に（昔の出来事として話すため）。"""
+    t = text.rstrip("。")
+    for a, b in _PAST:
+        if t.endswith(a):
+            return t[: -len(a)] + b
+    return t
+
+
+def _headline(text: str, limit: int = 26) -> str:
+    t = re.split(r"。", text)[0].strip()
+    if len(t) > limit:
+        k = t.find("、")
+        t = t[:k] if 6 <= k <= limit else t[: limit - 1] + "…"
+    return t
+
+
+def _story_today(date, events, links, obs, holiday, cfg, rng, summaries: dict | None = None) -> VideoPlan:
+    """人気の知識系チャンネルの型：決まった進行役（博士）と聞き手（助手）の掛け合いで、1つの出来事を物語として解説する。"""
+    tc = cfg.get("today", {})
+    md = f"{date.month}月{date.day}日"
+    cast = tc.get("cast") or {"hakase": {"name": "ふくろう博士", "emoji": "🦉"},
+                              "joshu": {"name": "ひよこ", "emoji": "🐥"}}
+    min_year = tc.get("min_year", 1600)
+    jp_words = ("日本", "東京", "大阪", "京都", "江戸", "幕府", "天皇", "昭和", "平成", "令和", "明治", "大正", "国鉄", "JR", "NHK")
+
+    cands = [(y, t) for y, t in events if y >= min_year and 6 <= len(t) <= 80] or list(events)
+    weights = [3 if any(w in t for w in jp_words) else 1 for _, t in cands]
+    order = []
+    pool = list(zip(cands, weights))
+    while pool:
+        k = rng.choices(range(len(pool)), weights=[w for _, w in pool])[0]
+        order.append(pool.pop(k)[0])
+
+    # 解説に使う出来事：記事の要約が取れるものを選ぶ（いちばん具体的なリンク＝後ろのリンクから試す）
+    main, body = order[0], []
+    for y, t in order[: int(tc.get("story_candidates", 6))]:
+        for title in reversed(links.get(t, [])):
+            if title in GENERIC_LINKS:
+                continue
+            ext = summaries.get(title, "") if summaries is not None else fetch_summary(title)
+            sents = _clean_summary(ext)
+            if sum(len(x) for x in sents) >= 30:
+                main, body = (y, t), sents[:3]
+                break
+        if body:
+            break
+    y, t = main
+    ago = date.year - y
+    head = _past(_headline(t))
+    year = _year_str(y)
+    others = [e for e in order if e != main]
+    em_main = illust.pick_one(t + "".join(body), fallback="📜")
+
+    H, J = "hakase", "joshu"
+    hn = cast[H]["name"]
+    react1 = rng.choice(["えっ、それってどういうことですか？", "なにそれ、くわしく教えてください！", "えっ、初めて聞きました！"])
+    react2 = rng.choice(["へぇ〜！知らなかったです！", "そんなことがあったんですね！", "すごい…！話したくなります！"])
+    ago_txt = f"{ago}年前の今日" if ago > 0 else "今日"
+
+    hook_label = f"{ago_txt}（{year}）"
+    scenes = [Scene(kind="hook", label=hook_label, text=head, emoji=em_main, talker=H,
+                    narration=f"{ago_txt}、{head}んじゃ！"),
+              Scene(kind="item", label=hook_label, text=head, emoji=em_main, talker=J,
+                    keep_card=True, narration=react1)]
+    if body:
+        for n, sent in enumerate(body):
+            sc = Scene(kind="item", group=0 if n == 0 else 2, label=f"{hn}の解説", text=sent.rstrip("。"),
+                       emoji=illust.pick_one(sent, fallback=em_main), talker=H, narration=sent)
+            scenes.append(sc)
+            if n == 0 and len(body) >= 2:  # 聞き手の合いの手で「続きが気になる」流れに
+                scenes.append(Scene(kind="item", group=2, label=sc.label, text=sc.text, emoji=sc.emoji, talker=J,
+                                    keep_card=True, narration=rng.choice(["それで、どうなったんですか？",
+                                                                          "もっと知りたいです！"])))
+    else:
+        scenes.append(Scene(kind="item", label=f"{hn}の解説", text=t.rstrip("。"), emoji=em_main, talker=H,
+                            narration=_sentence(f"{year}の今日、{_past(t)}")))
+    scenes.append(Scene(kind="item", group=scenes[-1].group, label=scenes[-1].label, text=scenes[-1].text,
+                        emoji=scenes[-1].emoji, talker=J, keep_card=True, narration=react2))
+    if others:
+        y2, t2 = others[0]
+        scenes.append(Scene(kind="item", group=1, label=f"{_year_str(y2)}・{md}", text=_headline(t2, 40),
+                            emoji=illust.pick_one(t2, fallback="📅"), talker=H,
+                            narration=_sentence(f"ほかにも{_year_str(y2)}の今日は、{_past(_headline(t2, 40))}")))
+    if obs:
+        on, od = obs
+        if holiday:
+            on = holiday
+        short = _first_sentences(od, 36) if od else ""
+        lead = f"ちなみに今日は祝日、{on}でもあるんじゃ。" if holiday else f"ちなみに今日は、{on}でもあるんじゃ。"
+        scenes.append(Scene(kind="item", label="ちなみに今日は", text=f"「{on}」", subtext=short,
+                            emoji=illust.pick_one(on + od, fallback="🗓️"), talker=H, narration=lead + short))
+    scenes.append(Scene(kind="outro", label="知ってた？", text="知ってた？\nコメントで教えて！",
+                        subtext="毎日18時に更新", emoji="💬", talker=J,
+                        narration=tc.get("story_outro", "みんなは知ってた？コメントで教えてね！")))
+
+    emo = rng.choice(["😱", "😳", "🤯"])
+    title = f"【{md}】{ago_txt}、{head}…{emo} #今日は何の日 #雑学 #歴史 #豆知識"
+    src_titles = [x for x in reversed(links.get(t, [])) if x not in GENERIC_LINKS][:1]
+    lines = [f"{ago_txt}（{year}{md}）、{t}", ""]
+    lines += [x for x in body] + [""] if body else []
+    if others:
+        lines += ["■ ほかの今日の出来事"] + [f"・{_year_str(a)}：{b}" for a, b in others[:4]] + [""]
+    if obs:
+        lines += [f"■ 今日は「{holiday or obs[0]}」", ""]
+    lines += ["毎日18時ごろ、ふくろう博士とひよこが「今日は何の日」を解説しています。", "",
+              f"出典：Wikipedia「{md}」 https://ja.wikipedia.org/wiki/{md}"]
+    lines += [f"出典：Wikipedia「{x}」 https://ja.wikipedia.org/wiki/{x.replace(' ', '_')}" for x in src_titles]
+    lines += ["（CC BY-SA 4.0 で提供されている文章をもとに作成しています）",
+              "イラスト：Noto Emoji（Google / SIL Open Font License）", "", "#今日は何の日 #雑学 #歴史 #豆知識"]
+    return VideoPlan(header="今日は何の日", subheader=md, scenes=scenes, title=title[:100],
+                     description="\n".join(lines),
+                     tags=["今日は何の日", md, "雑学", "歴史", "豆知識", head[:20]],
+                     seed=date.toordinal(), emojis=list(dict.fromkeys([em_main] + [x.emoji for x in scenes if x.emoji])),
+                     max_seconds=float(tc.get("story_max_seconds", 65)), layout="talk", cast=cast)
 
 
 # ---------------------------------------------------------------- topics
