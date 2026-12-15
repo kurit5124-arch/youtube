@@ -1002,32 +1002,30 @@
   bgm_volume: 0.3
   bgm_credit: "\"Fluffing a Duck\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
   credits: &hippo_credits
-    - "Amada44 / Wikimedia Commons / CC BY-SA 3.0"
-    - "Denver Zoo / Wikimedia Commons / CC BY 3.0"
     - "Giles Laurent / Wikimedia Commons / CC BY-SA 4.0"
     - "Fiver, der Hellseher / Wikimedia Commons / CC BY-SA 4.0"
   hook: カバは、赤い汗をかく。
   hook_quip: 「チャンネル登録」しといてな。3つ目の秘密が、一番ヤバいで。
-  hook_clips: &hippo_hook [assets/clips/hippo/HOOK]
+  hook_clips: &hippo_hook [assets/clips/hippo/baby_face.mp4@0-6.7, assets/clips/hippo/baby_walk.mp4@0-6.7]
   points:
     - text: 赤い汗は天然の日焼け止め
       label: 秘密①
       narration: 実はこの赤い液体、汗でも血でもない。日焼け止めと、ばい菌を防ぐ薬の役目をしとる。
       quip: 体から日焼け止めが出るんかい。
-      clips: &hippo_p1 [assets/clips/hippo/P1]
+      clips: &hippo_p1 [assets/clips/hippo/baby_face.mp4@0-6.7, assets/clips/hippo/baby_mother.mp4@0-6.7, assets/clips/hippo/baby_walk.mp4@0-6.7]
     - text: カバは泳げない
       label: 秘密②
       narration: しかも、あんなに水の中におるのに、実は泳げへん。水の底を歩いたり、跳ねたりして進んどる。
       quip: ずっと水中ウォーキングや。
-      clips: &hippo_p2 [assets/clips/hippo/P2]
+      clips: &hippo_p2 [assets/clips/hippo/pool_bottom.mp4@0-8.9, assets/clips/hippo/pool_close.mp4@0-5]
     - text: 一番近い親戚はクジラ
       label: 秘密③
       narration: そして一番近い親戚は、なんと「クジラ」。ブタやなくて、クジラなんよ。
       quip: 海と川で、えらい差やな。
-      clips: &hippo_p3 [assets/clips/hippo/P3]
+      clips: &hippo_p3 [assets/clips/hippo/baby_mother.mp4@0-6.7, assets/clips/hippo/pool_bottom.mp4@0-8.9, assets/clips/hippo/baby_walk.mp4@0-6.7]
   outro: ほかの動物の秘密も、また見に来てな。
   outro_label: SEE YOU
-  outro_clips: &hippo_out [assets/clips/hippo/OUT]
+  outro_clips: &hippo_out [assets/clips/hippo/baby_walk.mp4@0-6.7, assets/clips/hippo/pool_close.mp4@0-5]
   youtube_title: カバの汗が赤い本当の理由 #shorts #動物 #雑学
   tags: [カバ, 動物, 雑学, 豆知識, 赤い汗, shorts]
 
@@ -1070,8 +1068,6 @@
     Hippos sweat red, but it isn't sweat or blood. Here's what it really is, plus two more hippo secrets.
 
     Footage:
-    ・Amada44 / Wikimedia Commons / CC BY-SA 3.0
-    ・Denver Zoo / Wikimedia Commons / CC BY 3.0
     ・Giles Laurent / Wikimedia Commons / CC BY-SA 4.0
     ・Fiver, der Hellseher / Wikimedia Commons / CC BY-SA 4.0
     Music: "Fluffing a Duck" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
