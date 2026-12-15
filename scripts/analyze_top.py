@@ -16,8 +16,8 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from analyze_trending import JST, KEY, details, get  # noqa: E402
 from analyze_channels import channels, recent  # noqa: E402
 
-QUERIES = ["雑学", "豆知識", "トリビア", "雑学 ショート", "宇宙 雑学", "科学 雑学", "歴史 雑学", "動物 雑学",
-           "知識 解説", "宇宙 解説", "雑学 アニメ", "ゆっくり解説 雑学"]
+# 検索は1日の回数制限が厳しいので少なめにする（チャンネルの動画は検索を使わずに取る）
+QUERIES = ["雑学", "豆知識", "宇宙 雑学", "科学 雑学", "動物 雑学", "ゆっくり解説 雑学"]
 
 
 def search_channels(q: str) -> list[str]:
@@ -32,10 +32,9 @@ def search_short_channels(q: str) -> list[str]:
     return [it["snippet"]["channelId"] for it in data.get("items", [])]
 
 
-def top_shorts(cid: str, n: int = 5) -> list[dict]:
-    data = get("search", part="id", channelId=cid, type="video", videoDuration="short", order="viewCount", maxResults=n)
-    ids = [it["id"]["videoId"] for it in data.get("items", [])]
-    return details(ids) if ids else []
+def top_shorts(rec: list[dict], n: int = 5) -> list[dict]:
+    """最近の動画（最大50本）の中で再生数が多いもの。"""
+    return sorted(rec, key=lambda v: -v["views"])[:n]
 
 
 def main() -> None:
@@ -53,17 +52,17 @@ def main() -> None:
     for cid, ch in ranked:
         if len(picked) >= 20:
             break
-        rec = recent(ch["uploads"])
+        rec = recent(ch["uploads"], 50)
         if len(rec) < 3:  # ショートをほとんど出していないチャンネルは外す
             continue
         med = statistics.median(v["views"] for v in rec)
         sec = statistics.median(v["sec"] for v in rec)
-        picked.append((cid, ch))
+        picked.append((cid, ch, rec))
         L.append(f"| {len(picked)} | {ch['name'].replace('|', '｜')} | {ch['subs']:,} | {ch['videos']:,} | {med:,.0f} | {sec:.0f} |")
     L.append("")
-    for n, (cid, ch) in enumerate(picked, 1):
+    for n, (cid, ch, rec) in enumerate(picked, 1):
         L += [f"## {n}. {ch['name']}（登録者 {ch['subs']:,}）", "| 再生数 | 秒 | タイトル | サムネイル |", "|---|---|---|---|"]
-        for v in top_shorts(cid):
+        for v in top_shorts(rec):
             t = v["title"].replace("|", "｜")
             L.append(f"| {v['views']:,} | {v['sec']} | {t} | https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg |")
         L.append("")
