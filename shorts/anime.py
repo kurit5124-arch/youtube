@@ -41,6 +41,11 @@ def _ease_back(x: float) -> float:
     return 1 + (c1 + 1) * (x - 1) ** 3 + c1 * (x - 1) ** 2
 
 
+def _ease_in_out(x: float) -> float:
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
 def _ease_out(x: float) -> float:
     x = min(max(x, 0.0), 1.0)
     return 1 - (1 - x) ** 3
@@ -474,34 +479,58 @@ class SceneAnimator:
         """背景＋人物の「引きの絵」。人物は横から跳ねて登場し、表情に合わせた身ぶりとマンガ記号で動く。"""
         img = self.bg_art.copy()
         for k, c in enumerate(self.cast):
-            q = 1.0 if (self.idx == 0 or not enter_anim) else min(1.0, max(0.0, (t - k * 0.12) / 0.4))
+            # 登場：跳ねずに、歩いて入ってくる（0.75 秒、ゆっくり止まる）
+            q = 1.0 if (self.idx == 0 or not enter_anim) else min(1.0, max(0.0, (t - k * 0.15) / 0.75))
             if q <= 0:
                 continue
             im = self._person_img(c, k, t, talk, speaker)
             sc = float(c.get("scale", 1.0))
             spk = speaker == k
-            breathe = math.sin(t * 2.4 + k * 1.9) * 0.008
-            sx = sc * (1 - 0.015 * talk * spk - breathe * 0.5)
-            sy = sc * (1 + 0.025 * talk * spk + breathe)
-            hop = (talk * 18 if spk else 0) + illust.bob(t, k)
-            jitter = random.uniform(-10, 10) if c.get("expr") == "shock" and t < 0.5 else 0
+            expr = c.get("expr", "neutral")
+            # 呼吸（胸がふくらむ程度）と、しゃべるときの小さなうなずき
+            breathe = math.sin(t * 1.6 + k * 1.9) * 0.006
+            nod = talk * spk
+            sx = sc * (1 - breathe * 0.4)
+            sy = sc * (1 + breathe - 0.008 * nod)
             side = -1 if c.get("x", 0.5) < 0.5 else 1
-            e = _ease_out(q)
-            cx = c.get("x", 0.5) * W + jitter + (1 - e) * side * 560
-            hop += math.sin(math.pi * q) * 140 if q < 1 else 0  # 跳ねながら入ってくる
+            e = _ease_in_out(q)
+            walking = q < 1
+            step = abs(math.sin(q * math.pi * 3)) * 14 if walking else 0  # 足を運ぶたびに少し上下
+            hop = step + nod * 6 + math.sin(t * 1.1 + k * 2.3) * 2.5
+            # 重心移動：ゆっくり左右に体が揺れる。歩くときは進む方向へ前かがみ
+            lean = math.sin(t * 0.9 + k * 1.7) * 1.2 + nod * math.sin(t * 7) * 1.0
+            if walking:
+                lean += -side * 4 * math.sin(math.pi * q)
+            # 驚きは小さくのけぞってから戻る、怒りは前に踏み込む
+            react = 0.0
+            if expr == "shock":
+                r = min(1.0, t / 0.6)
+                react = side * 26 * math.sin(math.pi * r) * (1 - r * 0.3)
+                lean += side * 5 * math.sin(math.pi * r)
+            elif expr == "angry":
+                r = min(1.0, t / 0.8)
+                react = -side * 18 * math.sin(math.pi * r)
+            elif expr == "sad":
+                sy *= 0.99
+            cx = c.get("x", 0.5) * W + react + (1 - e) * side * 520
             feet = c.get("y", illust.FLOOR_Y)
             w, h = int(im.width * sx), int(im.height * sy)
             if w < 2 or h < 2:
                 continue
             body = int(400 * sc)
             img.alpha_composite(illust.shadow(int(body * 0.7)), (int(cx - body * 0.35), int(feet - 30)))
-            img.alpha_composite(im.resize((w, h), Image.BILINEAR), (int(cx - w / 2), int(feet - h - hop)))
+            pim = im.resize((w, h), Image.BILINEAR)
+            if abs(lean) > 0.05:  # 足もとを軸に体を傾ける
+                pim = pim.rotate(lean, resample=Image.BILINEAR, center=(w / 2, h - 10))
+            img.alpha_composite(pim, (int(cx - w / 2), int(feet - h - hop)))
             hx, hy = cx, feet - h - hop + illust.HEAD[1] * sy
-            drew = _marks(img, c.get("expr", "neutral"), hx, hy, 140 * sc, t + k * 0.37)
+            drew = _marks(img, expr, hx, hy, 140 * sc, t + k * 0.37)
             fx = self.fx.get(k)
             if fx is not None and not (drew and c.get("fx") in EMOTION_FX):
-                _paste_scaled(img, fx, cx + body * 0.38, feet - h - hop + 60 + math.sin(t * 6) * 8, 0.9)
-        if self.front_art is not None:
+                _paste_scaled(img, fx, cx + body * 0.38, feet - h - hop + 60 + math.sin(t * 2.5) * 6, 0.9)
+        # 法廷の机は裁判官だけのときに置く（原告などが机に隠れて見えなくならないように）
+        if self.front_art is not None and (self.art.get("bg") != "courtroom" or
+                                           (self.cast and all(c.get("who") == "judge" for c in self.cast))):
             img.alpha_composite(self.front_art)
         return img
 
@@ -542,8 +571,9 @@ class SceneAnimator:
         pose = c.get("pose")
         if pose is None:
             pose = "talk" if speaker == k and expr in ("neutral", "serious") else illust.POSE_OF_EXPR.get(expr, "idle")
-        speed = {"talk": 1.3, "fist": 3.0, "shock": 2.2, "cheer": 1.6}.get(pose, 0.6)
-        ph = int((t + k * 0.4) * speed * 8) % 8
+        # 腕の動きは 16 コマでなめらかに。速さも人の身ぶりに近いゆっくりめ
+        speed = {"talk": 0.9, "fist": 1.8, "shock": 1.3, "cheer": 1.1}.get(pose, 0.45)
+        ph = int((t + k * 0.4) * speed * 16) % 16
         im = illust.person(c.get("who", "man"), expr, speaker == k and talk > 0.25,
                            (t + k * 1.3) % 3.4 < 0.12, bool(c.get("bike")), pose, ph)
         return im.transpose(Image.FLIP_LEFT_RIGHT) if c.get("flip") else im
@@ -555,7 +585,7 @@ class SceneAnimator:
         c = self.cast[k]
         im = self._person_img(c, k, t, talk, speaker)
         sc = 2.05 * (1 + 0.15 * (1 - _ease_out(t / 0.25)))
-        hop = talk * 22 + illust.bob(t, k)
+        hop = talk * 8 + illust.bob(t, k)
         w, h = int(im.width * sc), int(im.height * sc)
         fcx, fcy = W / 2, 1380
         img.alpha_composite(im.resize((w, h), Image.BILINEAR),

@@ -71,10 +71,11 @@ def _courtroom(rng) -> tuple[Image.Image, Image.Image | None]:
     # 手前の机（人物より前に描く）
     front = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     fd = ImageDraw.Draw(front)
-    fd.rectangle([60, 1420, W - 60, 1760], fill=(110, 70, 40), outline=INK, width=7)
-    fd.rectangle([60, 1400, W - 60, 1450], fill=(140, 92, 55), outline=INK, width=7)
+    # 裁判官の腕や身ぶりが見えるよう、机は低めにする
+    fd.rectangle([60, 1560, W - 60, 1860], fill=(110, 70, 40), outline=INK, width=7)
+    fd.rectangle([60, 1540, W - 60, 1590], fill=(140, 92, 55), outline=INK, width=7)
     for x in range(140, W - 120, 230):
-        fd.rectangle([x, 1490, x + 170, 1700], outline=(80, 50, 28), width=6)
+        fd.rectangle([x, 1625, x + 170, 1820], outline=(80, 50, 28), width=6)
     return img, front
 
 
@@ -364,7 +365,7 @@ def person(who: str, expr: str = "neutral", talking: bool = False, blink: bool =
            pose: str | None = None, ph: int = 0) -> Image.Image:
     """人物 1 人（(400+2*PAD)x760 の透明 PNG。足元が下端、体の中心が画像の中心）。
 
-    pose: 腕のポーズ（POSES）。None なら表情に合わせる。ph: 0〜7 の動きのコマ番号。
+    pose: 腕のポーズ（POSES）。None なら表情に合わせる。ph: 0〜15 の動きのコマ番号。
     """
     style, hair, cloth = LOOKS.get(who, LOOKS["man"])
     base = Image.new("RGBA", (400, 760), (0, 0, 0, 0))
@@ -393,7 +394,7 @@ def person(who: str, expr: str = "neutral", talking: bool = False, blink: bool =
         _bike(ImageDraw.Draw(bd))
         img.alpha_composite(bd, (PAD, 0))
     else:
-        _arms(d, cloth, pose or POSE_OF_EXPR.get(expr, "idle"), (ph % 8) / 8)
+        _arms(d, cloth, pose or POSE_OF_EXPR.get(expr, "idle"), (ph % 16) / 16)
     return img
 
 
@@ -407,7 +408,7 @@ def shadow(width: int) -> Image.Image:
 
 
 def bob(t: float, k: int) -> float:
-    return math.sin(t * 3 + k * 1.7) * 6
+    return math.sin(t * 1.4 + k * 1.7) * 4
 
 
 # ---------------------------------------------------------------- チャンネルのオリジナルキャラ「ハンケツくん」
