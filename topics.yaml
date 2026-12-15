@@ -989,3 +989,92 @@
 
     #giraffe #animals #facts #shorts
   tags: [giraffe, animals, facts, wildlife, shorts]
+
+# カバ（ループなし・最初に「チャンネル登録しといてな」）。日本語版と英語版
+- title: カバの汗が赤い本当の理由
+  header: 動物の雑学
+  headline: "汗が赤いのは\n{カバ}の秘密"
+  label: カバ
+  emoji: 🦛
+  style: viral_clip
+  voice: {name: ja-JP-KeitaNeural, rate: "+18%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/fluffing_a_duck.mp3
+  bgm_volume: 0.3
+  bgm_credit: "\"Fluffing a Duck\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits: &hippo_credits
+    - "Amada44 / Wikimedia Commons / CC BY-SA 3.0"
+    - "Denver Zoo / Wikimedia Commons / CC BY 3.0"
+    - "Giles Laurent / Wikimedia Commons / CC BY-SA 4.0"
+    - "Fiver, der Hellseher / Wikimedia Commons / CC BY-SA 4.0"
+  hook: カバは、赤い汗をかく。
+  hook_quip: 「チャンネル登録」しといてな。3つ目の秘密が、一番ヤバいで。
+  hook_clips: &hippo_hook [assets/clips/hippo/HOOK]
+  points:
+    - text: 赤い汗は天然の日焼け止め
+      label: 秘密①
+      narration: 実はこの赤い液体、汗でも血でもない。日焼け止めと、ばい菌を防ぐ薬の役目をしとる。
+      quip: 体から日焼け止めが出るんかい。
+      clips: &hippo_p1 [assets/clips/hippo/P1]
+    - text: カバは泳げない
+      label: 秘密②
+      narration: しかも、あんなに水の中におるのに、実は泳げへん。水の底を歩いたり、跳ねたりして進んどる。
+      quip: ずっと水中ウォーキングや。
+      clips: &hippo_p2 [assets/clips/hippo/P2]
+    - text: 一番近い親戚はクジラ
+      label: 秘密③
+      narration: そして一番近い親戚は、なんと「クジラ」。ブタやなくて、クジラなんよ。
+      quip: 海と川で、えらい差やな。
+      clips: &hippo_p3 [assets/clips/hippo/P3]
+  outro: ほかの動物の秘密も、また見に来てな。
+  outro_label: SEE YOU
+  outro_clips: &hippo_out [assets/clips/hippo/OUT]
+  youtube_title: カバの汗が赤い本当の理由 #shorts #動物 #雑学
+  tags: [カバ, 動物, 雑学, 豆知識, 赤い汗, shorts]
+
+- title: Why Hippos Sweat Red (English)
+  lang: en
+  header: Animal facts
+  headline: "Why hippos\n{sweat red}"
+  label: HIPPO
+  emoji: 🦛
+  style: viral_clip
+  voice: {name: en-US-AndrewNeural, rate: "+12%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/fluffing_a_duck.mp3
+  bgm_volume: 0.3
+  bgm_credit: "\"Fluffing a Duck\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits: *hippo_credits
+  hook: Hippos sweat red.
+  hook_quip: Subscribe now, because the third secret is the craziest.
+  hook_clips: *hippo_hook
+  points:
+    - text: Red sweat is natural sunscreen
+      label: SECRET 1
+      narration: But it's not sweat, and it's not blood. It's a natural sunscreen that also fights germs.
+      quip: Built-in sunscreen. Nice.
+      clips: *hippo_p1
+    - text: Hippos can't swim
+      label: SECRET 2
+      narration: And even though they live in water, hippos can't actually swim. They walk and bounce along the bottom.
+      quip: Underwater jogging, all day.
+      clips: *hippo_p2
+    - text: Their closest relatives are whales
+      label: SECRET 3
+      narration: And their closest living relatives? Whales. Not pigs. Whales.
+      quip: Quite a family reunion.
+      clips: *hippo_p3
+  outro: Come back for more animal secrets.
+  outro_label: SEE YOU
+  outro_clips: *hippo_out
+  youtube_title: Why Hippos Sweat Red #shorts #animals #facts
+  description: |
+    Hippos sweat red, but it isn't sweat or blood. Here's what it really is, plus two more hippo secrets.
+
+    Footage:
+    ・Amada44 / Wikimedia Commons / CC BY-SA 3.0
+    ・Denver Zoo / Wikimedia Commons / CC BY 3.0
+    ・Giles Laurent / Wikimedia Commons / CC BY-SA 4.0
+    ・Fiver, der Hellseher / Wikimedia Commons / CC BY-SA 4.0
+    Music: "Fluffing a Duck" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
+
+    #hippo #animals #facts #shorts
+  tags: [hippo, animals, facts, wildlife, shorts]
