@@ -1026,7 +1026,16 @@ class SceneAnimator:
         s, b = self.s, self.block
         box = [80, 600, W - 80, 600 + b.height + 90]
         _bubble(d, box)
-        shown = b.total if s.reveal or s.kind == "verdict" else self._typed(b, t)
+        if s.reveal or s.kind == "verdict":
+            shown = b.total
+        elif self.progress is not None:
+            # 読み上げは問いかけのあとに決めぜりふや次回予告まで続くので、問いかけの部分だけで字幕を出し切る
+            i = min(int((t + 0.15) * FPS), len(self.progress) - 1)
+            narr = s.narration or ""
+            q = narr.find("？") + 1 or len(narr) or 1
+            shown = min(b.total, int(b.total * float(self.progress[i]) * len(narr) / q))
+        else:
+            shown = self._typed(b, t)
         b.draw(d, W / 2, box[1] + 45, shown)
         y0 = box[3] + 70
         for n, ch in enumerate(s.choices):
