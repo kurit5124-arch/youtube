@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: "何を分析するか（trivia = 雑学・クイズ / affiliate = 商品紹介）"
+        description: "何を分析するか（trivia = 雑学・クイズ / affiliate = 商品紹介 / channels = 伸びている・伸びていないチャンネルの比較）"
         default: trivia
 
 jobs:
@@ -23,6 +23,7 @@ jobs:
           KIND: ${{ inputs.kind }}
         run: |
           if [ "$KIND" = "affiliate" ]; then python scripts/analyze_trending.py affiliate > report.md
+          elif [ "$KIND" = "channels" ]; then python scripts/analyze_channels.py > report.md
           else python scripts/analyze_trending.py > report.md; fi
           cat report.md >> "$GITHUB_STEP_SUMMARY"
           cat report.md
