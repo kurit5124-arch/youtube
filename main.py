@@ -48,6 +48,18 @@ def main() -> int:
     date = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(tz).date()
     source = args.source or cfg.get("source", "auto")
 
+    if cfg.get("style") == "space":  # ソラの宇宙ヤバ図鑑（独自の作り方）
+        from shorts import space
+        plan = space.plan(date, cfg, cdir / "topics.yaml", args.topic_index)
+        print(f"[plan] {plan.title}")
+        for s in plan.scenes:
+            print(f"   - [{s.talker}] {s.narration}")
+        out = Path(args.out) / f"{date.isoformat()}_space.mp4"
+        os.chdir(ROOT)
+        space.build(plan, cfg, Path(args.out) / "work" / f"{date.isoformat()}_space", out, allow_silent=args.allow_silent)
+        print(f"[done] {out}")
+        return _upload(args, out, plan, cfg)
+
     if args.wikitext_file:
         plan = sources.plan_today(date, cfg, Path(args.wikitext_file).read_text(encoding="utf-8"))
         source = "today"
@@ -66,6 +78,10 @@ def main() -> int:
     pipeline.build_video(plan, cfg, Path(args.out) / "work" / name, out, allow_silent=args.allow_silent)
     print(f"[done] {out}")
 
+    return _upload(args, out, plan, cfg)
+
+
+def _upload(args, out, plan, cfg) -> int:
     if args.upload:
         if not upload.credentials_available():
             print("[error] YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN が設定されていません", file=sys.stderr)

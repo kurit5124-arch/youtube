@@ -3,13 +3,16 @@ name: 毎日ショート動画を作って投稿
 on:
   schedule:
     # 時刻は UTC。実行開始から投稿まで数分〜20分ほどかかる
-    - cron: "40 8 * * *"    # 夕方 17:40 (日本時間) → 18時ごろ「今日は何の日クイズ」（知識系ショートは18時投稿が最多）
+    - cron: "40 8 * * *"    # 夕方 17:40 (日本時間) → 18時ごろ「ソラの宇宙ヤバ図鑑」（伸びている宇宙・科学系は18時投稿が最多）
     # 雑学は YouTube には投稿しない（scripts/print_trivia.py でチャットに届ける）
   workflow_dispatch:
     inputs:
+      channel:
+        description: "チャンネル（space = ソラの宇宙ヤバ図鑑 / 空欄 = 旧メイン）"
+        default: space
       source:
-        description: "ネタ (today = 今日は何の日クイズ / topics = 雑学 / auto)"
-        default: today
+        description: "旧メイン用：ネタ (today / topics / auto)"
+        default: ""
       slot:
         description: "雑学の何本目か（0 か 1）"
         default: "0"
@@ -53,6 +56,7 @@ jobs:
       - name: 動画を作る（＋投稿）
         env:
           IN_SOURCE: ${{ inputs.source }}
+          IN_CHANNEL: ${{ inputs.channel }}
           IN_DATE: ${{ inputs.date }}
           IN_UPLOAD: ${{ inputs.upload }}
           IN_SLOT: ${{ inputs.slot }}
@@ -62,8 +66,9 @@ jobs:
           ARGS=()
           # 定期実行はスケジュールごとに中身を決める
           case "$SCHEDULE" in
-            "40 8 * * *") ARGS+=(--source today) ;;
+            "40 8 * * *") ARGS+=(--channel space) ;;
           esac
+          [ -n "$IN_CHANNEL" ] && ARGS+=(--channel "$IN_CHANNEL")
           [ -n "$IN_SOURCE" ] && ARGS+=(--source "$IN_SOURCE")
           [ -n "$IN_SLOT" ] && ARGS+=(--slot "$IN_SLOT")
           [ -n "$IN_DATE" ] && ARGS+=(--date "$IN_DATE")

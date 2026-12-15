@@ -236,6 +236,52 @@ def _write(name, buf, seconds, out_dir=None):
     print(f"作成: {mp3}")
 
 
+def bell(m, dur):
+    """宇宙っぽいキラキラしたベルの音"""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = freq(m)
+    s = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 6) + 0.2 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 12)
+    return s * np.exp(-t * 3.2) * env(n, 0.003, 0.05) * 0.3
+
+
+def space_song(name, bpm, key, prog, pattern, seconds=110, seed=0, out_dir=None):
+    """宇宙の背景に合う、ふわっとした曲：広がるパッド＋キラキラのベル＋軽いリズム"""
+    rng = np.random.default_rng(seed)
+    beat = 60 / bpm
+    bar = beat * 4
+    buf = np.zeros(int(seconds * SR) + SR)
+    root = 12 * 5 + NOTE[key]
+    scale = SCALE["pent"]
+    for b in range(int(seconds / bar)):
+        croot, kind = prog[b % len(prog)]
+        notes = chord(croot, kind)
+        t0 = b * bar
+        add(buf, pad(notes, bar * 1.05) * 1.1, t0)
+        add(buf, bass(notes[0] - 24, bar * 0.9) * 0.7, t0)
+        for e, deg in enumerate(pattern[b % len(pattern)]):
+            if deg is None:
+                continue
+            o, dd = divmod(deg, len(scale))
+            add(buf, bell(root + 12 * o + scale[dd], beat * 1.5), t0 + e * beat / 2)
+        if b >= 2:
+            for q in (0, 2):
+                add(buf, kick() * 0.55, t0 + q * beat)
+            for e in range(8):
+                add(buf, hat(rng) * (0.9 if e % 2 else 0.4), t0 + e * beat / 2)
+    _write(name, buf, seconds, out_dir)
+
+
+def make_space_tracks(out_dir):
+    N = None
+    space_song("space_01_hoshizora", 96, "D", [("D", "maj7"), ("B", "min7"), ("G", "maj7"), ("A", "maj")], [
+        [0, N, 2, 4, N, 7, 4, N], [5, N, 4, 2, N, 0, N, N], [2, 4, 7, N, 9, 7, 4, N], [4, N, 2, N, 1, N, N, N]],
+        seed=21, out_dir=out_dir)
+    space_song("space_02_wakusei", 104, "A", [("A", "min7"), ("F", "maj7"), ("C", "maj7"), ("G", "maj")], [
+        [5, 7, N, 9, N, 7, 5, N], [4, N, 5, 4, 2, N, N, N], [7, N, 9, 10, N, 9, 7, N], [5, N, 4, N, 2, 4, N, N]],
+        seed=22, out_dir=out_dir)
+
+
 def make_quiz_tracks(out_dir):
     N = None
     # 1. ワクワク系（C 128bpm）
@@ -257,6 +303,9 @@ def make_quiz_tracks(out_dir):
 
 if __name__ == "__main__":
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "space":
+        make_space_tracks(OUT.parent / "bgm_space")
+        sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] == "quiz":
         # クイズ用（python scripts/make_bgm.py quiz）
         make_quiz_tracks(OUT.parent / "bgm_quiz")
