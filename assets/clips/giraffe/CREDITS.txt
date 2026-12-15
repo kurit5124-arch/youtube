@@ -1,0 +1,5 @@
+wild_eat … "Giraffe eating leaves.webm" Lennart Hessel / Wikimedia Commons / CC BY 3.0
+zoo_stand, zoo_pair … "Leipzig - Zoo - Afrika - Giraffa camelopardalis rothschildi v 01 ies.webm" Frank Vincentz / Wikimedia Commons / CC BY-SA 3.0
+stand_full, neck_eat, neck_body, head … "Žirafa v ZOO Ljubljana.ogv" MZaplotnik / Wikimedia Commons / CC BY 3.0
+drink … "Uganda-Giraffe (Giraffa camelopardalis rothschildi) trinkt an einer Wasserstelle im Murchison Falls Nationalpark in Uganda.webm" flowcomm (Flickr) / Wikimedia Commons / CC BY 2.0
+（どれも元の動画から切り出して縮小・再エンコードしたもの）

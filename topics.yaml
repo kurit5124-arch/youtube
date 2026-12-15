@@ -852,3 +852,48 @@
   outro_clips: [assets/clips/flamingo/bath.mp4@0-14, assets/clips/flamingo/flock_wild.mp4@0-11.7]
   youtube_title: フラミンゴが片足で立つ本当の理由 #shorts #動物 #雑学
   tags: [フラミンゴ, 動物, 雑学, 豆知識, 片足, shorts]
+
+- title: キリンがほとんど寝ない本当の理由
+  header: 動物の雑学
+  headline: "ほとんど寝ないのは\n{キリン}の秘密"
+  label: キリン
+  emoji: 🦒
+  style: viral_clip
+  voice: {name: ja-JP-KeitaNeural, rate: "+12%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/monkeys_spinning_monkeys.mp3
+  bgm_volume: 0.3
+  bgm_credit: "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits:
+    - "Lennart Hessel / Wikimedia Commons / CC BY 3.0"
+    - "Frank Vincentz / Wikimedia Commons / CC BY-SA 3.0"
+    - "MZaplotnik / Wikimedia Commons / CC BY 3.0"
+    - "flowcomm (Flickr) / Wikimedia Commons / CC BY 2.0"
+  hook: キリンは、1日に何時間寝るのか。実は、ほとんど寝ない。
+  hook_quip: 寝不足ってレベルちゃうで。
+  hook_clips: [assets/clips/giraffe/wild_eat.mp4@0-10, assets/clips/giraffe/stand_full.mp4@0-8]
+  points:
+    - text: 寝転ぶとライオンに狙われる
+      label: 秘密①
+      narration: 野生のキリンが眠るのは、1回に数分ずつ。体が大きすぎて、寝転ぶと、起きるのに時間がかかる。そのすきに、ライオンに狙われるんよ。
+      quip: 水を飲むときも、この無防備さやで。
+      clips: [assets/clips/giraffe/wild_eat.mp4@10-20, assets/clips/giraffe/drink.mp4@0-3.3, assets/clips/giraffe/wild_eat.mp4@20-31]
+    - text: 首の骨は人間と同じ7個
+      label: 秘密②
+      narration: あの長い首の骨、実は人間と同じ「7個」しかない。そのかわり、1個1個がめちゃくちゃ長い。
+      quip: 数は、ふつうやったんかい。
+      clips: [assets/clips/giraffe/neck_body.mp4@0-16, assets/clips/giraffe/zoo_stand.mp4@0-12]
+    - text: 舌は50cmで黒っぽい
+      label: 秘密③
+      narration: 舌の長さは、およそ50センチ。しかも色は黒っぽい。日焼けを防ぐためと考えられとる。
+      quip: 舌まで、日焼け対策しとるんや。
+      clips: [assets/clips/giraffe/head.mp4@0-7, assets/clips/giraffe/neck_eat.mp4@0-17]
+    - text: 心臓は11kgで血圧は人の2倍以上
+      label: 秘密④
+      narration: 頭まで血を送るために、心臓の重さは約11キロ。血圧は、人間の2倍以上もある。
+      quip: 首が長いのも、ラクやないんやな。
+      clips: [assets/clips/giraffe/zoo_pair.mp4@0-20, assets/clips/giraffe/zoo_stand.mp4@12-24]
+  outro: ほかの動物の秘密も知りたかったら、「チャンネル登録」しといてな。
+  outro_label: SEE YOU
+  outro_clips: [assets/clips/giraffe/stand_full.mp4@8-15, assets/clips/giraffe/neck_eat.mp4@6-17]
+  youtube_title: キリンがほとんど寝ない本当の理由 #shorts #動物 #雑学
+  tags: [キリン, 動物, 雑学, 豆知識, 睡眠, shorts]
