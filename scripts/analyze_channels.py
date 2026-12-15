@@ -19,6 +19,8 @@ import sys
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from analyze_trending import JST, KEY, details, get  # noqa: E402
 
+SPACE_QUERIES = ["宇宙 #shorts", "宇宙 雑学", "宇宙 解説", "科学 雑学", "科学 #shorts", "もしも 地球",
+                 "ブラックホール", "太陽系", "惑星", "物理 雑学", "宇宙 もしも", "天文 #shorts", "NASA 解説", "月 雑学"]
 QUERIES = ["雑学 #shorts", "豆知識 #shorts", "雑学", "知識 #shorts", "歴史 雑学", "動物 雑学",
            "宇宙 雑学", "地理 雑学", "今日は何の日", "雑学クイズ", "トリビア", "科学 雑学"]
 
@@ -95,7 +97,8 @@ def main() -> None:
     if not KEY:
         sys.exit("YT_API_KEY がありません")
     pop, new = [], []
-    for q in QUERIES:
+    qs = SPACE_QUERIES if len(sys.argv) > 1 and sys.argv[1] == "space" else QUERIES
+    for q in qs:
         pop += channel_ids(q, "viewCount", 1)
         new += channel_ids(q, "date", 2)
     ids = list(dict.fromkeys(pop + new))
@@ -108,7 +111,7 @@ def main() -> None:
         if p:
             profs.append(p)
     profs.sort(key=lambda p: -p["median_views"])
-    growing = [p for p in profs if p["median_views"] >= 50_000]
+    growing = [p for p in profs if p["median_views"] >= 30_000]
     stuck = [p for p in profs if p["median_views"] < 2_000]
 
     def med(group, key, fmt="{:,.0f}"):
@@ -117,7 +120,7 @@ def main() -> None:
 
     L = ["# 伸びている雑学チャンネルと、伸びていないチャンネルの比較",
          f"作成：{dt.datetime.now(JST):%Y-%m-%d %H:%M}／分析したチャンネル {len(profs)}（各チャンネルの最近のショート最大20本）",
-         "", f"- 伸びている：最近の動画の再生数（中央値）5万回以上 … {len(growing)} チャンネル",
+         "", f"- 伸びている：最近の動画の再生数（中央値）3万回以上 … {len(growing)} チャンネル",
          f"- 伸びていない：同 2,000回未満 … {len(stuck)} チャンネル", "",
          "| | 伸びている | 伸びていない |", "|---|---|---|",
          f"| 最近の再生数（中央値） | {med(growing, 'median_views')} | {med(stuck, 'median_views')} |",
