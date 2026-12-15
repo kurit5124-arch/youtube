@@ -24,7 +24,6 @@
 #     cta: true … 「チャンネル登録」「高評価」のボタンを指がタップする演出（最後の場面に）
 #     recon: 出来事を 3D で再現（ball_over_gate / bike_collision / train_station / crowded_train / vote_scale / post_box）
 #   選択肢の場面: choices: [Aの言葉, Bの言葉]
-
 - title: 小学生の自転車事故で賠償9500万円
   header: 納得できない判決
   subheader: '実話ファイル #1'
@@ -4072,5 +4071,1419 @@
 
 
     #納得できない判決 #実話 #裁判 #最高裁 #郵便法 #違憲判決
+
+    '
+- title: 親殺しだけ重い罰は平等？
+  header: 納得できない判決
+  subheader: '実話ファイル #30'
+  youtube_title: '【結論：違憲】親を殺したら死刑か無期だけ…最高裁が違憲と判断 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 結論、憲法違反。親を殺した時だけ、死刑か無期懲役しかない法律がありました。
+    art:
+      bg: courtroom
+      big: 結論：違憲
+      big_color: &id004
+      - 80
+      - 200
+      - 255
+      big_y: 1010
+      cast:
+      - who: woman
+        expr: sad
+        x: 0.25
+        y: 1830
+        scale: 0.9
+        fx: 💧
+      - who: judge
+        expr: serious
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+        fx: ⚖️
+  - label: 事件
+    narration: 長い間、父親からひどい虐待を受けていた娘が、ついに父親を殺してしまいました。
+    art:
+      bg: home
+      speaker: 0
+      cast:
+      - who: woman
+        expr: sad
+        x: 0.5
+      fx: 💧
+  - label: 当時の刑法
+    narration: 当時の刑法200条では、親を殺した場合、死刑か無期懲役しか選べませんでした。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: judge
+        expr: serious
+        x: 0.5
+      big: 死刑か無期
+      big_y: 1580
+      big_color: &id005
+      - 255
+      - 90
+      - 90
+  - label: 1973年 最高裁
+    narration: 1973年、最高裁は、この決まりは刑が重すぎて、法の下の平等に反すると判断しました。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 判　決
+      doc_sub: 主　文
+      stamp: 判決
+      big: 違憲
+      cast: []
+  - label: その後
+    narration: 娘には執行猶予がつき、この条文は1995年に、法律から削除されました。
+    art:
+      bg: street
+      speaker: 0
+      cast:
+      - who: woman
+        expr: worried
+        x: 0.5
+      big: 条文削除
+      big_y: 1580
+      big_color: *id004
+  - label: 賛成の声
+    narration: 事情を考えれば、重すぎる罰はおかしい、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: woman
+        expr: worried
+        x: 0.32
+      - who: man
+        expr: serious
+        x: 0.72
+        flip: true
+  - label: 反対の声
+    narration: 一方で、親を大切にする気持ちを、法律で守るべきだ、という考えもありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: &id006
+    - 納得できる
+    - 納得できない
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: &id007
+      bg: home
+      speaker: 0
+      cta: true
+      cast:
+      - who: woman
+        expr: happy
+        x: 0.28
+        scale: 0.85
+        y: 1850
+      - who: man
+        expr: happy
+        x: 0.72
+        scale: 0.85
+        y: 1850
+        flip: true
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 違憲判決
+  - 尊属殺
+  - 法の下の平等
+  - shorts
+  description: '長年ひどい扱いを受けた娘が、父親を殺してしまった事件。当時の法律では、死刑か無期懲役しかありませんでした。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    かつての刑法200条は、親など（尊属）を殺した場合、死刑か無期懲役しか選べない決まりでした。
+
+    長年、父親からひどい虐待を受けていた娘が、父親を殺してしまった事件で、1973年、最高裁大法廷は、この決まりは刑が重すぎて憲法14条（法の下の平等）に違反すると判断しました。
+
+    娘には執行猶予つきの判決が言い渡されました。
+
+    この条文は、1995年の刑法改正で削除されました。
+
+
+    ※報道や判決文をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #違憲判決 #尊属殺 #法の下の平等
+
+    '
+  next_teaser: 性別を変えるのに手術は必要？
+- title: 性別を変えるのに手術は必要？
+  header: 納得できない判決
+  subheader: '実話ファイル #31'
+  youtube_title: '【結論：違憲】性別変更に「手術が必要」は憲法違反 最高裁が全員一致 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 結論、憲法違反。性別を変えるのに、手術を求める決まりは、違憲と判断されました。
+    art:
+      bg: courtroom
+      big: 結論：違憲
+      big_color: *id004
+      big_y: 1010
+      cast:
+      - who: woman
+        expr: worried
+        x: 0.25
+        y: 1830
+        scale: 0.9
+        fx: ❓
+      - who: man2
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+        fx: ❗
+  - label: 特例法
+    narration: 法律では、戸籍の性別を変える条件に、生殖機能がないこと、がありました。
+    art:
+      bg: home
+      speaker: 0
+      cast:
+      - who: woman
+        expr: worried
+        x: 0.5
+  - label: つまり
+    narration: 多くの場合、体にメスを入れる手術を受けないと、性別を変えられなかったのです。
+    art:
+      bg: hospital
+      speaker: 0
+      cast:
+      - who: woman
+        expr: sad
+        x: 0.5
+      big: 手術が必要
+      big_y: 1580
+      big_color: *id005
+  - label: 2023年 最高裁
+    narration: 2023年、最高裁は、裁判官15人全員一致で、この条件は憲法違反だと判断しました。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 判　決
+      doc_sub: 主　文
+      stamp: 判決
+      big: 全員一致で違憲
+      cast: []
+  - label: 理由
+    narration: 体を傷つけない自由を、強く制限しすぎている、というのが理由です。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: judge
+        expr: serious
+        x: 0.5
+  - label: 賛成の声
+    narration: 体に負担の大きい手術を強いるのはおかしい、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: woman
+        expr: worried
+        x: 0.32
+      - who: man
+        expr: serious
+        x: 0.72
+        flip: true
+  - label: 反対の声
+    narration: 一方で、社会の混乱を心配する声や、国会で決めるべきだ、という意見もありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: *id006
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *id007
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 違憲判決
+  - 性別変更
+  - 特例法
+  - shorts
+  description: '戸籍の性別を変えるには、生殖機能をなくす手術が必要。この決まりに、最高裁が判断を示しました。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    性同一性障害特例法では、戸籍の性別を変える条件の一つに「生殖腺がないこと、または生殖機能を永続的に欠くこと」（生殖不能要件）がありました。多くの場合、手術が必要になります。
+
+    2023年10月25日、最高裁大法廷は、裁判官15人全員一致で、この要件は憲法13条（自分の体を傷つけられない自由）に違反すると判断しました。
+
+    見た目に関する要件（外観要件）については、高裁で審理をやり直すことになりました。
+
+
+    ※報道や判決文をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #違憲判決 #性別変更 #特例法
+
+    '
+  next_teaser: 職場のトイレ、使っちゃダメ？
+- title: 職場の女性トイレ、使っちゃダメ？
+  header: 納得できない判決
+  subheader: '実話ファイル #32'
+  youtube_title: '【結論：違法】職場のトイレ制限に最高裁「違法」 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 結論、違法。職場でトイレの使用を制限したことに、最高裁が判断を示しました。
+    art:
+      bg: courtroom
+      big: 結論：違法
+      big_color: *id004
+      big_y: 1010
+      cast:
+      - who: woman
+        expr: worried
+        x: 0.25
+        y: 1830
+        scale: 0.9
+        fx: 🚻
+      - who: man2
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+        fx: ❗
+  - label: 職場で
+    narration: ある役所で働く、トランスジェンダーの女性職員がいました。
+    art:
+      bg: home
+      speaker: 0
+      cast:
+      - who: woman
+        expr: neutral
+        x: 0.5
+  - label: 制限
+    narration: 職場の女性トイレは、自分のいる階から、2階以上離れた所しか使えない、と決められました。
+    art:
+      bg: street
+      speaker: 0
+      cast:
+      - who: woman
+        expr: sad
+        x: 0.5
+      big: 2階以上離れた所
+      big_y: 1580
+      big_color: *id005
+  - label: 2023年 最高裁
+    narration: 2023年、最高裁は、この制限を認めた判断は違法だと、全員一致で判断しました。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 判　決
+      doc_sub: 主　文
+      stamp: 判決
+      big: 違法
+      cast: []
+  - label: ポイント
+    narration: ただし、裁判官は、駅など誰でも使うトイレについての判断ではない、とも述べています。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: judge
+        expr: serious
+        x: 0.5
+      big: 職場の話
+      big_y: 1580
+      big_color: *id004
+  - label: 賛成の声
+    narration: 長年トラブルもなかったのに、制限するのはおかしい、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: woman
+        expr: worried
+        x: 0.32
+      - who: man
+        expr: serious
+        x: 0.72
+        flip: true
+  - label: 反対の声
+    narration: 一方で、ほかの職員の気持ちも考えるべきだ、という意見もありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: *id006
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *id007
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - トイレ
+  - トランスジェンダー
+  - 職場
+  - shorts
+  description: 'トランスジェンダーの職員が、職場の女性トイレの使用を制限された問題。最高裁の判断は？
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    経済産業省で働く、トランスジェンダー女性の職員が、職場のある階から2階以上離れた女性トイレしか使えないよう制限されていました。
+
+    2023年7月11日、最高裁は、この制限を認めた人事院の判定は違法だと、裁判官全員一致で判断しました。
+
+    長年トラブルがなかったことや、ほかの職員への具体的な説明・調整が十分でなかったことなどが理由です。
+
+    裁判官の補足意見では、不特定多数が使う公共施設のトイレについての判断ではない、とも述べられています。
+
+
+    ※報道や判決文をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #トイレ #トランスジェンダー #職場
+
+    '
+  next_teaser: バイトにはボーナスなし？
+- title: バイトにはボーナスなし？
+  header: 納得できない判決
+  subheader: '実話ファイル #33'
+  youtube_title: '【結論：不合理ではない】バイトにボーナスなしはOK？最高裁の判断 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 結論、アルバイトにボーナスがなくても、不合理とまではいえない、と判断されました。
+    art:
+      bg: courtroom
+      big: 結論：不合理ではない
+      big_color: *id004
+      big_y: 1010
+      cast:
+      - who: man2
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+        fx: 💴
+      - who: woman
+        expr: angry
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+        fx: 💢
+  - label: 訴え
+    narration: 正社員にはボーナスや退職金があるのに、非正規にはない、という差を訴えた裁判がありました。
+    art:
+      bg: home
+      speaker: 0
+      cast:
+      - who: woman
+        expr: angry
+        x: 0.5
+      fx: 💢
+  - label: 2020年 最高裁
+    narration: 2020年10月、最高裁は、ボーナスや退職金がないことは、不合理とまではいえない、と判断しました。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 判　決
+      doc_sub: 主　文
+      stamp: 判決
+      big: 不合理ではない
+      cast: []
+  - label: でも2日後
+    narration: ところが2日後、別の裁判では、手当や休みがないのは不合理だ、と判断しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: judge
+        expr: serious
+        x: 0.5
+      big: 手当の差は不合理
+      big_y: 1580
+      big_color: *id004
+  - label: 違いは？
+    narration: 仕事の内容や責任の違い、その待遇が何のためにあるのか、で結論が分かれたのです。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man
+        expr: worried
+        x: 0.5
+  - label: 賛成の声
+    narration: 同じように働いているのに、差があるのはおかしい、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: woman
+        expr: angry
+        x: 0.32
+      - who: man
+        expr: worried
+        x: 0.72
+        flip: true
+  - label: 反対の声
+    narration: 一方で、責任や異動の有無が違うなら、差があっても仕方ない、という意見もありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: *id006
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *id007
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 非正規
+  - 同一労働同一賃金
+  - ボーナス
+  - shorts
+  description: '正社員にはボーナスや退職金があるのに、非正規にはない。この差は許される？
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    2020年10月13日、最高裁は、大学のアルバイト職員にボーナスがないこと、駅の売店で働く契約社員に退職金がないことについて、仕事内容や責任の違いなどから「不合理とまではいえない」と判断しました。
+
+    一方、2日後の10月15日、最高裁は、日本郵便の契約社員に、扶養手当や年末年始の勤務手当、夏休み・冬休みなどがないことは「不合理」だと判断しました。
+
+    同じ「非正規の格差」でも、待遇の種類によって結論が分かれました。
+
+
+    ※報道や判決文をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #非正規 #同一労働同一賃金 #ボーナス
+
+    '
+  next_teaser: 水俣病と認められたのに、賠償なし？
+- title: 水俣病と認められたのに賠償なし？
+  header: 納得できない判決
+  subheader: '実話ファイル #34'
+  youtube_title: '【結論：請求棄却】水俣病と認められたのに、時間切れで賠償なし #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 結論、水俣病だと認められたのに、賠償はゼロ。理由は、時間切れでした。
+    art:
+      bg: courtroom
+      big: 結論：請求棄却
+      big_color: *id004
+      big_y: 1010
+      cast:
+      - who: elder_man
+        expr: sad
+        x: 0.25
+        y: 1830
+        scale: 0.9
+        fx: 💧
+      - who: elder_woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+        fx: ❗
+  - label: 裁判
+    narration: 水俣病の救済から外された人たちが、国や県、原因企業に賠償を求めました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: worried
+        x: 0.32
+      - who: elder_woman
+        expr: worried
+        x: 0.72
+        flip: true
+  - label: 2024年 熊本地裁
+    narration: 2024年、熊本地裁は、原告のうち25人を水俣病だと認めました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: judge
+        expr: serious
+        x: 0.5
+      big: 25人を水俣病と認定
+      big_y: 1580
+      big_color: *id004
+  - label: でも
+    narration: しかし、20年たつと賠償を求められなくなる、除斥期間を過ぎているとして、全員の訴えを退けました。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 判　決
+      doc_sub: 主　文
+      stamp: 判決
+      big: 時間切れ
+      cast: []
+  - label: 別の裁判では
+    narration: 一方、その半年前の大阪地裁では、原告全員を水俣病と認め、賠償を命じていました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: woman
+        expr: shock
+        x: 0.5
+      big: 判断が分かれた
+      big_y: 1580
+      big_color: *id005
+  - label: 賛成の声
+    narration: 病気と認めたのに時間切れはおかしい、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: elder_woman
+        expr: angry
+        x: 0.32
+      - who: man
+        expr: worried
+        x: 0.72
+        flip: true
+  - label: 反対の声
+    narration: 一方で、法律の期限は守るべきだ、という考えもありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: *id006
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *id007
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 水俣病
+  - 除斥期間
+  - 公害
+  - 熊本地裁
+  - shorts
+  description: '裁判所が水俣病だと認めたのに、賠償は認められなかった。理由は「時間切れ」でした。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    2024年3月22日、熊本地裁は、水俣病被害者救済法の対象外とされた人たち144人が、国や熊本県、原因企業に賠償を求めた裁判で、原告全員の訴えを退けました。
+
+    そのうち25人については水俣病だと認めましたが、不法行為から20年たつと賠償を求める権利が消える「除斥期間」を過ぎているとして、請求は認められませんでした。
+
+    一方、2023年9月の大阪地裁は、同じような裁判で原告全員を水俣病と認め、賠償を命じていました。
+
+
+    ※報道や判決文をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #水俣病 #除斥期間 #公害 #熊本地裁
+
+    '
+  next_teaser: アスベストの被害、国の責任は？
+- title: アスベストの被害、国の責任は？
+  header: 納得できない判決
+  subheader: '実話ファイル #35'
+  youtube_title: '【結論：国に責任】建設現場のアスベスト被害 最高裁が国の責任を認める #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 結論、国に責任あり。建設現場のアスベスト被害で、最高裁が国の責任を認めました。
+    art:
+      bg: courtroom
+      big: 結論：国に責任
+      big_color: *id004
+      big_y: 1010
+      cast:
+      - who: elder_man
+        expr: sad
+        x: 0.25
+        y: 1830
+        scale: 0.9
+        fx: 😷
+      - who: man2
+        expr: serious
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+        fx: ⚖️
+  - label: アスベスト
+    narration: アスベストは、昔、建物の材料に多く使われ、吸い込むと、肺の重い病気になることがあります。
+    art:
+      bg: street
+      speaker: 0
+      cast:
+      - who: man2
+        expr: worried
+        x: 0.5
+      fx: 😷
+  - label: 被害
+    narration: 長年、建設現場で働いた人たちが病気になり、国やメーカーを訴えました。
+    art:
+      bg: hospital
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: sad
+        x: 0.5
+      fx: 💧
+  - label: 2021年 最高裁
+    narration: 2021年、最高裁は、国がマスクの着用などを義務づけなかったのは違法だと判断しました。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 判　決
+      doc_sub: 主　文
+      stamp: 判決
+      big: 国に責任
+      cast: []
+  - label: 一人親方も
+    narration: 会社に雇われていない、一人親方も、救済の対象になりました。
+    art:
+      bg: street
+      speaker: 0
+      cast:
+      - who: man
+        expr: happy
+        x: 0.5
+      big: 一人親方も
+      big_y: 1580
+      big_color: *id004
+  - label: その後
+    narration: その後、被害者に最大1300万円の給付金を支払う法律ができました。
+    art:
+      bg: home
+      speaker: 0
+      cast:
+      - who: elder_woman
+        expr: neutral
+        x: 0.5
+      big: 最大1300万円
+      big_y: 1580
+      big_color: *id004
+  - label: 賛成の声
+    narration: もっと早く対策できたはずだ、遅すぎる、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: angry
+        x: 0.32
+      - who: woman
+        expr: worried
+        x: 0.72
+        flip: true
+  - label: 反対の声
+    narration: 一方で、税金で払う以上、範囲は慎重に決めるべきだ、という意見もありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: *id006
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *id007
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - アスベスト
+  - 建設
+  - 国の責任
+  - shorts
+  description: '建設現場でアスベストを吸い、病気になった人たち。国に責任はあるのか、最高裁が判断しました。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    2021年5月17日、最高裁は、建設現場でアスベスト（石綿）を吸って肺の病気などになった元作業員らの裁判で、国が防じんマスクの着用などを義務づけなかったのは違法だとして、国の賠償責任を認めました。
+
+    建材メーカーの責任も一部認められました。
+
+    会社に雇われていない「一人親方」も救済の対象とされました。
+
+    その後、国は和解を進め、被害者に最大1300万円の給付金を支払う法律ができました。
+
+
+    ※報道や判決文をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #アスベスト #建設 #国の責任
+
+    '
+  next_teaser: 君が代を歌わないと処分？
+- title: 君が代を歌わないと処分？
+  header: 納得できない判決
+  subheader: '実話ファイル #36'
+  youtube_title: '【結論：合憲】卒業式で起立・斉唱の命令は合憲 最高裁 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 結論、合憲。卒業式で、起立して君が代を歌えという命令は、憲法に違反しない、と判断されました。
+    art:
+      bg: school
+      big: 結論：合憲
+      big_color: *id004
+      big_y: 1010
+      cast:
+      - who: man2
+        expr: worried
+        x: 0.25
+        y: 1830
+        scale: 0.9
+        fx: 🎵
+      - who: man
+        expr: serious
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+        fx: ❗
+  - label: 卒業式
+    narration: 公立高校の先生が、卒業式で、起立して君が代を歌うよう命令されました。
+    art:
+      bg: school
+      speaker: 0
+      cast:
+      - who: man2
+        expr: worried
+        x: 0.5
+  - label: 拒否
+    narration: 先生は、自分の考えに反するとして起立せず、定年後の再雇用を認められませんでした。
+    art:
+      bg: school
+      speaker: 0
+      cast:
+      - who: man2
+        expr: sad
+        x: 0.5
+      big: 再雇用されず
+      big_y: 1580
+      big_color: *id005
+  - label: 2011年 最高裁
+    narration: 2011年、最高裁は、この命令は思想や良心の自由に反しない、と判断しました。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 判　決
+      doc_sub: 主　文
+      stamp: 判決
+      big: 合憲
+      cast: []
+  - label: ただし
+    narration: その後の判決では、重すぎる処分は慎重に考えるべきだ、とも判断しています。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: judge
+        expr: serious
+        x: 0.5
+      big: 処分は慎重に
+      big_y: 1580
+      big_color: *id004
+  - label: 賛成の声
+    narration: 心の中の考えまで、命令で縛るべきではない、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man2
+        expr: angry
+        x: 0.32
+      - who: woman
+        expr: worried
+        x: 0.72
+        flip: true
+  - label: 反対の声
+    narration: 一方で、公務員として、学校の決まりには従うべきだ、という意見もありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: *id006
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *id007
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 君が代
+  - 思想良心の自由
+  - 教員
+  - shorts
+  description: '卒業式で、君が代を起立して歌うよう命じられた先生。この命令は、思想や良心の自由に反する？
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    公立高校の元教員が、卒業式で君が代の起立・斉唱をするようにとの校長の命令に従わず、定年後の再雇用を認められなかったとして訴えました。
+
+    2011年5月30日、最高裁は、この命令は思想・良心の自由を間接的に制約する面はあるものの、式を円滑に進めるためなどの必要性があり、憲法19条に違反しないと判断しました。
+
+    その後、2012年1月の最高裁判決では、命令違反への処分について、戒告は許されるが、減給や停職は慎重に考えるべきだ、という判断も示されています。
+
+
+    ※報道や判決文をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #君が代 #思想良心の自由 #教員
+
+    '
+  next_teaser: 一審は無罪、そして逆転
+- title: 一審は無罪、高裁で逆転有罪
+  header: 納得できない判決
+  subheader: '実話ファイル #37'
+  youtube_title: '【結論：逆転有罪】一審無罪から高裁で懲役10年 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 結論、逆転有罪。一審の無罪判決が、高裁でくつがえりました。
+    art:
+      bg: courtroom
+      big: 結論：逆転有罪
+      big_color: *id004
+      big_y: 1010
+      cast:
+      - who: woman
+        expr: sad
+        x: 0.25
+        y: 1830
+        scale: 0.9
+        fx: 💧
+      - who: judge
+        expr: serious
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+        fx: ⚖️
+  - label: 2019年 一審
+    narration: 2019年、ある性被害の裁判で、裁判所は、同意がなかったことは認めました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: judge
+        expr: serious
+        x: 0.5
+  - label: でも無罪
+    narration: しかし、抵抗できない状態だったとまではいえない、として、無罪にしました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: woman
+        expr: shock
+        x: 0.5
+      big: 一審 無罪
+      big_y: 1580
+      big_color: *id005
+  - label: 広がる声
+    narration: この判決をきっかけに、花を持って抗議する、フラワーデモが全国に広がりました。
+    art:
+      bg: street
+      speaker: 0
+      cast:
+      - who: woman
+        expr: worried
+        x: 0.32
+      - who: elder_woman
+        expr: sad
+        x: 0.72
+        flip: true
+      fx: 💐
+  - label: 2020年 高裁
+    narration: 2020年、高裁は、抵抗できない状態だったと認め、懲役10年の判決を言い渡しました。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 判　決
+      doc_sub: 主　文
+      stamp: 判決
+      big: 逆転有罪
+      cast: []
+  - label: 法律も変わった
+    narration: そして2023年、刑法が改正され、不同意性交等罪ができました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man2
+        expr: serious
+        x: 0.5
+      big: 不同意性交等罪
+      big_y: 1580
+      big_color: *id004
+  - label: 賛成の声
+    narration: 同意がないのに無罪はおかしい、という声が多く上がりました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: woman
+        expr: angry
+        x: 0.32
+      - who: man
+        expr: worried
+        x: 0.72
+        flip: true
+  - label: 反対の声
+    narration: 一方で、刑事裁判では、法律の条件を厳しく見るべきだ、という意見もありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: *id006
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *id007
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 性犯罪
+  - 刑法改正
+  - 不同意性交等罪
+  - 逆転判決
+  - shorts
+  description: '性被害を訴えた裁判で、一審は無罪。社会に大きな議論が起き、高裁で判断が逆転しました。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    当時19歳の娘への性的な被害で、父親が起訴された裁判で、2019年3月、名古屋地裁岡崎支部は、娘が同意していなかったことは認めたものの、「抵抗できない状態」だったとまではいえないとして、無罪を言い渡しました。
+
+    この判決をきっかけに、性暴力に抗議する「フラワーデモ」が全国に広がりました。
+
+    2020年3月、名古屋高裁は、抵抗できない状態だったと認めて一審を取り消し、懲役10年を言い渡しました。その後、最高裁で確定したと報じられています。
+
+    2023年には刑法が改正され、「不同意性交等罪」ができました。
+
+
+    ※報道や判決文をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #性犯罪 #刑法改正 #不同意性交等罪 #逆転判決
+
+    '
+  next_teaser: 外国人に選挙権はない？
+- title: 外国人に選挙権はない？
+  header: 納得できない判決
+  subheader: '実話ファイル #38'
+  youtube_title: '【結論：憲法は保障せず】外国人の地方選挙権 最高裁の判断 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 結論、外国人の地方選挙権は、憲法では保障されていない。でも、続きがあります。
+    art:
+      bg: street
+      big: 結論：憲法は保障せず
+      big_color: *id004
+      big_y: 1010
+      cast:
+      - who: man
+        expr: worried
+        x: 0.25
+        y: 1830
+        scale: 0.9
+        fx: 🗳️
+      - who: woman
+        expr: shock
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+        fx: ❓
+  - label: 訴え
+    narration: 日本で生まれ育った外国籍の人たちが、地方選挙で投票させてほしい、と訴えました。
+    art:
+      bg: street
+      speaker: 0
+      cast:
+      - who: man
+        expr: worried
+        x: 0.5
+  - label: 1995年 最高裁
+    narration: 1995年、最高裁は、憲法が地方選挙の選挙権を保障しているのは、日本国民だけだと判断しました。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 判　決
+      doc_sub: 主　文
+      stamp: 判決
+      big: 請求棄却
+      cast: []
+  - label: でも
+    narration: 一方で、永住者などに、法律で選挙権を与えることは、憲法で禁止されていない、とも述べました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: judge
+        expr: serious
+        x: 0.5
+      big: 法律なら可能
+      big_y: 1580
+      big_color: *id004
+  - label: その後
+    narration: ただし、そうした法律は、今もできていません。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man2
+        expr: neutral
+        x: 0.5
+  - label: 賛成の声
+    narration: 税金を払い、地域で暮らしているのだから、投票できるべきだ、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man
+        expr: worried
+        x: 0.32
+      - who: woman
+        expr: serious
+        x: 0.72
+        flip: true
+  - label: 反対の声
+    narration: 一方で、選挙権は国籍とセットで考えるべきだ、という意見もありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: *id006
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *id007
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 選挙権
+  - 外国人
+  - 地方参政権
+  - shorts
+  description: '日本に長く住む外国人に、地方選挙の選挙権はある？最高裁の答えは、少し意外なものでした。
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    日本で生まれ育った在日韓国人の人たちが、地方選挙の選挙人名簿に載せるよう求めた裁判で、1995年2月28日、最高裁は、憲法が地方選挙の選挙権を保障しているのは日本国民だけだとして、訴えを退けました。
+
+    一方で、永住者など、地域と特に深い関わりのある外国人に、法律で地方選挙の選挙権を与えることは、憲法で禁止されていない、とも述べました。
+
+    ただし、実際にそうした法律はできていません。
+
+
+    ※報道や判決文をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #選挙権 #外国人 #地方参政権
+
+    '
+  next_teaser: 外国籍だと管理職になれない？
+- title: 外国籍だと管理職になれない？
+  header: 納得できない判決
+  subheader: '実話ファイル #39'
+  youtube_title: '【結論：合憲】外国籍の職員は管理職試験を受けられない 最高裁 #shorts'
+  bgm: assets/bgm_dark/01_serious_ambient.mp3
+  category_id: 27
+  scenes:
+  - label: 実話
+    narration: 結論、合憲。外国籍の職員が、管理職の試験を受けられないのは、憲法違反ではない、と判断されました。
+    art:
+      bg: courtroom
+      big: 結論：合憲
+      big_color: *id004
+      big_y: 1010
+      cast:
+      - who: woman
+        expr: shock
+        x: 0.25
+        y: 1830
+        scale: 0.9
+        fx: ❗
+      - who: man2
+        expr: serious
+        x: 0.75
+        y: 1830
+        scale: 0.9
+        flip: true
+        fx: ⚖️
+  - label: 訴え
+    narration: 東京都で保健師として働く、外国籍の職員が、管理職の試験を受けさせてもらえませんでした。
+    art:
+      bg: hospital
+      speaker: 0
+      cast:
+      - who: woman
+        expr: worried
+        x: 0.5
+  - label: 高裁では
+    narration: 二審の高裁は、受験させないのは違法だとして、40万円の慰謝料を命じました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: woman
+        expr: happy
+        x: 0.5
+      big: 二審 違法
+      big_y: 1580
+      big_color: *id004
+  - label: 2005年 最高裁
+    narration: しかし2005年、最高裁は、管理職には日本国民がつくことが想定されている、として逆転させました。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 判　決
+      doc_sub: 主　文
+      stamp: 判決
+      big: 合憲
+      cast: []
+  - label: 反対意見
+    narration: 15人の裁判官のうち、2人は、この判断に反対しました。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: judge
+        expr: serious
+        x: 0.5
+      big: 15人中2人が反対
+      big_y: 1580
+      big_color: *id005
+  - label: 賛成の声
+    narration: 同じように働き、能力があるのに、試験も受けられないのはおかしい、という声がありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: woman
+        expr: angry
+        x: 0.32
+      - who: man
+        expr: worried
+        x: 0.72
+        flip: true
+  - label: 反対の声
+    narration: 一方で、住民に強い権限を使う立場は、国民に限るべきだ、という意見もありました。
+    art:
+      bg: net
+      speaker: 0
+      cast:
+      - who: man2
+        expr: serious
+        x: 0.32
+      - who: elder_woman
+        expr: neutral
+        x: 0.72
+        flip: true
+  - label: あなたはどう思う？
+    text: この判決、納得できる？
+    choices: *id006
+    narration: この判決、あなたは納得できますか？Aなら納得、Bなら納得できない。
+  - label: 次回
+    narration: 次回もお楽しみに！高評価とコメント、よろしくお願いします！
+    art: *id007
+  tags:
+  - 納得できない判決
+  - 実話
+  - 裁判
+  - 最高裁
+  - 外国籍
+  - 公務員
+  - 管理職
+  - shorts
+  description: '役所で働く外国籍の職員が、管理職の試験を受けさせてもらえなかった。最高裁の判断は？
+
+    コメントに「A（納得できる）」か「B（納得できない）」と、理由を書いてください。
+
+
+    ■ 概要
+
+    東京都で保健師として働く特別永住者の職員が、日本国籍がないことを理由に、管理職選考の受験を認められなかったとして訴えました。
+
+    二審の東京高裁は、受験させなかったのは違法だとして、40万円の慰謝料を命じました。
+
+    2005年1月26日、最高裁大法廷は、公権力を使う仕事や重要な決定に関わる管理職には、日本国民がつくことが想定されているとして、都の対応は憲法に違反しないと判断しました。
+
+    15人のうち2人の裁判官は、反対意見を述べました。
+
+
+    ※報道や判決文をもとに要約しています。イラストはイメージです。
+
+    ※当事者の方や、特定の立場の人への誹謗中傷はおやめください。
+
+
+    #納得できない判決 #実話 #裁判 #最高裁 #外国籍 #公務員 #管理職
 
     '

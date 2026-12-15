@@ -903,6 +903,8 @@ class SceneAnimator:
                 self._mascot_big(img, t, talk)
             else:
                 self._avatar(img, t, talk)
+            if s.teaser:
+                self._teaser(img, t)
         elif s.kind == "outro":
             self._outro(img, d, t, talk)
         else:
@@ -920,6 +922,34 @@ class SceneAnimator:
         self._progress(out, t)
         return out
 
+    def _teaser(self, img: Image.Image, t: float) -> None:
+        """「次回予告」の帯（「次回」と言う少し前に、下から滑り込む）。"""
+        k = self._teaser_k(t)
+        if k <= 0:
+            return
+        bw, bh = 960, 250
+        band = Image.new("RGBA", (bw + 16, bh + 16), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(band)
+        bd.rounded_rectangle([12, 14, bw + 12, bh + 14], radius=36, fill=(0, 0, 0, 110))
+        bd.rounded_rectangle([0, 0, bw, bh], radius=36, fill=(26, 34, 80), outline=self.theme[3], width=10)
+        tag = "次回予告"
+        tf = self.f(56)
+        tw = tf.getlength(tag) + 60
+        bd.rounded_rectangle([40, 28, 40 + tw, 108], radius=20, fill=self.theme[3])
+        bd.text((40 + tw / 2, 68), tag, font=tf, fill=(26, 34, 80), anchor="mm")
+        f = self.f(84)
+        while f.getlength(self.s.teaser) > bw - 80 and f.size > 44:
+            f = self.f(f.size - 4)
+        _outlined(bd, (bw / 2, 172), self.s.teaser, f, fill=(255, 255, 255), stroke=INK, width=8)
+        pulse = 1 + 0.02 * math.sin(t * 8)
+        _paste_scaled(img, band, W / 2, 1460 + (1 - k) * 700, pulse)
+
+    def _teaser_k(self, t: float) -> float:
+        if not self.s.teaser:
+            return 0.0
+        t_in = max(0.0, self._word_time("次回", 0.85) - 0.45)
+        return max(0.0, min(1.0, (t - t_in) / 0.35))
+
     def _mascot_big(self, img: Image.Image, t: float, talk: float) -> None:
         """投票の場面：ハンケツくんが大きく出てきて、最後の決めぜりふで木づちを鳴らす。"""
         k = _ease_back((t - 0.1) / 0.4)
@@ -930,11 +960,12 @@ class SceneAnimator:
         expr = "happy" if t > hit else "neutral"
         im = illust.mascot(expr, talk > 0.25, (t + 0.7) % 3.1 < 0.12)
         bob = math.sin(t * 4) * 10 - talk * 14 - jump
-        _paste_scaled(img, im, W / 2, 1650 + bob, 1.15 * k, angle=math.sin(t * 3) * 4)
+        dy = 230 * _ease_out(self._teaser_k(t))  # 次回予告の帯に場所をゆずる
+        _paste_scaled(img, im, W / 2, 1650 + dy + bob, 1.15 * k, angle=math.sin(t * 3) * 4)
         mal = emoji_image("🔨", 150)
         if mal is not None:
             swing = -40 + 75 * _ease_out((t - hit + 0.15) / 0.15) if t > hit - 0.15 else -40
-            _paste_scaled(img, mal, W / 2 + 230, 1600 + bob, k, angle=swing)
+            _paste_scaled(img, mal, W / 2 + 230, 1600 + dy + bob, k, angle=swing)
 
     # --- 種類ごとの描き方
     def _hook(self, img, d, t, talk):

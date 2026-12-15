@@ -34,9 +34,12 @@ def plan_story(st: dict, date: dt.date) -> VideoPlan:
             narr = _s(sc["narration"])
             if not end_cta:  # 投票で終わる。最後の一言で最初の問いに戻る（ループ）
                 narr += st.get("catchphrase", CATCHPHRASE)
+            teaser = st.get("next_teaser", "")
+            if teaser:  # 次の回へのバトン（シリーズを続けて見てもらい、登録につなげる）
+                narr += f"次回、{teaser}" + ("" if teaser.endswith(("？", "?", "！")) else "。")
             scenes.append(Scene(kind="case", label=sc.get("label", "あなたはどう思う？"), text=sc["text"],
                                 choices=[f"A {sc['choices'][0]}", f"B {sc['choices'][1]}"],
-                                narration=narr))
+                                narration=narr, teaser=teaser))
         else:
             # 字幕は読み上げとまったく同じ文にする（captions: summary のときだけ text の要約を出す）
             narr = _s(sc["narration"])

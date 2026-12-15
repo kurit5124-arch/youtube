@@ -21,6 +21,7 @@ class Scene:
     art: dict = field(default_factory=dict)  # イラストの指定（背景・登場人物・表情。shorts/illust.py）
     sub: str = ""                # 補足（ドキュメンタリー: 場所や話し手）
     badge: str = ""              # reveal のとき正解の選択肢の右に出す文字（既定: 正解）
+    teaser: str = ""             # 投票の場面の最後に出す「次回予告」（シリーズで次も見てもらう）
 
 
 @dataclass
