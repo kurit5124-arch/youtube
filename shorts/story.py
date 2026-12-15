@@ -11,6 +11,8 @@ from .models import Scene, VideoPlan
 
 
 EARLY_CTA = "チャンネル登録と高評価して見てね！"
+# 最後の「次回予告」のあとに、登録する理由といっしょにお願いする（ただ「登録して」より登録されやすい）
+END_SUB = "見逃さないように、チャンネル登録してね！"
 CATCHPHRASE = "判決は、キミに任せたのだ！"   # 毎回の締めの決めぜりふ
 
 
@@ -37,6 +39,7 @@ def plan_story(st: dict, date: dt.date) -> VideoPlan:
             teaser = st.get("next_teaser", "")
             if teaser:  # 次の回へのバトン（シリーズを続けて見てもらい、登録につなげる）
                 narr += f"次回、{teaser}" + ("" if teaser.endswith(("？", "?", "！")) else "。")
+                narr += st.get("end_sub", END_SUB)
             scenes.append(Scene(kind="case", label=sc.get("label", "あなたはどう思う？"), text=sc["text"],
                                 choices=[f"A {sc['choices'][0]}", f"B {sc['choices'][1]}"],
                                 narration=narr, teaser=teaser))
@@ -45,7 +48,7 @@ def plan_story(st: dict, date: dt.date) -> VideoPlan:
             narr = _s(sc["narration"])
             art = dict(sc.get("art", {}))
             if n == 0 and early:
-                narr += EARLY_CTA
+                narr += st.get("early_cta_text", EARLY_CTA)
                 art["cta_mini"] = True
             text = sc.get("text", "") if st.get("captions") == "summary" else narr
             scenes.append(Scene(kind="hook" if n == 0 else "case", label=sc.get("label", ""), text=text,

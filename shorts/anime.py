@@ -850,6 +850,16 @@ class SceneAnimator:
                 return i / FPS
         return self.dur * fallback
 
+    def _narr_time(self, word: str, fallback: float) -> float:
+        """読み上げ全体（字幕に出ない部分も含む）の中で word を言い終える時刻。"""
+        narr = self.s.narration or ""
+        pos = narr.rfind(word)
+        if pos < 0 or self.progress is None or not narr:
+            return self.dur * fallback
+        frac = (pos + len(word)) / len(narr)
+        idx = np.searchsorted(np.asarray(self.progress, dtype=float), frac)
+        return min(int(idx), len(self.progress) - 1) / FPS
+
     def _cta_mini(self, img: Image.Image, t: float, t_in: float) -> None:
         """最初の場面の「チャンネル登録」ボタン（言った瞬間に指がタップ）。"""
         k = _ease_back((t - t_in) / 0.3)
@@ -971,13 +981,33 @@ class SceneAnimator:
         while f.getlength(self.s.teaser) > bw - 80 and f.size > 44:
             f = self.f(f.size - 4)
         _outlined(bd, (bw / 2, 172), self.s.teaser, f, fill=(255, 255, 255), stroke=INK, width=8)
+        # 右上に「🔔 登録」ボタン。「登録」と言った瞬間に指がタップして登録済みになる
+        if "登録" in (self.s.narration or "").split("次回")[-1]:
+            t_tap = self._narr_time("ル登録", 0.95)
+            tapped = t > t_tap + 0.1
+            bx0, bx1 = bw - 330, bw - 30
+            bd.rounded_rectangle([bx0, 24, bx1, 112], radius=44, fill=(120, 120, 128) if tapped else (230, 33, 23),
+                                 outline=INK, width=5)
+            bell = emoji_image("✅" if tapped else "🔔", 54)
+            if bell is not None:
+                ring = 0 if tapped else math.sin(t * 14) * 12
+                band.alpha_composite(bell.rotate(ring, resample=Image.BILINEAR), (bx0 + 22, 41))
+            bd.text((bx0 + 190, 68), "登録済み" if tapped else "登録", font=self.f(50 if tapped else 56),
+                    fill=(255, 255, 255), anchor="mm")
         pulse = 1 + 0.02 * math.sin(t * 8)
-        _paste_scaled(img, band, W / 2, 1460 + (1 - k) * 700, pulse)
+        cy = 1460 + (1 - k) * 700
+        _paste_scaled(img, band, W / 2, cy, pulse)
+        if "登録" in (self.s.narration or "").split("次回")[-1]:
+            hand = emoji_image("👆", 120)
+            if hand is not None and t_tap - 0.6 < t < t_tap + 0.8:
+                hx = W / 2 - bw / 2 + bw - 180
+                hy = cy - bh / 2 + 68 + 120 + max(0.0, t_tap - t) * 240
+                _paste_scaled(img, hand, hx, hy, 0.88 if t_tap < t < t_tap + 0.15 else 1.0)
 
     def _teaser_k(self, t: float) -> float:
         if not self.s.teaser:
             return 0.0
-        t_in = max(0.0, self._word_time("次回", 0.85) - 0.45)
+        t_in = max(0.0, self._narr_time("次回", 0.8) - 0.45)
         return max(0.0, min(1.0, (t - t_in) / 0.35))
 
     def _mascot_big(self, img: Image.Image, t: float, talk: float) -> None:
