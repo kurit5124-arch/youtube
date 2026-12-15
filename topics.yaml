@@ -1076,3 +1076,85 @@
 
     #hippo #animals #facts #shorts
   tags: [hippo, animals, facts, wildlife, shorts]
+
+# ゾウ（ループなし・最初に「チャンネル登録しといてな」）。映像は Mixkit。英語版の声はかわいいキャラクター声（子どもの声を高めに）
+- title: ゾウが耳をパタパタする本当の理由
+  header: 動物の雑学
+  headline: "耳をパタパタするのは\n{ゾウ}の秘密"
+  label: ゾウ
+  emoji: 🐘
+  style: viral_clip
+  voice: {name: ja-JP-KeitaNeural, rate: "+18%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/monkeys_spinning_monkeys.mp3
+  bgm_volume: 0.3
+  bgm_credit: "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits: &el_credits
+    - "Mixkit (Mixkit Stock Video Free License)"
+  hook: ゾウは、ずっと耳をパタパタさせとる。
+  hook_quip: 「チャンネル登録」しといてな。3つ目の秘密が、一番ヤバいで。
+  hook_clips: &el_hook [assets/clips/elephant/ears_flap.mp4@0-8, assets/clips/elephant/ears_young.mp4@0-9]
+  points:
+    - text: 大きな耳はクーラー
+      label: 秘密①
+      narration: 実はあの大きな耳には、血管がびっしり。パタパタ風を当てて、血を冷やしとるんよ。
+      quip: 耳がうちわ兼クーラーやん。
+      clips: &el_p1 [assets/clips/elephant/ears_walk.mp4@0-15, assets/clips/elephant/ears_flap.mp4@8-15, assets/clips/elephant/skin_close.mp4@0-9]
+    - text: 足の裏で仲間の合図を聞く
+      label: 秘密②
+      narration: しかも、足の裏で地面のゆれを感じて、遠くにいる仲間の合図を聞き取れる。
+      quip: 足で電話しとるんかい。
+      clips: &el_p2 [assets/clips/elephant/walk_front.mp4@0-15, assets/clips/elephant/herd_walk.mp4@0-15]
+    - text: ゾウはジャンプできない
+      label: 秘密③
+      narration: そしてゾウは、ジャンプができへん。体が重すぎて、走っても足のどれかが、いつも地面についとる。
+      quip: 一生、地に足ついとるんや。
+      clips: &el_p3 [assets/clips/elephant/herd_walk.mp4@0-15, assets/clips/elephant/babies.mp4@0-15, assets/clips/elephant/drink_trunk.mp4@0-15]
+  outro: ほかの動物の秘密も、また見に来てな。
+  outro_label: SEE YOU
+  outro_clips: &el_out [assets/clips/elephant/babies.mp4@0-15, assets/clips/elephant/ears_young.mp4@0-9]
+  youtube_title: ゾウが耳をパタパタする本当の理由 #shorts #動物 #雑学
+  tags: [ゾウ, 動物, 雑学, 豆知識, 耳, shorts]
+
+- title: Why Elephants Flap Their Ears (English)
+  lang: en
+  header: Animal facts
+  headline: "Why elephants\n{flap their ears}"
+  label: ELEPHANT
+  emoji: 🐘
+  style: viral_clip
+  voice: {name: en-US-AnaNeural, rate: "+12%", pitch: "+25Hz"}   # かわいいキャラクター声
+  bgm: assets/bgm_special/monkeys_spinning_monkeys.mp3
+  bgm_volume: 0.3
+  bgm_credit: "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits: *el_credits
+  hook: Elephants flap their ears all day long.
+  hook_quip: Subscribe now, because the third secret is the craziest!
+  hook_clips: *el_hook
+  points:
+    - text: Their ears are air conditioners
+      label: SECRET 1
+      narration: Those giant ears are packed with blood vessels. Flapping them cools their blood down.
+      quip: Built-in air conditioning!
+      clips: *el_p1
+    - text: They hear with their feet
+      label: SECRET 2
+      narration: They can also feel ground vibrations through their feet, and pick up signals from far-away friends.
+      quip: Foot phone, anyone?
+      clips: *el_p2
+    - text: Elephants can't jump
+      label: SECRET 3
+      narration: And elephants can't jump. Even when they run, at least one foot always stays on the ground.
+      quip: Always grounded!
+      clips: *el_p3
+  outro: Come back for more animal secrets!
+  outro_label: SEE YOU
+  outro_clips: *el_out
+  youtube_title: Why Elephants Flap Their Ears #shorts #animals #facts
+  description: |
+    Elephants flap their ears all day long. Here's why, plus two more elephant secrets.
+
+    Footage: Mixkit (Mixkit Stock Video Free License)
+    Music: "Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
+
+    #elephant #animals #facts #shorts
+  tags: [elephant, animals, facts, wildlife, shorts]

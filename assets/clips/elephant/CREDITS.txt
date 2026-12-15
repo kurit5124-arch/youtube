@@ -1,0 +1,9 @@
+ears_flap … Mixkit「Elephants eating seen in detail」(3668)
+ears_young … Mixkit「Young elephant moving its ears」(3669)
+ears_walk … Mixkit「An elephant splashes himself with water」(11255)
+walk_front … Mixkit「African elephant walking in the wild」(11018)
+herd_walk … Mixkit「Herd of african elephants walking on the savanna」(11062)
+babies … Mixkit「Asian elephants with baby elephants」(10999)
+drink_trunk … Mixkit「Elephant drinking water with its trunk」(3659)
+skin_close … Mixkit「Elephant in profile in detail」(3665)
+（すべて Mixkit Stock Video Free License。商用利用可・クレジット表記は任意。https://mixkit.co/license/#videoFree）
