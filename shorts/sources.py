@@ -466,7 +466,9 @@ def _story_today(date, events, links, obs, holiday, cfg, rng, summaries: dict | 
                         narration=tc.get("story_outro", "みんなは知ってた？コメントで教えてね！")))
 
     emo = rng.choice(["😱", "😳", "🤯"])
-    title = f"【{md}】{ago_txt}、{head}…{emo} #今日は何の日 #雑学 #歴史 #豆知識"
+    # 伸びているチャンネルの型：「？」の問いかけにしない・気持ちの絵文字・ハッシュタグは1つだけ
+    # （伸びていないチャンネルは「？」タイトル38%・タグ2個以上が多かった）
+    title = f"{ago_txt}、{head}…{emo} #今日は何の日"
     src_titles = [x for x in reversed(links.get(t, [])) if x not in GENERIC_LINKS][:1]
     lines = [f"{ago_txt}（{year}{md}）、{t}", ""]
     lines += [x for x in body] + [""] if body else []

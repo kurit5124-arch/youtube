@@ -84,7 +84,7 @@ def details(ids: list[str]) -> list[dict]:
                 "sec": iso_dur(v["contentDetails"].get("duration")), "views": views,
                 "likes": int(st.get("likeCount", 0)), "comments": int(st.get("commentCount", 0)),
                 "hour": pub.astimezone(JST).hour, "weekday": "月火水木金土日"[pub.astimezone(JST).weekday()],
-                "per_day": views / age, "tags": sn.get("tags", []),
+                "per_day": views / age, "age": age, "tags": sn.get("tags", []),
             })
     return [x for x in out if 0 < x["sec"] <= 180]
 
