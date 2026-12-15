@@ -48,15 +48,15 @@ def main() -> int:
     date = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(tz).date()
     source = args.source or cfg.get("source", "auto")
 
-    if cfg.get("style") == "space":  # ソラの宇宙ヤバ図鑑（独自の作り方）
-        from shorts import space
-        plan = space.plan(date, cfg, cdir / "topics.yaml", args.topic_index)
+    if cfg.get("style") == "footage":  # ソラの宇宙ヤバ図鑑：NASA の本物の映像で1本1テーマ
+        from shorts import footage
+        plan = footage.plan(date, cfg, cdir / "stories.yaml", args.topic_index)
         print(f"[plan] {plan.title}")
         for s in plan.scenes:
-            print(f"   - [{s.talker}] {s.narration}")
+            print(f"   - [{s.label}] {s.narration}")
         out = Path(args.out) / f"{date.isoformat()}_space.mp4"
         os.chdir(ROOT)
-        space.build(plan, cfg, Path(args.out) / "work" / f"{date.isoformat()}_space", out, allow_silent=args.allow_silent)
+        footage.build(plan, cfg, Path(args.out) / "work" / f"{date.isoformat()}_space", out, allow_silent=args.allow_silent)
         print(f"[done] {out}")
         return _upload(args, out, plan, cfg)
 
