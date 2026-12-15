@@ -132,6 +132,12 @@ def _wrap_runs(runs, font, max_w):
         return lines + [cur]
     if width(chars) <= max_w:
         return [chars]
+    latin = sum(c.isascii() and c.isalpha() for c, _ in chars) > len(chars) // 2
+    if latin:  # 英語: スペースでだけ切る。左右の長さがそろう位置を選ぶ
+        cands = [i for i in range(1, len(chars)) if chars[i - 1][0] == " "]
+        if cands:
+            i = min(cands, key=lambda i: max(width(chars[:i]), width(chars[i:])))
+            return [chars[:i - 1], chars[i:]]
     best, best_score = None, None
     for i in range(1, len(chars)):
         a, b = chars[:i], chars[i:]
@@ -280,6 +286,38 @@ def _chunks(narration: str, words: list[tuple[float, float, str]], dur: float, m
         pos += len(plain(p))
     if out:
         out[0] = (0.0, out[0][1])
+    return out
+
+
+def _chunks_en(text: str, words: list[tuple[float, float, str]], max_chars: int = 24, force_at: int = -1):
+    """英語の字幕: 2〜4語ずつに分ける（句読点の後で区切る）。返り値は (開始秒, 字幕, 先頭の語の番号)。"""
+    toks = text.split()
+    norm = lambda w: re.sub(r"[^0-9a-z]", "", w.lower())
+    # 各トークンの読み上げ開始時刻（音声側の単語と順番に照らし合わせる）
+    times, j = [], 0
+    for tk in toks:
+        n = norm(tk)
+        t = times[-1] if times else 0.0
+        for k in range(j, min(j + 4, len(words))):
+            w = norm(words[k][2])
+            if w and n and (n.startswith(w) or w.startswith(n)):
+                t, j = words[k][0], k + 1
+                break
+        times.append(t)
+    out, cur, start = [], [], 0
+    for i, tk in enumerate(toks):
+        n = len(" ".join(cur + [tk]))
+        last_word = tk[-1] in ",.!?…" and n <= max_chars + 10  # 文の最後の1語だけが次に回らないように
+        if cur and (i == force_at or (n > max_chars and not last_word)):
+            out.append((times[start], " ".join(cur), start)); cur, start = [], i
+        cur.append(tk)
+        if tk[-1] in ",.!?…" and (tk[-1] != "," or len(" ".join(cur)) >= 10):
+            out.append((times[start], " ".join(cur), start)); cur, start = [], i + 1
+    if cur:
+        out.append((times[start], " ".join(cur), start))
+    out = [(max(0.0, t - 0.05), c.rstrip(",.") if not c.endswith(("!", "?", "…")) else c, k) for t, c, k in out]
+    if out:
+        out[0] = (0.0, out[0][1], out[0][2])
     return out
 
 
@@ -501,7 +539,8 @@ def _clip_layer(plan: VideoPlan, scene, th, font_path: str) -> Image.Image:
         d.rounded_rectangle([28, CLIP_Y + 26, 28 + bw, CLIP_Y + 100], radius=37, fill=th["badge"],
                             outline=(255, 255, 255), width=5)
         d.text((28 + bw / 2, CLIP_Y + 63), scene.label, font=bf, fill=(255, 255, 255), anchor="mm")
-    credit = scene.credit or ("映像: Wikimedia Commons（作者・ライセンスは説明欄）" if scene.clips else "")
+    credit = scene.credit or ((("Footage: Wikimedia Commons (credits in description)" if plan.lang == "en"
+                                else "映像: Wikimedia Commons（作者・ライセンスは説明欄）")) if scene.clips else "")
     if credit:
         cf = ImageFont.truetype(font_path, 22)
         d.text((W - 20, CLIP_Y + CLIP_H + 10), credit, font=cf, fill=(140, 140, 140), anchor="ra")
@@ -514,14 +553,23 @@ def _clip_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir
         return _band_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead)
     lp = workdir / f"cliplayer_{i:02d}.png"
     _clip_layer(plan, s, th, font_path).save(lp)
-    full = s.narration + s.quip
-    caps = _chunks(full, words, dur)
-    plain = lambda x: re.sub(r"[\s、。！？!?…「」『』（）()・〜ー]", "", x)
-    quip_from = len(plain(s.narration))
-    frames, pos = [], 0
+    if plan.lang == "en":
+        n_narr = len(s.narration.split())
+        caps3 = _chunks_en((s.narration + " " + s.quip).strip(), words, force_at=n_narr)
+        caps = [(t0, c) for t0, c, _ in caps3]
+        quips = [bool(s.quip) and k0 >= n_narr for _, _, k0 in caps3]
+    else:
+        full = s.narration + s.quip
+        caps = _chunks(full, words, dur)
+        plain = lambda x: re.sub(r"[\s、。！？!?…「」『』（）()・〜ー]", "", x)
+        quip_from = len(plain(s.narration))
+        quips, pos = [], 0
+        for _, text in caps:
+            quips.append(bool(s.quip) and pos >= quip_from)
+            pos += len(plain(text))
+    frames = []
     for k, (t0, text) in enumerate(caps):
-        is_quip = bool(s.quip) and pos >= quip_from
-        pos += len(plain(text))
+        is_quip = quips[k]
         img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         # ふつうの字幕は白（「」は黄色）、ツッコミは全部黄色
         if is_quip:  # 強調扱いにすると途中で改行できないので、文字色ごと黄色にする
@@ -638,7 +686,8 @@ def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bo
     jobs = []
     for i, s in enumerate(plan.scenes):
         voice = workdir / f"voice_{i:02d}.mp3"
-        dur, words = tts.synthesize_words(s.narration + s.quip, voice, cfg, allow_silent)
+        said = (s.narration + " " + s.quip).strip() if plan.lang == "en" else s.narration + s.quip
+        dur, words = tts.synthesize_words(said, voice, cfg, allow_silent)
         seg_dur = lead + dur + (0.0 if plan.loop and i == len(plan.scenes) - 1 else gap)
         audio = workdir / f"audio_{i:02d}.wav"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(boom), "-i", str(voice),

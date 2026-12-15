@@ -939,3 +939,53 @@
       clips: [assets/clips/giraffe/zoo_pair.mp4@0-20, assets/clips/giraffe/head.mp4@0-7, assets/clips/giraffe/stand_full.mp4@0-15]
   youtube_title: キリンがほとんど寝ない本当の理由 #shorts #動物 #雑学
   tags: [キリン, 動物, 雑学, 豆知識, 睡眠, shorts]
+
+# 英語版（lang: en）。YouTube を一番見ている国はインド、2位がアメリカなので、英語で同じネタを出す
+- title: Why Giraffes Barely Sleep (loop, English)
+  lang: en
+  header: Animal facts
+  headline: "Why giraffes\n{barely sleep}"
+  label: GIRAFFE
+  emoji: 🦒
+  style: viral_clip
+  loop: true
+  voice: {name: en-US-AndrewNeural, rate: "+12%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/monkeys_spinning_monkeys.mp3
+  bgm_volume: 0.3
+  bgm_credit: "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits:
+    - "Lennart Hessel / Wikimedia Commons / CC BY 3.0"
+    - "Frank Vincentz / Wikimedia Commons / CC BY-SA 3.0"
+    - "MZaplotnik / Wikimedia Commons / CC BY 3.0"
+    - "flowcomm (Flickr) / Wikimedia Commons / CC BY 2.0"
+  hook: Giraffes barely sleep. Just a few minutes at a time.
+  hook_quip: Subscribe now, because the third secret is the craziest.
+  hook_clips: [assets/clips/giraffe/drink.mp4@0-3.3, assets/clips/giraffe/wild_eat.mp4@0-10]
+  points:
+    - text: Lying down makes them lion food
+      label: SECRET 1
+      narration: Lying down is dangerous. Getting back up takes too long, and lions are waiting.
+      quip: Even drinking is a risky move.
+      clips: [assets/clips/giraffe/wild_eat.mp4@10-31, assets/clips/giraffe/drink.mp4@0-3.3]
+    - text: Seven neck bones, just like us
+      label: SECRET 2
+      narration: That long neck has only seven bones. The same number as yours. Each one is just huge.
+      quip: Same count, way longer.
+      clips: [assets/clips/giraffe/neck_body.mp4@0-16, assets/clips/giraffe/zoo_stand.mp4@0-12, assets/clips/giraffe/neck_eat.mp4@0-17]
+    - text: An 11 kg heart and double our blood pressure
+      label: SECRET 3
+      narration: To pump blood all the way up, their heart weighs about eleven kilograms. Their blood pressure is more than double ours. With a body like that,
+      clips: [assets/clips/giraffe/zoo_pair.mp4@0-20, assets/clips/giraffe/head.mp4@0-7, assets/clips/giraffe/stand_full.mp4@0-15]
+  youtube_title: Why Giraffes Barely Sleep #shorts #animals #facts
+  description: |
+    Giraffes barely sleep, only a few minutes at a time. Here's why, plus two more secrets about their bodies.
+
+    Footage:
+    ・Lennart Hessel / Wikimedia Commons / CC BY 3.0
+    ・Frank Vincentz / Wikimedia Commons / CC BY-SA 3.0
+    ・MZaplotnik / Wikimedia Commons / CC BY 3.0
+    ・flowcomm (Flickr) / Wikimedia Commons / CC BY 2.0
+    Music: "Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
+
+    #giraffe #animals #facts #shorts
+  tags: [giraffe, animals, facts, wildlife, shorts]

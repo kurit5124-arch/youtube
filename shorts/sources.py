@@ -28,8 +28,10 @@ USER_AGENT = os.environ.get(
 )
 
 
-def _sentence(text: str) -> str:
+def _sentence(text: str, lang: str = "ja") -> str:
     text = text.strip()
+    if lang == "en":
+        return text if text.endswith((".", "!", "?", ",", "…")) else text + "."
     return text if text.endswith(("。", "！", "？", "!", "?", "、", "…")) else text + "。"  # 「、」終わり = 最初の一言につなげる（loop）
 
 
@@ -282,7 +284,7 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
     main_em = t.get("emoji") or illust.pick_one(title, fallback="💡")
     hook = t.get("hook", f"{title}、知ってた？")
     scenes = [Scene(kind="hook", label=t.get("label", "雑学"), text=t.get("hook_text", title), emoji=main_em,
-                    narration=_sentence(hook), anim=t.get("hook_anim", "intro"),
+                    narration=_sentence(hook, t.get("lang", "ja")), anim=t.get("hook_anim", "intro"),
                     top=t.get("hook_top", ""), photo=t.get("hook_photo", ""), credit=t.get("hook_credit", ""),
                     clips=list(t.get("hook_clips") or []), quip=t.get("hook_quip", ""),
                     sfx=list(t.get("hook_sfx") or []))]
@@ -296,7 +298,7 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
             em = illust.pick_one(text, fallback=main_em)
         point_ems.append(em)
         lab = p.get("label") if isinstance(p, dict) and p.get("label") else f"{t.get('point_label', 'その')}{n}"
-        scenes.append(Scene(kind="item", label=lab, text=text, emoji=em, narration=_sentence(narr),
+        scenes.append(Scene(kind="item", label=lab, text=text, emoji=em, narration=_sentence(narr, t.get("lang", "ja")),
                             anim=(p.get("anim") if isinstance(p, dict) else None) or "talk",
                             **({k: p.get(k, "") for k in ("top", "photo", "credit", "quip")} if isinstance(p, dict) else {}),
                             clips=list(p.get("clips") or []) if isinstance(p, dict) else [],
@@ -326,7 +328,7 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
                      voice=dict(t.get("voice") or {}), style=t.get("style", ""), bgm=t.get("bgm", ""),
                      bgm_volume=t.get("bgm_volume"), headline=t.get("headline", ""),
                      model3d=t.get("model3d", ""), model3d_full=bool(t.get("model3d_full", False)),
-                     loop=bool(t.get("loop", False)))
+                     loop=bool(t.get("loop", False)), lang=t.get("lang", "ja"))
 
 
 def make_plan(source: str, date: dt.date, cfg: dict, root: Path, topic_index: int | None = None,
