@@ -55,7 +55,8 @@ def wrap(text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list[str]:
     for para in text.split("\n"):
         line = ""
         for ch in para:
-            if font.getlength(line + ch) <= max_w or not line or ch in NO_START:
+            if (font.getlength(line + ch) <= max_w or not line or ch in NO_START
+                    or (ch.isdigit() and line[-1:].isdigit() and font.getlength(line + ch) <= max_w * 1.08)):
                 line += ch
             else:
                 lines.append(line)
@@ -111,6 +112,8 @@ def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: s
     bg = [e for e in ([scene.emoji] if scene.emoji else []) + plan.emojis if e]
     if bg:
         spots = [(95, 110, 170), (985, 120, 180), (150, 1620, 300), (930, 1560, 260), (540, 1830, 220)]
+        if plan.layout == "talk":  # 下はキャラが並ぶので、上の飾りだけ
+            spots = spots[:2]
         for k, (x, y, size) in enumerate(spots):
             em = illust.image(bg[k % len(bg)], size, alpha=0.38, angle=rng.uniform(-18, 18))
             if em:
@@ -128,7 +131,7 @@ def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: s
     bg_img, bg_draw = img, d  # 背景（見出しまで）
 
     # 中央カード（ここからは別レイヤーに描く）
-    cx0, cy0, cx1, cy1 = 70, 600, W - 70, 1380
+    cx0, cy0, cx1, cy1 = 70, 600, W - 70, (1180 if plan.layout == "talk" else 1380)
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle([cx0 + 12, cy0 + 16, cx1 + 12, cy1 + 16], radius=48, fill=(0, 0, 0, 90))
     img = shadow.filter(ImageFilter.GaussianBlur(14))
@@ -175,11 +178,11 @@ def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: s
         top_y, bottom_y = cy0 + 90, cy1 - 90
         if scene.emoji:
             # カードの上半分に大きなイラスト
-            em = illust.image(scene.emoji, 260)
+            em = illust.image(scene.emoji, 170 if plan.layout == "talk" else 260)
             if em:
                 img.alpha_composite(em, (int(W / 2 - em.width / 2), int(cy0 + 70)))
                 d = ImageDraw.Draw(img)
-                top_y = cy0 + 70 + em.height + 30
+                top_y = cy0 + 70 + em.height + 20
         if scene.subtext:
             # 見出し（大きめ）＋説明（小さめ）
             hf, hl, hlh = fit_text(scene.text, font_path, cx1 - cx0 - 100, 200, start=80, minimum=44)
@@ -203,7 +206,7 @@ def draw_scene(plan: VideoPlan, scene: Scene, idx: int, total: int, font_path: s
                 y += lh
 
     card_img = img
-    if not scene.countdown and total <= 10:
+    if not scene.countdown and total <= 10 and plan.layout != "talk":
         # 何枚目かのドット（下部はショートのUIで隠れるので少し上に）
         dot_y = 1480
         gap = 44

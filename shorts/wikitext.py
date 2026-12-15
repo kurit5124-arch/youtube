@@ -112,3 +112,23 @@ def best_observance(items: list[tuple[str, str, bool]]) -> tuple[str, str] | Non
             if cond(it):
                 return it[0], it[1]
     return None
+
+
+_RAW_LINK_RE = re.compile(r"\[\[([^\[\]|#]+)(?:#[^\[\]|]*)?(?:\|[^\[\]]*)?\]\]")
+
+
+def event_links(section_text: str) -> dict[str, list[str]]:
+    """出来事の文（clean 済み本文）→ その行にあるリンク先の記事名（年・日付を除く）"""
+    out: dict[str, list[str]] = {}
+    for raw in section_text.splitlines():
+        if not raw.startswith("*") or raw.startswith("**") or raw.startswith("*:"):
+            continue
+        line = clean(raw.lstrip("* ").strip())
+        m = _EVENT_RE.match(line)
+        if not m:
+            continue
+        links = [l.strip() for l in _RAW_LINK_RE.findall(raw)]
+        links = [l for l in links if not re.fullmatch(r"(紀元前)?\d+年|\d+月\d+日|\d+月|\d+世紀", l)
+                 and not l.startswith(("ファイル:", "画像:", "File:", "Image:"))]
+        out[m.group(3).strip()] = links
+    return out
