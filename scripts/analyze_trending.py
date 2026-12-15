@@ -35,15 +35,17 @@ QUERIES = {
 
 def get(path: str, **params) -> dict:
     params["key"] = KEY
+    last = ""
     for attempt in range(4):
         r = requests.get(f"{API}/{path}", params=params, timeout=30)
         if r.status_code in (429, 500, 503):
-            time.sleep(2 ** attempt)
+            last = f"{r.status_code}: {r.text[:300]}"
+            time.sleep(5 * 2 ** attempt)
             continue
         if r.status_code != 200:
             sys.exit(f"API エラー {r.status_code}: {r.text[:300]}")
         return r.json()
-    sys.exit("API が混雑しています。時間をおいて再実行してください")
+    sys.exit(f"API が混雑しています。時間をおいて再実行してください（{last}）")
 
 
 def search_ids(q: str, pages: int = 2, since_days: int = 365) -> list[str]:
