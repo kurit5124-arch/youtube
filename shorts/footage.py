@@ -23,9 +23,13 @@ from . import animate, render, tts
 from .models import Scene, VideoPlan
 
 W, H, FPS = 1080, 1920, 30
-BOX_Y, BOX_H = 600, 810            # 映像を置く場所（横いっぱい・4:3）
-CAP_Y = 1610                       # 字幕の中心
+BOX_Y, BOX_H = 285, 1350           # 映像を置く場所（横いっぱい・縦長。まわりは同じ映像をぼかして敷く）
+CAP_Y = 1470                       # 字幕の中心（映像の下のほうに重ねる）
+HOOK_Y = 470                       # 上の一言の中心（映像の上のほうに重ねる）
 YELLOW = (255, 221, 0)
+RED = (255, 38, 38)
+SERIF = ["/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc", "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
+         "/usr/share/fonts/noto-cjk/NotoSerifCJK-Black.ttc"]
 GAP = 0.12                         # 文と文のあいだ（秒）
 FOOTAGE = Path("assets/footage.yaml")
 NASA = "https://images-assets.nasa.gov/video/"
@@ -56,7 +60,8 @@ def _catalog() -> dict:
 
 
 def fetch_clip(name: str, cache: Path) -> Path:
-    """NASA の動画から必要な部分だけ取ってきて、1080x810 に切り抜いて保存する（前後に再生して長さを2倍にしておく）。"""
+    """NASA の動画から必要な部分だけ取ってきて、1080x1350 に切り抜いて保存する（前後に再生して長さを2倍にしておく）。
+    高画質版（large）が無ければ medium を使う。"""
     cat = _catalog()
     src, start, dur, *rest = cat["clips"][name]
     zoom = float(rest[0]) if rest else 1.0
@@ -65,11 +70,11 @@ def fetch_clip(name: str, cache: Path) -> Path:
         return out
     cache.mkdir(parents=True, exist_ok=True)
     nid = cat["sources"][src]
-    url = NASA + urllib.parse.quote(f"{nid}/{nid}~medium.mp4")
     sw, sh = int(W * zoom), int(BOX_H * zoom)
     vf = (f"scale={sw}:{sh}:force_original_aspect_ratio=increase,crop={W}:{BOX_H},fps={FPS},format=yuv420p,"
           f"split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0")
-    for attempt in range(3):
+    for attempt, size in enumerate(["large", "large", "medium", "medium"]):
+        url = NASA + urllib.parse.quote(f"{nid}/{nid}~{size}.mp4")
         r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", url, "-an",
                             "-filter_complex", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)],
                            capture_output=True, text=True)
@@ -92,37 +97,57 @@ def _rich(text: str) -> list[list[tuple[str, bool]]]:
     return lines
 
 
+def _serif(size: int):
+    for p in SERIF:
+        if Path(p).exists():
+            return render._font(p, size)
+    return _font(size)
+
+
 def _draw_rich_line(d: ImageDraw.ImageDraw, cy: int, parts, font, sw: int) -> None:
+    """上の一言：赤い極太の文字＋黒ふち（大事な言葉は黄色）。"""
     total = sum(font.getlength(t) for t, _ in parts)
     x = (W - total) / 2
     for t, hi in parts:
-        d.text((x, cy), t, font=font, fill=YELLOW if hi else (255, 255, 255), anchor="lm",
+        d.text((x, cy), t, font=font, fill=YELLOW if hi else RED, anchor="lm",
                stroke_width=sw, stroke_fill=(0, 0, 0))
         x += font.getlength(t)
 
 
 def base_frame(hook: str, name: str) -> Image.Image:
-    """黒い背景＋上のツッコミ文＋チャンネル名（映像の場所はあけておく）。"""
-    img = Image.new("RGB", (W, H), (0, 0, 0))
+    """映像の上に重ねる透明な絵：上の一言・文字を読みやすくする影・チャンネル名。"""
+    # 上下をうっすら暗くして文字を読みやすく
+    shade = Image.new("L", (1, H), 0)
+    for y in range(H):
+        if y < 760:
+            v = int(190 * (1 - y / 760) ** 1.2)
+        elif y > CAP_Y - 260:
+            v = int(170 * min(1, (y - (CAP_Y - 260)) / 260))
+        else:
+            v = 0
+        shade.putpixel((0, y), v)
+    img = Image.merge("RGBA", (*Image.new("RGB", (W, H), (0, 0, 0)).split(), shade.resize((W, H))))
     d = ImageDraw.Draw(img)
     lines = _rich(hook)
-    size = 112
+    size = 118
     while size > 60:
-        f = _font(size)
-        if max(sum(f.getlength(t) for t, _ in ln) for ln in lines) <= W - 80:
+        f = _serif(size)
+        if max(sum(f.getlength(t) for t, _ in ln) for ln in lines) <= W - 70:
             break
         size -= 4
-    f = _font(size)
-    lh = int(size * 1.28)
-    top = BOX_Y - 40 - lh * len(lines) + lh // 2
+    f = _serif(size)
+    lh = int(size * 1.25)
+    top = HOOK_Y - lh * (len(lines) - 1) // 2
     for k, ln in enumerate(lines):
-        _draw_rich_line(d, top + k * lh, ln, f, max(8, size // 11))
+        _draw_rich_line(d, top + k * lh, ln, f, max(9, size // 9))
     # 映像の下：チャンネル名と出典（小さく）
-    sf = _font(30)
-    d.ellipse((40, BOX_Y + BOX_H + 22, 92, BOX_Y + BOX_H + 74), fill=(255, 221, 0))
-    d.text((66, BOX_Y + BOX_H + 48), "宙", font=_font(32), fill=(0, 0, 0), anchor="mm")
-    d.text((106, BOX_Y + BOX_H + 48), name, font=sf, fill=(220, 220, 220), anchor="lm")
-    d.text((W - 40, BOX_Y + BOX_H + 48), "映像：NASA", font=_font(26), fill=(150, 150, 150), anchor="rm")
+    by = BOX_Y + BOX_H + 50
+    d.ellipse((40, by - 26, 92, by + 26), fill=(255, 221, 0, 255))
+    d.text((66, by), "宙", font=_font(32), fill=(0, 0, 0, 255), anchor="mm")
+    d.text((106, by), name, font=_font(30), fill=(230, 230, 230, 255), anchor="lm", stroke_width=3,
+           stroke_fill=(0, 0, 0, 255))
+    d.text((W - 40, by), "映像：NASA", font=_font(26), fill=(200, 200, 200, 255), anchor="rm", stroke_width=3,
+           stroke_fill=(0, 0, 0, 255))
     return img
 
 
@@ -255,14 +280,17 @@ def build(p: VideoPlan, cfg: dict, work: Path, out: Path, allow_silent: bool = F
 
     # 5) 全部重ねる
     cmd = ["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-t", f"{total:.3f}", "-i", str(bg),
-           "-i", str(footage), "-i", str(voice_wav)]
+           "-i", str(footage), "-i", str(voice_wav)]  # 0:上に重ねる絵 1:映像 2:声
     bgm = _bgm(cfg, p.seed)
     if bgm:
         cmd += ["-stream_loop", "-1", "-i", str(bgm)]
     for c, _, _ in cap_files:
         cmd += ["-i", str(c)]
     first = 4 if bgm else 3
-    fc = [f"[1:v]setpts=PTS-STARTPTS[fv]", f"[0:v][fv]overlay=0:{BOX_Y}:shortest=0[v0]"]
+    fc = [f"[1:v]setpts=PTS-STARTPTS,split[fa][fb]",
+          f"[fb]scale=-2:{H * 2 // 3},crop={W * 2 // 3}:{H * 2 // 3},gblur=sigma=18,eq=brightness=-0.18,"
+          f"scale={W}:{H},setsar=1[blur]",
+          f"[blur][fa]overlay=0:{BOX_Y}[bgv]", "[bgv][0:v]overlay=0:0[v0]"]
     last = "v0"
     for k, (_, a, b) in enumerate(cap_files):
         fc.append(f"[{last}][{first + k}:v]overlay=0:{CAP_Y - 165}:enable='between(t,{a:.3f},{b:.3f})'[v{k + 1}]")
