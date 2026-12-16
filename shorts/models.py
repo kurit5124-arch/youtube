@@ -50,4 +50,5 @@ class VideoPlan:
     model3d: str = ""            # 3Dモデルのアニメーションを入れる（model3d/<名前>.html。例: cat）
     model3d_full: bool = False   # True なら背景ごと3Dで画面いっぱいに描く（例: fox）
     lang: str = "ja"             # "en" なら英語版（英語の声・単語ごとの字幕・スペースでだけ改行）
+    series: str = ""             # style: viral_full で一番上に毎回同じ名前で出すシリーズ名（覚えてもらう・登録の理由になる）
     loop: bool = False           # 視聴維持率モード: 締めのあいさつなし・最後の一言が最初につながる・テンポ速め

@@ -328,7 +328,7 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
                      voice=dict(t.get("voice") or {}), style=t.get("style", ""), bgm=t.get("bgm", ""),
                      bgm_volume=t.get("bgm_volume"), headline=t.get("headline", ""),
                      model3d=t.get("model3d", ""), model3d_full=bool(t.get("model3d_full", False)),
-                     loop=bool(t.get("loop", False)), lang=t.get("lang", "ja"))
+                     loop=bool(t.get("loop", False)), series=t.get("series", ""), lang=t.get("lang", "ja"))
 
 
 def make_plan(source: str, date: dt.date, cfg: dict, root: Path, topic_index: int | None = None,

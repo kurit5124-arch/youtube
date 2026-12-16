@@ -1205,3 +1205,127 @@
 
     #owl #animals #facts #shorts
   tags: [owl, owls, animals, facts, animal facts, wildlife, shorts]
+
+# ネコ（英語・viral_full）。シリーズ名を毎回出し、「毎日出すから登録して」と登録する理由を言う
+- title: Cats Don't Meow at Cats (English)
+  lang: en
+  series: DAILY ANIMAL SECRETS
+  header: Animal facts
+  headline: "Cats don't meow\n{at other cats}"
+  label: CAT
+  emoji: 🐱
+  style: viral_full
+  voice: {name: en-US-EmmaNeural, rate: "+15%", pitch: "+12Hz"}
+  bgm: assets/bgm_special/fluffing_a_duck.mp3
+  bgm_volume: 0.26
+  bgm_credit: "\"Fluffing a Duck\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits: &cat_credits
+    - "Mixkit (Mixkit Stock Video Free License)"
+  hook: Cats almost never meow at other cats.
+  hook_quip: Subscribe for a new animal secret every day. The answer's at the end!
+  hook_clips: &cat_hook [assets/clips/cat/yellow_eye.mp4@0-10, assets/clips/cat/blue_eye.mp4@0-11, assets/clips/cat/snow_pair.mp4@0-14]
+  points:
+    - text: No sweet taste
+      label: "#1"
+      narration: First, cats can't taste sweetness. The gene for sweet taste just doesn't work in cats.
+      quip: Dessert? No thanks.
+      clips: &cat_p1 [assets/clips/cat/kitten_eat.mp4@0-27, assets/clips/cat/two_eat.mp4@3-15]
+    - text: A third eyelid
+      label: "#2"
+      narration: Second, cats have a third eyelid. It slides out from the inner corner to clean and protect the eye.
+      quip: Built-in windshield wipers!
+      clips: &cat_p2 [assets/clips/cat/waking.mp4@0-27, assets/clips/cat/black_eyes.mp4@0-10, assets/clips/cat/sleepy.mp4@0-27]
+    - text: Meows are for humans
+      label: "#3"
+      narration: And adult cats save their meows for humans. They keep their kitten meow just to talk to us.
+      quip: That meow is for you!
+      clips: &cat_p3 [assets/clips/cat/chin_scratch.mp4@0-20, assets/clips/cat/play.mp4@0-15, assets/clips/cat/stroke.mp4@0-20]
+  outro: So next time your cat meows, meow back!
+  outro_label: SEE YOU
+  outro_clips: &cat_out [assets/clips/cat/play_fight.mp4@0-12, assets/clips/cat/nap.mp4@0-18]
+  youtube_title: Cats Don't Meow at Other Cats?! #shorts #cats #facts
+  description: |
+    Adult cats almost never meow at each other. So who are all those meows for? Plus two more cat secrets.
+
+    Footage: Mixkit (Mixkit Stock Video Free License)
+    Music: "Fluffing a Duck" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
+
+    #cats #animals #facts #shorts
+  tags: [cat, cats, animals, facts, cat facts, pets, shorts]
+
+# ネコ（日本語・viral_full）
+- title: ネコがネコに鳴かない本当の理由
+  series: 毎日ひとつ 動物のヤバい秘密
+  header: 動物の雑学
+  headline: "ネコはネコに\n{鳴かへん}"
+  label: ネコ
+  emoji: 🐱
+  style: viral_full
+  voice: {name: ja-JP-KeitaNeural, rate: "+24%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/fluffing_a_duck.mp3
+  bgm_volume: 0.26
+  bgm_credit: "\"Fluffing a Duck\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits: *cat_credits
+  hook: ネコは、ネコ同士では、ほとんど鳴かへん。
+  hook_quip: 誰に鳴いとるかは、最後。毎日出すから「チャンネル登録」しといてな。
+  hook_clips: *cat_hook
+  points:
+    - text: 甘い味がわからない
+      label: "#1"
+      narration: まず、ネコは、甘い味がわからへん。甘さを感じるしくみが、働いとらんのよ。
+      quip: スイーツ興味ゼロやん。
+      clips: *cat_p1
+    - text: まぶたが3枚
+      label: "#2"
+      narration: 次に、ネコには、3枚目のまぶたがある。目頭から出てきて、目を守っとる。
+      quip: ワイパー付きかいな。
+      clips: *cat_p2
+    - text: ニャーは人間あて
+      label: "#3"
+      narration: そして、大人のネコの「ニャー」は、ほぼ人間あて。子ネコの鳴き方を、人と話すために残しとるんよ。
+      quip: その「ニャー」、あんた宛てや。
+      clips: *cat_p3
+  outro: 今日から「ニャー」には、返事したってな。
+  outro_label: またね
+  outro_clips: *cat_out
+  youtube_title: ネコがネコに鳴かない本当の理由 #shorts #猫 #雑学
+  tags: [猫, ネコ, 動物, 雑学, 豆知識, 猫の雑学, shorts]
+
+# フクロウ（日本語・viral_full）
+- title: フクロウに目玉がない本当の理由
+  series: 毎日ひとつ 動物のヤバい秘密
+  header: 動物の雑学
+  headline: "フクロウには\n{目玉がない}"
+  label: フクロウ
+  emoji: 🦉
+  style: viral_full
+  voice: {name: ja-JP-KeitaNeural, rate: "+24%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/carefree.mp3
+  bgm_volume: 0.28
+  bgm_credit: "\"Carefree\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits:
+    - "Mixkit (Mixkit Stock Video Free License)"
+  hook: フクロウには、目玉がない。
+  hook_quip: どういうことかは、最後。毎日出すから「チャンネル登録」しといてな。
+  hook_clips: [assets/clips/owl/face_close.mp4@0-9, assets/clips/owl/head_turn.mp4@0-9]
+  points:
+    - text: 耳の高さが左右でちがう
+      label: "#1"
+      narration: まず、多くのフクロウは、左右の耳の高さがちがう。だから真っ暗でも、ネズミの場所がわかる。
+      quip: 耳で3D見とるやん。
+      clips: [assets/clips/owl/look_round.mp4@0-12, assets/clips/owl/side_turn.mp4@0-10, assets/clips/owl/perch_look.mp4@0-12]
+    - text: 音を立てずに飛ぶ
+      label: "#2"
+      narration: 次に、ほぼ無音で飛べる。羽のふちが、クシのような形で、風の音を消しとるんよ。
+      quip: 忍者かいな。
+      clips: [assets/clips/owl/hidden.mp4@0-12, assets/clips/owl/pair.mp4@0-12, assets/clips/owl/sleepy.mp4@0-12]
+    - text: 目は長い筒
+      label: "#3"
+      narration: そして目は、丸い玉やなくて、長い筒の形。だから目は動かされへん。そのかわり、首を270度も回すんよ。
+      quip: 首グルンは、そういうことか。
+      clips: [assets/clips/owl/head_turn.mp4@0-20, assets/clips/owl/face_close.mp4@9-20, assets/clips/owl/head_tilt.mp4@0-14]
+  outro: これで、フクロウがじっと見てくる理由、わかったな。
+  outro_label: またね
+  outro_clips: [assets/clips/owl/hoot.mp4@0-10, assets/clips/owl/head_tilt.mp4@14-24]
+  youtube_title: フクロウに目玉がない本当の理由 #shorts #フクロウ #雑学
+  tags: [フクロウ, 動物, 雑学, 豆知識, 鳥, shorts]

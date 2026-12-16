@@ -532,8 +532,15 @@ def _clip_layer(plan: VideoPlan, scene, th, font_path: str) -> Image.Image:
     if not full:
         ImageDraw.Draw(img).rectangle([0, CLIP_Y, W, CLIP_Y + CLIP_H], fill=(0, 0, 0, 0))
     title = plan.headline or plan.subheader
+    if full and plan.series:
+        # シリーズ名（毎回同じ）: 「このチャンネル＝これ」と覚えてもらう
+        sf = ImageFont.truetype(font_path, 40)
+        sw_ = sf.getlength(plan.series) + 48
+        d0 = ImageDraw.Draw(img)
+        d0.rounded_rectangle([W / 2 - sw_ / 2, 34, W / 2 + sw_ / 2, 92], radius=29, fill=th["hi"])
+        d0.text((W / 2, 63), plan.series, font=sf, fill=(10, 10, 10), anchor="mm")
     # タイトル: 黄色＋{ }の中は赤、黒フチ（伸びているチャンネルの定番）
-    _draw_rich(img, _runs(title, "{", "}"), font_path, FULL_TITLE_Y if full else 270, W - 60,
+    _draw_rich(img, _runs(title, "{", "}"), font_path, (FULL_TITLE_Y + 25 if plan.series else FULL_TITLE_Y) if full else 270, W - 60,
                104 if full else 118, th["title_hi"], 0.14 if full else 0.12,
                min_size=70 if full else 76, max_lines=2, fill=th["hi"])
     d = ImageDraw.Draw(img)
@@ -644,25 +651,47 @@ def _full_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir
         return _band_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead)
     lp = workdir / f"cliplayer_{i:02d}.png"
     _clip_layer(plan, s, th, font_path).save(lp)
-    text = (s.narration + " " + s.quip).strip()
-    toks = text.split()
-    times = _word_times(toks, words)
-    n_narr = len(s.narration.split())
-    caps = _groups_en(toks, n_narr)
     frames = []
-    for c, k0 in enumerate(caps):
-        k1 = caps[c + 1] if c + 1 < len(caps) else len(toks)
-        chunk = [t.rstrip(",.") if not t.endswith(("!", "?", "…")) else t for t in toks[k0:k1]]
-        quip = bool(s.quip) and k0 >= n_narr
-        for j in range(k0, k1):
+    if plan.lang != "en":
+        # 日本語: 短いまとまり（12文字まで）ずつ大きく。ツッコミは黄色
+        full = s.narration + s.quip
+        caps = _chunks(full, words, dur, max_chars=11)
+        plain = lambda x: re.sub(r"[\s、。！？!?…「」『』（）()・〜ー]", "", x)
+        quip_from, pos = len(plain(s.narration)), 0
+        for k, (t0, ctext) in enumerate(caps):
+            quip = bool(s.quip) and pos >= quip_from
+            pos += len(plain(ctext))
             img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            _draw_words(img, chunk, j - k0, font_path, FULL_CAP_Y, 112,
-                        th["hi"] if quip else (255, 255, 255), th["act_quip"] if quip else th["act"])
-            p = workdir / f"scene_{i:02d}_{j:03d}.png"
+            if quip:
+                _draw_rich(img, [(ctext.replace("「", "").replace("」", ""), False)], font_path, FULL_CAP_Y,
+                           W - 80, 118, th["hi"], 0.14, min_size=76, max_lines=2, fill=th["hi"])
+            else:
+                _draw_rich(img, _runs(ctext, "「", "」"), font_path, FULL_CAP_Y, W - 80, 118, th["hi"], 0.14,
+                           min_size=76, max_lines=2)
+            p = workdir / f"scene_{i:02d}_{k:03d}.png"
             img.save(p)
-            start = 0.0 if j == 0 else lead + max(0.0, times[j] - 0.05)
-            nxt = lead + max(0.0, times[j + 1] - 0.05) if j + 1 < len(toks) else seg_dur
-            frames.append((p, max(0.04, nxt - start)))
+            start = 0.0 if k == 0 else lead + t0
+            end = lead + caps[k + 1][0] if k + 1 < len(caps) else seg_dur
+            frames.append((p, max(0.1, end - start)))
+    else:
+        text = (s.narration + " " + s.quip).strip()
+        toks = text.split()
+        times = _word_times(toks, words)
+        n_narr = len(s.narration.split())
+        caps = _groups_en(toks, n_narr)
+        for c, k0 in enumerate(caps):
+            k1 = caps[c + 1] if c + 1 < len(caps) else len(toks)
+            chunk = [t.rstrip(",.") if not t.endswith(("!", "?", "…")) else t for t in toks[k0:k1]]
+            quip = bool(s.quip) and k0 >= n_narr
+            for j in range(k0, k1):
+                img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                _draw_words(img, chunk, j - k0, font_path, FULL_CAP_Y, 112,
+                            th["hi"] if quip else (255, 255, 255), th["act_quip"] if quip else th["act"])
+                p = workdir / f"scene_{i:02d}_{j:03d}.png"
+                img.save(p)
+                start = 0.0 if j == 0 else lead + max(0.0, times[j] - 0.05)
+                nxt = lead + max(0.0, times[j + 1] - 0.05) if j + 1 < len(toks) else seg_dur
+                frames.append((p, max(0.04, nxt - start)))
     lst = workdir / f"frames_{i:02d}.txt"
     lst.write_text("".join(f"file '{p.resolve()}'\nduration {d:.3f}\n" for p, d in frames)
                    + f"file '{frames[-1][0].resolve()}'\n", encoding="utf-8")
@@ -843,6 +872,8 @@ def build(plan: VideoPlan, cfg: dict, workdir: Path, out: Path, allow_silent: bo
     gap = float(cfg.get("scene_gap", 0.2))
     if plan.loop:  # 場面の間の「間」を詰める
         gap = 0.06
+    elif th.get("full"):  # 海外向けの形もテンポ重視
+        gap = 0.08
     lead = 0.25  # 「ドン」のあとに声が始まるまで
     full = bool(plan.model3d and plan.model3d_full)
     base = _base(plan, th, font_path, full)
