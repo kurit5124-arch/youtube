@@ -1414,3 +1414,88 @@
   outro_clips: *dog_out
   youtube_title: イヌのウルウルした目の本当の理由 #shorts #犬 #雑学
   tags: [犬, イヌ, 動物, 雑学, 豆知識, 犬の雑学, shorts]
+
+# ウマ（英語・viral_full）
+- title: Horses Can't Throw Up (English)
+  lang: en
+  series: DAILY ANIMAL SECRETS
+  header: Animal facts
+  headline: "Horses can't\n{throw up}"
+  label: HORSE
+  emoji: 🐴
+  style: viral_full
+  voice: {name: en-US-EmmaNeural, rate: "+15%", pitch: "+12Hz"}
+  bgm: assets/bgm_special/carefree.mp3
+  bgm_volume: 0.26
+  bgm_credit: "\"Carefree\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits: &horse_credits
+    - "Mixkit (Mixkit Stock Video Free License)"
+  hook: Horses can't throw up. Not even once in their lives.
+  hook_quip: Subscribe for a new animal secret every day. Find out why at the end!
+  hook_clips: &horse_hook [assets/clips/horse/white_head.mp4@0-11, assets/clips/horse/face_rancher.mp4@0-12, assets/clips/horse/run_mtn.mp4@0-10]
+  points:
+    - text: Nose-only breathing
+      label: "#1"
+      narration: First, horses can't breathe through their mouths. They breathe only through their noses.
+      quip: Nose-only mode!
+      clips: &horse_p1 [assets/clips/horse/white_head.mp4@3-11, assets/clips/horse/face_rancher.mp4@12-23, assets/clips/horse/graze.mp4@0-10]
+    - text: Sleeping standing up
+      label: "#2"
+      narration: Second, horses can doze standing up. Special joints lock their legs, so they don't fall over.
+      quip: Power nap, standing up!
+      clips: &horse_p2 [assets/clips/horse/stand_meadow.mp4@0-30, assets/clips/horse/legs.mp4@0-12, assets/clips/horse/family.mp4@0-30]
+    - text: A one-way door
+      label: "#3"
+      narration: And why can't they throw up? The muscle at the top of their stomach is so strong, it works like a one-way door.
+      quip: Food only goes one way!
+      clips: &horse_p3 [assets/clips/horse/graze.mp4@10-20, assets/clips/horse/drink.mp4@0-13, assets/clips/horse/white_head.mp4@0-11]
+  outro: Horses are way weirder than you think!
+  outro_label: SEE YOU
+  outro_clips: &horse_out [assets/clips/horse/groom_pair.mp4@0-13, assets/clips/horse/herd_run.mp4@0-17]
+  youtube_title: Horses Can't Throw Up?! #shorts #horses #facts
+  description: |
+    Horses can't throw up, not even once in their lives. Here's why, plus two more horse secrets.
+
+    Footage: Mixkit (Mixkit Stock Video Free License)
+    Music: "Carefree" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
+
+    #horses #animals #facts #shorts
+  tags: [horse, horses, animals, facts, horse facts, shorts]
+
+# ウマ（日本語・viral_full）
+- title: ウマが一生吐けない本当の理由
+  series: 毎日ひとつ 動物のヤバい秘密
+  header: 動物の雑学
+  headline: "ウマは一生\n{吐けない}"
+  label: ウマ
+  emoji: 🐴
+  style: viral_full
+  voice: {name: ja-JP-KeitaNeural, rate: "+24%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/carefree.mp3
+  bgm_volume: 0.26
+  bgm_credit: "\"Carefree\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits: *horse_credits
+  hook: ウマは、一生、一度も吐かれへん。
+  hook_quip: なんでかは、最後。毎日出すから「チャンネル登録」しといてな。
+  hook_clips: *horse_hook
+  points:
+    - text: 口で息ができない
+      label: "#1"
+      narration: まず、ウマは、口で息ができへん。鼻だけで、息しとるんよ。
+      quip: 鼻しかないんかい。
+      clips: *horse_p1
+    - text: 立ったまま眠れる
+      label: "#2"
+      narration: 次に、ウマは、立ったまま眠れる。足の関節がロックされて、倒れへんのよ。
+      quip: 立ち寝の達人やん。
+      clips: *horse_p2
+    - text: 胃は一方通行
+      label: "#3"
+      narration: そして、吐けない理由。胃の入り口の筋肉が強すぎて、一方通行のドアに、なっとるんよ。
+      quip: 入ったら、もう戻れへん。
+      clips: *horse_p3
+  outro: ウマの体って、思ったより、ふしぎやろ。
+  outro_label: またね
+  outro_clips: *horse_out
+  youtube_title: ウマが一生吐けない本当の理由 #shorts #馬 #雑学
+  tags: [馬, ウマ, 動物, 雑学, 豆知識, shorts]
