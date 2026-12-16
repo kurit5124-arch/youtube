@@ -1,0 +1,12 @@
+two_dogs … Mixkit 1210「Two puppies side by side」
+petting … Mixkit 1478「Dog being petted」
+collie_v … Mixkit 1548「Panting dog」
+collie_face … Mixkit 1552「Smiling dog」
+pug_run … Mixkit 45843「Happy pug running across a grassy park」
+corgi_run … Mixkit 45868「Young corgi chasing after a tennis ball in the park」
+pit_sit … Mixkit 50665「A young pitbull canine sitting on the ground patiently listens」
+pit_face … Mixkit 50669「An innocent looking pitbull canine panting joyfully」
+ball … Mixkit 50684「A panting border collie patiently holds a ball」
+hi_five … Mixkit 50686「Border collie hi fives a human hand with its paw」
+（すべて Mixkit Stock Video Free License。商用利用可・クレジット表記は任意。https://mixkit.co/license/#videoFree）
+（縦長に使うため 604x720 に切り抜き済み）

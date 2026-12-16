@@ -1329,3 +1329,88 @@
   outro_clips: [assets/clips/owl/hoot.mp4@0-10, assets/clips/owl/head_tilt.mp4@14-24]
   youtube_title: フクロウに目玉がない本当の理由 #shorts #フクロウ #雑学
   tags: [フクロウ, 動物, 雑学, 豆知識, 鳥, shorts]
+
+# イヌ（英語・viral_full）
+- title: Dogs Evolved Puppy Eyes (English)
+  lang: en
+  series: DAILY ANIMAL SECRETS
+  header: Animal facts
+  headline: "Dogs evolved a face\n{to win you over}"
+  label: DOG
+  emoji: 🐶
+  style: viral_full
+  voice: {name: en-US-EmmaNeural, rate: "+15%", pitch: "+12Hz"}
+  bgm: assets/bgm_special/monkeys_spinning_monkeys.mp3
+  bgm_volume: 0.26
+  bgm_credit: "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits: &dog_credits
+    - "Mixkit (Mixkit Stock Video Free License)"
+  hook: Dogs evolved a special face, just to win you over.
+  hook_quip: Subscribe for a new animal secret every day. The answer's at the end!
+  hook_clips: &dog_hook [assets/clips/dog/collie_face.mp4@0-10, assets/clips/dog/pit_face.mp4@0-4.5, assets/clips/dog/two_dogs.mp4@0-12]
+  points:
+    - text: Unique nose prints
+      label: "#1"
+      narration: First, every dog's nose print is one of a kind, just like your fingerprints.
+      quip: Nose ID, unlocked!
+      clips: &dog_p1 [assets/clips/dog/pit_face.mp4@0-4.5, assets/clips/dog/collie_face.mp4@10-20, assets/clips/dog/collie_v.mp4@0-14]
+    - text: Sweaty paws
+      label: "#2"
+      narration: Second, dogs barely sweat through their skin. They sweat through their paw pads instead.
+      quip: Sweaty paws only!
+      clips: &dog_p2 [assets/clips/dog/hi_five.mp4@0-12, assets/clips/dog/corgi_run.mp4@0-5, assets/clips/dog/pug_run.mp4@0-5, assets/clips/dog/ball.mp4@0-10]
+    - text: Puppy-eye muscle
+      label: "#3"
+      narration: And dogs have an eyebrow muscle that wolves don't. It makes those sad puppy eyes, and it evolved while living with humans.
+      quip: They know exactly what they're doing!
+      clips: &dog_p3 [assets/clips/dog/two_dogs.mp4@12-34, assets/clips/dog/pit_sit.mp4@0-9, assets/clips/dog/petting.mp4@0-15]
+  outro: So next time you get puppy eyes, stay strong!
+  outro_label: SEE YOU
+  outro_clips: &dog_out [assets/clips/dog/petting.mp4@5-15, assets/clips/dog/collie_v.mp4@0-14]
+  youtube_title: Dogs Evolved Puppy Eyes to Win You Over #shorts #dogs #facts
+  description: |
+    Dogs have an eyebrow muscle that wolves don't have, and it makes those puppy eyes. Plus two more dog secrets.
+
+    Footage: Mixkit (Mixkit Stock Video Free License)
+    Music: "Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
+
+    #dogs #animals #facts #shorts
+  tags: [dog, dogs, animals, facts, dog facts, pets, puppy eyes, shorts]
+
+# イヌ（日本語・viral_full）
+- title: イヌのウルウルした目の本当の理由
+  series: 毎日ひとつ 動物のヤバい秘密
+  header: 動物の雑学
+  headline: "イヌは人間を\n{落とす顔}に進化した"
+  label: イヌ
+  emoji: 🐶
+  style: viral_full
+  voice: {name: ja-JP-KeitaNeural, rate: "+24%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/monkeys_spinning_monkeys.mp3
+  bgm_volume: 0.26
+  bgm_credit: "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits: *dog_credits
+  hook: イヌは、人間を落とすために、顔を進化させた。
+  hook_quip: どういうことかは、最後。毎日出すから「チャンネル登録」しといてな。
+  hook_clips: *dog_hook
+  points:
+    - text: 鼻のシワは指紋
+      label: "#1"
+      narration: まず、イヌの鼻のシワは、一匹ずつ全部ちがう。人間の指紋と同じなんよ。
+      quip: 鼻で本人確認できるやん。
+      clips: *dog_p1
+    - text: 汗は肉球から
+      label: "#2"
+      narration: 次に、イヌは、体からは、ほとんど汗をかかへん。そのかわり、肉球で汗をかくんよ。
+      quip: 手汗だけかいな。
+      clips: *dog_p2
+    - text: ウルウル目の筋肉
+      label: "#3"
+      narration: そしてイヌには、オオカミにはない、まゆを上げる筋肉がある。あのウルウルした目は、人と暮らすうちに進化したんよ。
+      quip: あの顔、わかってやっとるで。
+      clips: *dog_p3
+  outro: 今日、あの目で見つめられても、負けたらあかんで。
+  outro_label: またね
+  outro_clips: *dog_out
+  youtube_title: イヌのウルウルした目の本当の理由 #shorts #犬 #雑学
+  tags: [犬, イヌ, 動物, 雑学, 豆知識, 犬の雑学, shorts]
