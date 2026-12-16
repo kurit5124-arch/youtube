@@ -949,7 +949,7 @@
   emoji: 🦒
   style: viral_clip
   loop: true
-  voice: {name: en-US-AndrewNeural, rate: "+12%", pitch: "+0Hz"}
+  voice: {name: en-US-EmmaNeural, rate: "+15%", pitch: "+12Hz"}   # 海外で一番なじみのある「明るく元気な大人の女性」声（TikTokのJessie系）
   bgm: assets/bgm_special/monkeys_spinning_monkeys.mp3
   bgm_volume: 0.3
   bgm_credit: "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
@@ -1037,7 +1037,7 @@
   label: HIPPO
   emoji: 🦛
   style: viral_clip
-  voice: {name: en-US-AndrewNeural, rate: "+12%", pitch: "+0Hz"}
+  voice: {name: en-US-EmmaNeural, rate: "+15%", pitch: "+12Hz"}   # 海外で一番なじみのある「明るく元気な大人の女性」声（TikTokのJessie系）
   bgm: assets/bgm_special/fluffing_a_duck.mp3
   bgm_volume: 0.3
   bgm_credit: "\"Fluffing a Duck\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
@@ -1122,7 +1122,7 @@
   label: ELEPHANT
   emoji: 🐘
   style: viral_clip
-  voice: {name: en-US-AnaNeural, rate: "+12%", pitch: "+25Hz"}   # かわいいキャラクター声
+  voice: {name: en-US-EmmaNeural, rate: "+15%", pitch: "+12Hz"}   # 海外で一番なじみのある「明るく元気な大人の女性」声（TikTokのJessie系）
   bgm: assets/bgm_special/monkeys_spinning_monkeys.mp3
   bgm_volume: 0.3
   bgm_credit: "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
