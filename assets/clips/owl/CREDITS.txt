@@ -1,0 +1,12 @@
+face_close … Mixkit 11171「Owl looking around」
+head_tilt … Mixkit 11176「Owl hooting on a tree」
+head_turn … Mixkit 11183「Yellow eyed brown owl in the wild」
+perch_look … Mixkit 11228「An owl sitting in a tree」
+hidden … Mixkit 11266「An owl hooting standing on a tree」
+hoot … Mixkit 11267「An owl singing on a tree branch」
+look_round … Mixkit 11383「Owl standing on a branch」
+side_turn … Mixkit 11393「Yellow eyed owl standing on a tree」
+sleepy … Mixkit 16155「Brown owl looking around」
+pair … Mixkit 7323「Two white owls staring」
+（すべて Mixkit Stock Video Free License。商用利用可・クレジット表記は任意。https://mixkit.co/license/#videoFree）
+（縦長に使うため 604x720 に切り抜き済み）

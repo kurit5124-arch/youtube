@@ -1158,3 +1158,50 @@
 
     #elephant #animals #facts #shorts
   tags: [elephant, animals, facts, wildlife, shorts]
+
+# 海外（英語）向けの新しい形: style viral_full（動画を大きく・ぼかし背景・1〜3語の大きな字幕で読んでいる単語に色）
+# 最初の一言で「えっ？」と思わせ、答えは最後（3つ目）まで引っぱる。約25秒。映像は Mixkit
+- title: Owls Don't Have Eyeballs (English)
+  lang: en
+  header: Animal facts
+  headline: "Owls don't have\n{eyeballs}"
+  label: OWL
+  emoji: 🦉
+  style: viral_full
+  voice: {name: en-US-EmmaNeural, rate: "+15%", pitch: "+12Hz"}
+  bgm: assets/bgm_special/carefree.mp3
+  bgm_volume: 0.28
+  bgm_credit: "\"Carefree\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits:
+    - "Mixkit (Mixkit Stock Video Free License)"
+  hook: Owls don't actually have eyeballs.
+  hook_quip: Subscribe, and stay for the answer at the end!
+  hook_clips: [assets/clips/owl/face_close.mp4@0-9, assets/clips/owl/head_turn.mp4@0-9]
+  points:
+    - text: Lopsided ears
+      label: "#1"
+      narration: First, many owls have lopsided ears. One sits higher than the other, so they can find a mouse in total darkness.
+      quip: Built-in 3D sound!
+      clips: [assets/clips/owl/look_round.mp4@0-12, assets/clips/owl/side_turn.mp4@0-10, assets/clips/owl/perch_look.mp4@0-12]
+    - text: Silent flight
+      label: "#2"
+      narration: Second, they fly almost silently. Comb-like edges on their feathers break up the air, so prey never hears them coming.
+      quip: Stealth mode, on.
+      clips: [assets/clips/owl/hidden.mp4@0-12, assets/clips/owl/pair.mp4@0-12, assets/clips/owl/sleepy.mp4@0-12]
+    - text: Eye tubes
+      label: "#3"
+      narration: And their eyes aren't balls at all. They're long tubes, locked in place, so owls can't move their eyes. Instead, they turn their heads up to 270 degrees.
+      quip: That's why they do the head spin!
+      clips: [assets/clips/owl/head_turn.mp4@0-20, assets/clips/owl/face_close.mp4@9-20, assets/clips/owl/head_tilt.mp4@0-14]
+  outro: Now you know why owls stare like that!
+  outro_label: SEE YOU
+  outro_clips: [assets/clips/owl/hoot.mp4@0-10, assets/clips/owl/head_tilt.mp4@14-24]
+  youtube_title: Owls Don't Have Eyeballs?! #shorts #animals #facts
+  description: |
+    Owls don't actually have eyeballs. Here's what they have instead, plus two more owl secrets.
+
+    Footage: Mixkit (Mixkit Stock Video Free License)
+    Music: "Carefree" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
+
+    #owl #animals #facts #shorts
+  tags: [owl, owls, animals, facts, animal facts, wildlife, shorts]

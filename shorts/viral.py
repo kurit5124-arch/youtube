@@ -46,6 +46,10 @@ THEMES = {
     # 上にタイトル固定・真ん中に動画（実際の映像を数秒ごとに切り替える）。伸びている動物雑学チャンネルの形
     "viral_clip": {"bg": ((0, 0, 0), (0, 0, 0)), "glow": (0, 0, 0), "hi": (255, 221, 0), "title_hi": (255, 50, 50),
                    "tag_bg": (255, 221, 0), "tag_ink": (10, 10, 10), "badge": (255, 60, 60), "clip": True},
+    # 海外（英語）向け: 動画を大きく・後ろは同じ映像のぼかし・1〜3語ずつの大きな字幕で、読んでいる単語を色で追う
+    "viral_full": {"bg": ((0, 0, 0), (0, 0, 0)), "glow": (0, 0, 0), "hi": (255, 221, 0), "title_hi": (255, 70, 70),
+                   "tag_bg": (255, 221, 0), "tag_ink": (10, 10, 10), "badge": (255, 60, 60), "clip": True,
+                   "full": True, "act": (255, 221, 0), "act_quip": (90, 255, 110)},
     # 画面いっぱいの3Dミニストーリー（2026年12月に一番伸びていた雑学チャンネルの形）
     # タイトル帯なし・小さめの白い字幕・オレンジの擬音（ゴシゴシ等）。model3d + model3d_full と一緒に使う
     "viral_story": {"bg": ((0, 0, 0), (0, 0, 0)), "glow": (0, 0, 0), "hi": (255, 196, 60),
@@ -62,6 +66,12 @@ CLIP_Y, CLIP_H = 470, 900       # 動画を置く位置と高さ
 CLIP_SHOT = 2.6                 # 1カットの長さ（秒）。これくらいで次の映像に切り替える
 CLIP_SHOT_LOOP = 1.7            # loop モードはもっと速く切り替える（目を飽きさせない）
 CLIP_CAP_Y = 1590               # 字幕の中心
+
+# viral_full の画面割り（1080x1920）。下のほうはYouTubeの表示に隠れるので字幕は動画の下寄りに重ねる
+FULL_Y, FULL_H = 330, 1290      # 動画（くっきり）を置く位置と高さ。まわりは同じ映像のぼかし
+FULL_TITLE_Y = 175              # 上のタイトルの中心
+FULL_CAP_Y = 1220               # 字幕の中心
+FULL_SHOT = 2.2                 # 1カットの長さ（秒）
 
 # viral_band の画面割り（1080x1920）
 BAND_PHOTO_Y, BAND_PHOTO_H = 640, 760   # 写真を置く位置と高さ
@@ -292,18 +302,7 @@ def _chunks(narration: str, words: list[tuple[float, float, str]], dur: float, m
 def _chunks_en(text: str, words: list[tuple[float, float, str]], max_chars: int = 24, force_at: int = -1):
     """英語の字幕: 2〜4語ずつに分ける（句読点の後で区切る）。返り値は (開始秒, 字幕, 先頭の語の番号)。"""
     toks = text.split()
-    norm = lambda w: re.sub(r"[^0-9a-z]", "", w.lower())
-    # 各トークンの読み上げ開始時刻（音声側の単語と順番に照らし合わせる）
-    times, j = [], 0
-    for tk in toks:
-        n = norm(tk)
-        t = times[-1] if times else 0.0
-        for k in range(j, min(j + 4, len(words))):
-            w = norm(words[k][2])
-            if w and n and (n.startswith(w) or w.startswith(n)):
-                t, j = words[k][0], k + 1
-                break
-        times.append(t)
+    times = _word_times(toks, words)
     out, cur, start = [], [], 0
     for i, tk in enumerate(toks):
         n = len(" ".join(cur + [tk]))
@@ -488,7 +487,8 @@ def _probe_len(p: Path) -> float:
         return 0.0
 
 
-def _clip_video(scene, seg_dur: float, workdir: Path, i: int, shot_len: float = CLIP_SHOT) -> Path | None:
+def _clip_video(scene, seg_dur: float, workdir: Path, i: int, shot_len: float = CLIP_SHOT,
+                ch: int = CLIP_H) -> Path | None:
     """シーンの長さぶん、指定の動画を CLIP_SHOT 秒ずつ切り替えてつなげる（1080 x CLIP_H、音なし）。"""
     specs = [_parse_clip(c) for c in scene.clips]
     specs = [(p, a, b) for p, a, b in specs if p.exists() and b - a > 0.5]
@@ -505,13 +505,13 @@ def _clip_video(scene, seg_dur: float, workdir: Path, i: int, shot_len: float = 
         used[k % len(specs)] = start + d
         t += d
         k += 1
-    vf = (f"scale={W}:{CLIP_H}:force_original_aspect_ratio=increase,crop={W}:{CLIP_H},"
+    vf = (f"scale={W}:{ch}:force_original_aspect_ratio=increase,crop={W}:{ch},"
           f"fps={FPS},setsar=1,eq=contrast=1.05:saturation=1.12")
     parts = []
     for j, (p, a, d) in enumerate(shots):
         out = workdir / f"shot_{i:02d}_{j:02d}.mp4"
         # カットの頭で少しだけ寄った画から戻す（「パッ」と切り替わる感じ）
-        z = f"scale=w='iw*(1+0.06*max(0,1-t/0.25))':h=-2:eval=frame,crop={W}:{CLIP_H}"
+        z = f"scale=w='iw*(1+0.06*max(0,1-t/0.25))':h=-2:eval=frame,crop={W}:{ch}"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", str(p),
                         "-vf", vf + "," + z, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                         "-pix_fmt", "yuv420p", str(out)], check=True)
@@ -526,28 +526,66 @@ def _clip_video(scene, seg_dur: float, workdir: Path, i: int, shot_len: float = 
 
 def _clip_layer(plan: VideoPlan, scene, th, font_path: str) -> Image.Image:
     """上のタイトル（出しっぱなし）・番号・クレジット。動画の場所は透明。"""
-    img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-    ImageDraw.Draw(img).rectangle([0, CLIP_Y, W, CLIP_Y + CLIP_H], fill=(0, 0, 0, 0))
+    full = bool(th.get("full"))
+    cy, chh = (FULL_Y, FULL_H) if full else (CLIP_Y, CLIP_H)
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0 if full else 255))
+    if not full:
+        ImageDraw.Draw(img).rectangle([0, CLIP_Y, W, CLIP_Y + CLIP_H], fill=(0, 0, 0, 0))
     title = plan.headline or plan.subheader
     # タイトル: 黄色＋{ }の中は赤、黒フチ（伸びているチャンネルの定番）
-    _draw_rich(img, _runs(title, "{", "}"), font_path, 270, W - 60, 118, th["title_hi"], 0.12,
-               min_size=76, max_lines=2, fill=th["hi"])
+    _draw_rich(img, _runs(title, "{", "}"), font_path, FULL_TITLE_Y if full else 270, W - 60,
+               104 if full else 118, th["title_hi"], 0.14 if full else 0.12,
+               min_size=70 if full else 76, max_lines=2, fill=th["hi"])
     d = ImageDraw.Draw(img)
     if scene.label and scene.kind == "item":
-        bf = ImageFont.truetype(font_path, 48)
+        bf = ImageFont.truetype(font_path, 54 if full else 48)
         bw = bf.getlength(scene.label) + 56
-        d.rounded_rectangle([28, CLIP_Y + 26, 28 + bw, CLIP_Y + 100], radius=37, fill=th["badge"],
+        bh = 82 if full else 74
+        d.rounded_rectangle([28, cy + 26, 28 + bw, cy + 26 + bh], radius=bh // 2, fill=th["badge"],
                             outline=(255, 255, 255), width=5)
-        d.text((28 + bw / 2, CLIP_Y + 63), scene.label, font=bf, fill=(255, 255, 255), anchor="mm")
+        d.text((28 + bw / 2, cy + 26 + bh / 2), scene.label, font=bf, fill=(255, 255, 255), anchor="mm")
     credit = scene.credit or ((("Footage credits and licenses in description" if plan.lang == "en"
                                 else "映像の出典・ライセンスは説明欄")) if scene.clips else "")
     if credit:
         cf = ImageFont.truetype(font_path, 22)
-        d.text((W - 20, CLIP_Y + CLIP_H + 10), credit, font=cf, fill=(140, 140, 140), anchor="ra")
+        d.text((W - 20, cy + 14 if full else cy + chh + 10), credit, font=cf, fill=(200, 200, 200), anchor="ra",
+               stroke_width=2 if full else 0, stroke_fill=(0, 0, 0))
     return img
 
 
+def _draw_words(img, toks, active, font_path, center_y, size, fill, act, stroke=0.14, max_w=W - 80):
+    """英語の字幕（1〜3語）。いま読んでいる単語だけ色を変える。全部大文字・太い黒フチ。"""
+    toks = [t.upper() for t in toks]
+    while True:
+        font = ImageFont.truetype(font_path, size)
+        sp = font.getlength(" ") + size * 0.16  # 太いフチで単語がくっついて見えないよう広めに
+        lines, cur = [], []
+        for j, t in enumerate(toks):
+            if cur and sum(font.getlength(toks[k]) for k in cur) + sp * len(cur) + font.getlength(t) > max_w:
+                lines.append(cur); cur = []
+            cur.append(j)
+        lines.append(cur)
+        widest = max(font.getlength(t) for t in toks)
+        if (len(lines) <= 2 and widest <= max_w) or size <= 64:
+            break
+        size -= 6
+    d = ImageDraw.Draw(img)
+    lh = int(size * 1.12)
+    sw = max(5, int(size * stroke))
+    y = center_y - (len(lines) - 1) * lh / 2
+    for ln in lines:
+        total = sum(font.getlength(toks[k]) for k in ln) + sp * (len(ln) - 1)
+        x = W / 2 - total / 2
+        for k in ln:
+            d.text((x, y), toks[k], font=font, fill=act if k == active else fill, anchor="lm",
+                   stroke_width=sw, stroke_fill=(0, 0, 0))
+            x += font.getlength(toks[k]) + sp
+        y += lh
+
+
 def _clip_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead) -> Path:
+    if th.get("full"):
+        return _full_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead)
     video = _clip_video(s, seg_dur, workdir, i, CLIP_SHOT_LOOP if plan.loop else CLIP_SHOT)
     if video is None:  # 動画がなければ写真版で代用
         return _band_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead)
@@ -597,6 +635,135 @@ def _clip_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir
                     "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(seg)], check=True)
     print(f"[time]   {seg_dur:5.1f}秒  [{s.label}] 字幕{len(caps)}枚  映像{len(s.clips)}本")
     return seg
+
+
+def _full_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead) -> Path:
+    """viral_full: 大きな動画＋ぼかし背景＋1〜3語ずつの字幕（読んでいる単語に色）。"""
+    video = _clip_video(s, seg_dur, workdir, i, CLIP_SHOT_LOOP if plan.loop else FULL_SHOT, FULL_H)
+    if video is None:
+        return _band_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead)
+    lp = workdir / f"cliplayer_{i:02d}.png"
+    _clip_layer(plan, s, th, font_path).save(lp)
+    text = (s.narration + " " + s.quip).strip()
+    toks = text.split()
+    times = _word_times(toks, words)
+    n_narr = len(s.narration.split())
+    caps = _groups_en(toks, n_narr)
+    frames = []
+    for c, k0 in enumerate(caps):
+        k1 = caps[c + 1] if c + 1 < len(caps) else len(toks)
+        chunk = [t.rstrip(",.") if not t.endswith(("!", "?", "…")) else t for t in toks[k0:k1]]
+        quip = bool(s.quip) and k0 >= n_narr
+        for j in range(k0, k1):
+            img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            _draw_words(img, chunk, j - k0, font_path, FULL_CAP_Y, 112,
+                        th["hi"] if quip else (255, 255, 255), th["act_quip"] if quip else th["act"])
+            p = workdir / f"scene_{i:02d}_{j:03d}.png"
+            img.save(p)
+            start = 0.0 if j == 0 else lead + max(0.0, times[j] - 0.05)
+            nxt = lead + max(0.0, times[j + 1] - 0.05) if j + 1 < len(toks) else seg_dur
+            frames.append((p, max(0.04, nxt - start)))
+    lst = workdir / f"frames_{i:02d}.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\nduration {d:.3f}\n" for p, d in frames)
+                   + f"file '{frames[-1][0].resolve()}'\n", encoding="utf-8")
+    seg = workdir / f"seg_{i:02d}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-i", str(audio), "-i", str(video), "-loop", "1", "-framerate", str(FPS), "-i", str(lp),
+                    "-filter_complex",
+                    f"[2:v]setpts=PTS-STARTPTS,split[c1][c2];"
+                    f"[c1]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},"
+                    f"boxblur=12:2,eq=brightness=-0.22:saturation=1.1,scale={W}:{H}[bk];"
+                    f"[bk][c2]overlay=0:{FULL_Y}:eof_action=repeat[a];[3:v]format=rgba[ly];[a][ly]overlay=0:0[b];"
+                    f"[0:v]fps={FPS},format=rgba[cap];[b][cap]overlay=0:0:eof_action=repeat,format=yuv420p[v]",
+                    "-map", "[v]", "-map", "1:a", "-t", f"{seg_dur:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(seg)], check=True)
+    print(f"[time]   {seg_dur:5.1f}秒  [{s.label}] 字幕{len(caps)}組  映像{len(s.clips)}本")
+    return seg
+
+
+SMALL = {"a", "an", "the", "in", "on", "at", "to", "of", "and", "so", "their", "they", "up", "it", "its",
+         "is", "are", "can", "for", "with", "from", "that", "this", "your", "you", "but", "or", "one", "if"}
+
+
+def _groups_en(toks: list[str], force_at: int = -1, max_words: int = 3, max_chars: int = 18) -> list[int]:
+    """viral_full の字幕: 1〜3語ずつの組（先頭の語の番号を返す）。文の切れ目で区切り、
+    a / the / in のような短い語を組の最後に残さない・文の途中で1語だけの組を作らない。"""
+    plain = lambda t: re.sub(r"[^a-z0-9']", "", t.lower())
+    ends = lambda t: t[-1] in ".!?…"
+    # 1) 文（と読点）ごとに分ける。ナレーションとツッコミの境目でも必ず分ける
+    parts, cur = [], []
+    for i, tk in enumerate(toks):
+        if cur and i == force_at:
+            parts.append(cur); cur = []
+        cur.append(i)
+        if ends(tk) or (tk.endswith(",") and len(cur) >= 2):
+            parts.append(cur); cur = []
+    if cur:
+        parts.append(cur)
+    # 読点で1語だけ離れた部分（"Instead," / "Stealth mode, on."の"on."）は隣とまとめる
+    merged = []
+    for pt in parts:
+        if merged and (len(pt) == 1 and toks[merged[-1][-1]].endswith(",") and pt[0] != force_at
+                       or len(merged[-1]) == 1 and toks[merged[-1][-1]].endswith(",")):
+            merged[-1] = merged[-1] + pt
+        else:
+            merged.append(pt)
+    parts = merged
+    # 2) それぞれを、なるべく均等に max_words 語・max_chars 文字以内の組にする
+    groups = []
+    for pt in parts:
+        gs = _split_best(pt, toks, max_words, max_chars)
+        groups.extend(gs)
+    # 3) 文の途中の1語だけの組は、前の組（同じ文）にくっつける
+    out = []
+    for g in groups:
+        if out and len(g) == 1 and g[0] != force_at and not ends(toks[g[0] - 1]) \
+                and not toks[g[0] - 1].endswith(",") and len(out[-1]) < max_words + 1:
+            out[-1].append(g[0])
+        else:
+            out.append(list(g))
+    return [g[0] for g in out]
+
+
+def _split_best(pt: list[int], toks: list[str], max_words: int, max_chars: int) -> list[list[int]]:
+    """1つの文を字幕の組に分ける一番よい分け方（短い語で終わる・1語だけ・組の数が多い ほど減点）。"""
+    plain = lambda t: re.sub(r"[^a-z0-9']", "", t.lower())
+    n = len(pt)
+    best = [(0.0, [])] + [(float("inf"), [])] * n
+    for e in range(1, n + 1):
+        for b in range(max(0, e - max_words - 1), e):
+            g = pt[b:e]
+            text = " ".join(toks[x] for x in g)
+            over = len(g) > max_words or len(text) > max_chars
+            if over and len(g) > 1:
+                cost = 8.0 * (len(g) - max_words if len(g) > max_words else 1)
+            else:
+                cost = 0.0
+            cost += 1.0                                           # 組が増えるほど少し減点
+            if e < n and plain(toks[g[-1]]) in SMALL:
+                cost += 3.0                                       # "in" "the" で終わる
+            if len(g) == 1 and n > 1:
+                cost += 2.5                                       # 1語だけ
+            c = best[b][0] + cost
+            if c < best[e][0]:
+                best[e] = (c, best[b][1] + [g])
+    return best[n][1]
+
+
+def _word_times(toks: list[str], words: list[tuple[float, float, str]]) -> list[float]:
+    """字幕の各単語が読み上げられる時刻（音声側の単語と順番に照らし合わせる）。"""
+    norm = lambda w: re.sub(r"[^0-9a-z]", "", w.lower())
+    times, j = [], 0
+    for tk in toks:
+        n = norm(tk)
+        t = times[-1] if times else 0.0
+        for k in range(j, min(j + 4, len(words))):
+            w = norm(words[k][2])
+            if w and n and (n.startswith(w) or w.startswith(n)):
+                t, j = words[k][0], k + 1
+                break
+        times.append(t)
+    return times
 
 
 # ------------------------------------------------------------ viral_story（画面いっぱいの3Dミニストーリー）
