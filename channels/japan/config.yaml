@@ -1,0 +1,20 @@
+# ===== English channel for foreign viewers: "Japan Explained in 60 Seconds" =====
+# 外国人向け（英語）の日本の雑学・文化ショート。shorts/japan.py で作る。台本は stories.yaml。
+style: japan
+channel_name: Japan in 60 Seconds
+hashtag: "#JapanIn60"         # タイトルにはこのハッシュタグ1つだけ
+timezone: Asia/Tokyo
+max_seconds: 58
+bgm_dir: assets/bgm
+bgm_volume: 0.10
+voice:
+  name: en-US-AndrewNeural    # Edge TTS の英語（男性）。女性なら en-US-AvaNeural
+  rate: "+8%"
+  pitch: "+0Hz"
+  # Edge TTS につながらない環境では piper（オフライン）で代用する：
+  # piper_model: path/to/en_US-ryan-high.onnx   （または環境変数 PIPER_MODEL）
+  piper_speed: 1.08
+upload:
+  privacy: private            # 試作なので非公開から
+  category_id: 19             # 19 = Travel & Events
+  made_for_kids: false

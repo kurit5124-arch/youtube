@@ -60,6 +60,18 @@ def main() -> int:
         print(f"[done] {out}")
         return _upload(args, out, plan, cfg)
 
+    if cfg.get("style") == "japan":  # 外国人向け（英語）の日本の雑学・文化
+        from shorts import japan
+        plan = japan.plan(date, cfg, cdir / "stories.yaml", args.topic_index)
+        print(f"[plan] {plan.title}")
+        for s in plan.scenes:
+            print(f"   - [{s.label}] {s.narration}")
+        out = Path(args.out) / f"{date.isoformat()}_japan.mp4"
+        os.chdir(ROOT)
+        japan.build(plan, cfg, Path(args.out) / "work" / f"{date.isoformat()}_japan", out, allow_silent=args.allow_silent)
+        print(f"[done] {out}")
+        return _upload(args, out, plan, cfg)
+
     if args.wikitext_file:
         plan = sources.plan_today(date, cfg, Path(args.wikitext_file).read_text(encoding="utf-8"))
         source = "today"

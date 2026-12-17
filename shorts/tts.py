@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -55,6 +56,17 @@ def _silent(text: str, out: Path) -> None:
     )
 
 
+def _piper(text: str, out: Path, model: str, speed: float = 1.0) -> None:
+    """オフラインの音声合成 piper（pip install piper-tts）。言葉ごとのタイミングは取れない。"""
+    wav = out.with_suffix(".piper.wav")
+    subprocess.run(["piper", "-m", model, "-f", str(wav), "--length_scale", f"{1 / max(0.5, speed):.3f}"],
+                   input=text, text=True, capture_output=True, check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-c:a", "libmp3lame", "-q:a", "2", str(out)],
+                   check=True)
+    wav.unlink(missing_ok=True)
+    marks_path(out).unlink(missing_ok=True)
+
+
 def synthesize(text: str, out: Path, cfg: dict, allow_silent: bool = False, voice: dict | None = None) -> float:
     """text を out (mp3) に保存して長さ（秒）を返す。voice で声（name/rate/pitch）を上書きできる。"""
     vc = dict(cfg.get("voice", {}), **(voice or {}))
@@ -71,6 +83,11 @@ def synthesize(text: str, out: Path, cfg: dict, allow_silent: bool = False, voic
         else:
             raise RuntimeError("音声が空でした")
     except Exception as e:  # noqa: BLE001
+        model = vc.get("piper_model") or os.environ.get("PIPER_MODEL")
+        if model and Path(model).exists():  # Edge TTS につながらないときの予備（オフラインの piper）
+            print(f"[warn] Edge TTS が使えないので piper で読み上げます ({type(e).__name__})")
+            _piper(text, out, model, vc.get("piper_speed", 1.0))
+            return duration(out)
         if not allow_silent:
             raise RuntimeError(f"音声合成に失敗しました: {e}") from e
         print(f"[warn] 音声合成できないので無音で代用します ({type(e).__name__})")

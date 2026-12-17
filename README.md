@@ -209,3 +209,15 @@ Actions の「人気の雑学ショートを分析」を手動実行すると最
 - 「もしも〜したら？」を大量投稿するチャンネルは伸びていない（再生2,000回未満が多い）
 - 伸びているのは名前のあるキャラの掛け合い（ペケッツくん、デカボー、ゆっくり解説系）や「〇〇3選」
 - タイトルの「？」：伸びている6%／伸びていない50%。週の投稿：7本／12本。18時投稿が最多
+
+## Japan in 60 Seconds（外国人向け・英語／試作）
+`channels/japan/` の設定と `shorts/japan.py` で作る、外国人向けの日本の文化・雑学ショート（英語の読み上げ＋英語字幕）。
+台本は `channels/japan/stories.yaml`（「第3位→第1位」の型。絵文字・見出し・英文を1行ずつ）。
+
+```bash
+python main.py --channel japan        # 1本作る（output/<日付>_japan.mp4）
+```
+
+- 声は Edge TTS の英語（`en-US-AndrewNeural`）。Edge TTS につながらない環境では、
+  `pip install piper-tts` して英語の声のモデル（例: `en_US-ryan-high.onnx`）を `PIPER_MODEL` に指定すると代わりに使えます
+- まだ試作なので、毎日の自動投稿（GitHub Actions）は設定していません。投稿は `upload.privacy: private` から
