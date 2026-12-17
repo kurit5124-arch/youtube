@@ -2,21 +2,24 @@
 # 外国人向けショートの型：「第3位→第1位」のランキング、上に一言（ずっと表示）、下に字幕、約45〜55秒。
 # title : YouTube のタイトル（言い切り。「？」は付けない）
 # hook  : 画面の上にずっと出す一言（\n で改行、{ } で囲んだところは黄色、それ以外は白）
-# lines : - [絵文字, 画面の見出し（空なら前と同じ）, 読み上げる英文]
-# ※事実は必ず確認してから書くこと（数字はなるべく使わない・使うなら出典を確認）。
+# lines : - [写真の名前（assets/photos.yaml）か絵文字, 画面の見出し（空なら前と同じ）, 読み上げる英文]
+# ※事実は必ず確認してから書くこと。確認した出典は sources: に残す。
 
-- title: 3 Things in Japan That Shock Every First-Time Visitor
+- title: 3 Things in Japan Visitors Can't Believe Are Real
   emoji: 🇯🇵
-  hook: "{3 THINGS} THAT SHOCK\nVISITORS IN JAPAN"
+  hook: "JAPAN DOES THINGS\n{NO OTHER COUNTRY} DOES"
+  sources:
+    - https://www.npr.org/sections/thetwo-way/2017/11/16/564558279/after-tokyo-commuter-train-leaves-20-seconds-early-company-apologizes
+    - https://www.nippon.com/en/japan-data/h01962/   # 2023年 東京の拾得物：現金約44億円、うち約32億円が持ち主へ
   lines:
-    - ["😳", "", "Three things in Japan that shock almost every first-time visitor."]
-    - ["💴", "#3  NO TIPPING", "Number three. No tipping."]
-    - ["🙅", "#3  NO TIPPING", "Tipping just isn't part of the culture here. Great service is already included."]
-    - ["🏃", "#3  NO TIPPING", "Leave extra money on the table, and the staff might chase you down the street to give it back."]
-    - ["🍜", "#2  SLURPING IS OK", "Number two. Slurping your noodles."]
-    - ["😋", "#2  SLURPING IS OK", "Slurping ramen or soba loudly is totally normal. It cools the noodles down, and it shows you're enjoying your meal."]
-    - ["👞", "#1  TOILET SLIPPERS", "And number one. Toilet slippers."]
-    - ["🏠", "#1  TOILET SLIPPERS", "In Japanese homes, you take off your shoes at the door and walk around in house slippers."]
-    - ["🚽", "#1  TOILET SLIPPERS", "But the bathroom often has its own special pair, just for the toilet."]
-    - ["🙈", "#1  TOILET SLIPPERS", "Forget to switch back, and everyone will notice."]
-    - ["💬", "WHICH ONE SURPRISED YOU?", "Which one surprised you the most? Tell me in the comments!"]
+    - [shibuya, "", "Three things in Japan that most visitors can't believe are real."]
+    - [randoseru, "#3  KIDS RIDE ALONE", "Number three. Six-year-olds ride the train alone."]
+    - [platform, "", "In Tokyo, it's normal to see tiny kids with huge school backpacks, taking the subway to school all by themselves."]
+    - [school, "", "Many of them start commuting on their own in the first grade."]
+    - [tx, "#2  SORRY FOR 20 SECONDS", "Number two. A train company apologized for leaving twenty seconds early."]
+    - [platform, "", "In 2017, a Tsukuba Express train left Minami-Nagareyama Station twenty seconds before its scheduled time."]
+    - [tx, "", "Nobody complained. But the company still sincerely apologized for the inconvenience."]
+    - [wallet, "#1  LOST CASH COMES BACK", "And number one. Lost money comes back."]
+    - [yen, "", "In 2023, people in Tokyo handed in about 4.4 billion yen in lost cash to the police."]
+    - [yen, "", "And about 3.2 billion yen of it was returned to its owners."]
+    - [shibuya, "WOULD THIS HAPPEN WHERE YOU LIVE?", "Would that happen where you live? Tell me in the comments!"]

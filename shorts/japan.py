@@ -20,13 +20,14 @@ from pathlib import Path
 import yaml
 from PIL import Image, ImageDraw, ImageFont
 
-from . import animate, illust, tts
+from . import animate, illust, photos, tts
 from .models import Scene, VideoPlan
 
 W, H, FPS = 1080, 1920, 30
-HOOK_Y = 300
+HOOK_Y = 260
 LABEL_Y = 640
 EMOJI_Y = 1060
+BOX_Y, BOX_H = 470, 1000           # 写真を置く場所（横いっぱい）
 CAP_Y = 1560
 GAP = 0.18
 NAVY_TOP, NAVY_BOT = (18, 24, 58), (6, 8, 24)
@@ -43,14 +44,19 @@ def plan(date: dt.date, cfg: dict, stories_path: Path, index: int | None = None)
     s = stories[i]
     name = cfg.get("channel_name", "Japan in 60 Seconds")
     tag = cfg.get("hashtag", "#JapanIn60")
+    cat = photos.catalog() if photos.CATALOG.exists() else {}
     scenes, label = [], ""
-    for em, lab, say in s["lines"]:
+    for vis, lab, say in s["lines"]:
         label = lab or label
-        scenes.append(Scene(kind="item", text=s["hook"], narration=say, label=label, emoji=em))
+        is_photo = vis in cat  # 写真の名前なら写真、そうでなければ絵文字
+        scenes.append(Scene(kind="item", text=s["hook"], narration=say, label=label,
+                            emoji="" if is_photo else vis, images=[vis] if is_photo else []))
     emo = s.get("emoji", "🇯🇵")
+    used = [x.images[0] for x in scenes if x.images]
+    credit = (["", "Photos (Wikimedia Commons):"] + photos.credits(used)) if used else []
     desc = "\n".join([f"{s['title']} {emo}", ""] + [x[2] for x in s["lines"]] + [
-        "", "Short, fun facts about Japanese culture, everyday life and travel.",
-        "", "Voice is synthetic (text-to-speech). Illustrations: Noto Emoji (Apache 2.0).",
+        "", "Short, surprising facts about Japanese culture, everyday life and travel.",
+        "", "Voice is synthetic (text-to-speech)."] + credit + [
         "", f"{tag} #Japan #JapaneseCulture #JapanTravel #shorts"])
     return VideoPlan(header=name, subheader=s["title"], scenes=scenes,
                      title=f"{s['title']} {emo} {tag}"[:100], description=desc,
@@ -192,6 +198,43 @@ class Petals:
         img.paste(layer, (0, 0), layer)
 
 
+class PhotoShot:
+    """写真1枚：まわりはぼかして暗くした同じ写真、まん中に横いっぱいの写真（ゆっくりズーム）。"""
+
+    ZOOM = 1.10
+
+    def __init__(self, path: Path, focus: float = 0.5):
+        from PIL import ImageFilter, ImageEnhance
+        src = Image.open(path).convert("RGB")
+        # 背景：画面全体を覆うように拡大してぼかす
+        k = max(W / src.width, H / src.height)
+        bgi = src.resize((int(src.width * k) + 1, int(src.height * k) + 1))
+        bgi = bgi.crop(((bgi.width - W) // 2, (bgi.height - H) // 2, (bgi.width - W) // 2 + W, (bgi.height - H) // 2 + H))
+        bgi = bgi.resize((W // 8, H // 8)).filter(ImageFilter.GaussianBlur(4)).resize((W, H), Image.BILINEAR)
+        self.bg = ImageEnhance.Brightness(bgi).enhance(0.42)
+        # まん中：枠を覆う大きさ×ZOOM で用意しておき、毎フレーム切り抜く
+        bw, bh = int(W * self.ZOOM), int(BOX_H * self.ZOOM)
+        k = max(bw / src.width, bh / src.height)
+        big = src.resize((int(src.width * k) + 1, int(src.height * k) + 1), Image.LANCZOS)
+        x0 = int((big.width - bw) * min(1.0, max(0.0, focus)))  # focus: 横のどこを見せるか（0=左, 0.5=まん中, 1=右）
+        self.big = big.crop((x0, (big.height - bh) // 2, x0 + bw, (big.height - bh) // 2 + bh))
+
+    def frame(self, x: float, zoom_in: bool = True) -> Image.Image:
+        x = min(1.0, max(0.0, x))
+        e = x * x * (3 - 2 * x)  # なめらかに
+        z = 1 + (self.ZOOM - 1) * (e if zoom_in else 1 - e)  # 1.0〜1.1倍
+        ch = self.big.height / z
+        cw = self.big.width / z
+        left, top = (self.big.width - cw) / 2, (self.big.height - ch) / 2
+        box = self.big.resize((W, BOX_H), Image.BILINEAR, box=(left, top, left + cw, top + ch))
+        img = self.bg.copy()
+        img.paste(box, (0, BOX_Y))
+        d = ImageDraw.Draw(img)
+        d.line([(0, BOX_Y), (W, BOX_Y)], fill=WHITE, width=4)
+        d.line([(0, BOX_Y + BOX_H), (W, BOX_Y + BOX_H)], fill=WHITE, width=4)
+        return img
+
+
 def _ease_back(x: float) -> float:
     """少し行きすぎて戻る（ポンと出る動き）。"""
     x = min(1.0, max(0.0, x))
@@ -276,6 +319,27 @@ def build(p: VideoPlan, cfg: dict, work: Path, out: Path, allow_silent: bool = F
             emo_cache[key] = illust.image(ch, size)
         return emo_cache[key]
 
+    # 写真：同じ写真が続くあいだは1つの流れ（ゆっくりズーム）。写真が変わるときは0.3秒で切り替える
+    cache = Path(cfg.get("photo_cache", "output/photo_cache"))
+    runs: list[tuple[str, float, float]] = []  # (写真, 始まり, 終わり)
+    for i, sc in enumerate(p.scenes):
+        name = sc.images[0] if sc.images else ""
+        end = starts[i] + durs[i]
+        if runs and runs[-1][0] == name:
+            runs[-1] = (name, runs[-1][1], end)
+        else:
+            runs.append((name, starts[i], end))
+    cat = photos.catalog()
+    shots = {n: PhotoShot(photos.fetch(n, cache), float(cat[n].get("focus", 0.5))) for n, _, _ in runs if n}
+    last_layer: dict[int, Image.Image] = {}
+
+    def photo_layer(ri: int, t: float) -> Image.Image | None:
+        name, a, b = runs[ri]
+        if not name:
+            return None
+        x = (t - a) / max(0.1, b - a)
+        return shots[name].frame(x, zoom_in=ri % 2 == 0)
+
     # 3) フレームを描いて ffmpeg に流す
     bgm_files = sorted(Path(cfg.get("bgm_dir", "assets/bgm")).glob("*.mp3"))
     bgm = random.Random(p.seed).choice(bgm_files) if bgm_files else None
@@ -293,7 +357,7 @@ def build(p: VideoPlan, cfg: dict, work: Path, out: Path, allow_silent: bool = F
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
 
     n = int(math.ceil(total * FPS))
-    si, ci = 0, 0
+    si, ci, ri = 0, 0, 0
     for fi in range(n):
         t = fi / FPS
         while si + 1 < len(p.scenes) and t >= starts[si + 1]:
@@ -302,13 +366,22 @@ def build(p: VideoPlan, cfg: dict, work: Path, out: Path, allow_silent: bool = F
             ci += 1
         s = p.scenes[si]
         dt_s = t - starts[si]
-        frame = bg.copy()
-        petals.draw(frame, t)
+        while ri + 1 < len(runs) and t >= runs[ri + 1][1]:
+            last_layer[ri] = photo_layer(ri, runs[ri][2]) or bg
+            ri += 1
+        layer = photo_layer(ri, t)
+        if layer is None:
+            frame = bg.copy()
+            petals.draw(frame, t)
+        else:
+            frame = layer
+        if ri > 0 and t - runs[ri][1] < 0.3:  # 前の絵からふわっと切り替え
+            frame = Image.blend(last_layer[ri - 1], frame, (t - runs[ri][1]) / 0.3)
         # イラスト：文が変わるたびにポンと出て、あとはふわふわ浮く
         changed = si == 0 or p.scenes[si - 1].emoji != s.emoji
         k = _ease_back(dt_s / 0.35) if changed else 1.0
         size = max(8, int(500 * k)) if k < 1.0 else 500
-        im = emoji(s.emoji, size)
+        im = emoji(s.emoji, size) if s.emoji else None
         if im is not None:
             fy = EMOJI_Y + int(14 * math.sin(t * 2.2))
             frame.paste(im, (W // 2 - im.width // 2, fy - im.height // 2), im)
@@ -318,7 +391,8 @@ def build(p: VideoPlan, cfg: dict, work: Path, out: Path, allow_silent: bool = F
             first = next(j for j, x in enumerate(p.scenes) if x.label == s.label)
             k = _ease_back((t - starts[first]) / 0.4)
             im = lab if k >= 1.0 else lab.resize((max(1, int(lab.width * k)), max(1, int(lab.height * k))))
-            frame.paste(im, (W // 2 - im.width // 2, LABEL_Y - im.height // 2), im)
+            ly = BOX_Y + 10 if s.images else LABEL_Y
+            frame.paste(im, (W // 2 - im.width // 2, ly - im.height // 2), im)
         frame.paste(hook, (0, HOOK_Y - 210), hook)
         if caps and caps[ci][0] <= t <= caps[ci][1] + 0.05:
             ca = cap_imgs[ci]
