@@ -3,10 +3,8 @@
 # CC BY / CC BY-SA は説明欄に作者とライセンスを書けば使える（自動で入る）。NC・ND のものは使わない。
 shibuya:   {file: "Shibuya Crossing, Tokyo (13001951595).jpg", author: William J Sisti, license: CC BY-SA 2.0}
 randoseru: {file: "放課後 ランドセルの背面 (28160570532).jpg", author: MIKI Yoshihito, license: CC BY 2.0, focus: 0.9}
-school:    {file: "Heiwa elementary school 13.jpg", author: ajari, license: CC BY 2.0}
+school:    {file: "Heiwa elementary school 13.jpg", author: ajari, license: CC BY 2.0, focus: 0.25}
 platform:  {file: "Tsukuba-express-TX10-Minami-nagareyama-station-platform-20210108-142534.jpg", author: LERK, license: CC BY-SA 4.0}
 tx:        {file: "Tsukuba Express 10.jpg", author: Syced, license: CC0}
-tx_various: {file: "TX Minami-Nagareyama Station 2022 6 12 various.jpeg", author: unknown, license: unknown}
-wallet:    {file: "Wallet on ground.jpg", author: Santeri Viinamäki, license: CC BY-SA 4.0}
+wallet:    {file: "Wallet on ground.jpg", author: Santeri Viinamäki, license: CC BY-SA 4.0, focus: 0.4}
 yen:       {file: "一万円札 (1711957514).jpg", author: ketou-daisuki, license: CC BY-SA 2.0}
-koban_old: {file: "Koban (police box) from Sudo-cho.jpg", author: Michael Maggs, license: CC BY-SA 3.0}

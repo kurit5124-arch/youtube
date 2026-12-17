@@ -212,7 +212,9 @@ Actions の「人気の雑学ショートを分析」を手動実行すると最
 
 ## Japan in 60 Seconds（外国人向け・英語／試作）
 `channels/japan/` の設定と `shorts/japan.py` で作る、外国人向けの日本の文化・雑学ショート（英語の読み上げ＋英語字幕）。
-台本は `channels/japan/stories.yaml`（「第3位→第1位」の型。絵文字・見出し・英文を1行ずつ）。
+台本は `channels/japan/stories.yaml`（「第3位→第1位」の型。写真か絵文字・見出し・英文を1行ずつ）。
+写真は Wikimedia Commons の自由に使える写真で、一覧は `assets/photos.yaml`（作者とライセンスは説明欄に自動で入ります。CC BY / BY-SA / CC0 のみ）。
+取ってきた写真は `output/photo_cache/` に保存されます（Wikimedia は短時間にたくさん取ると 429 で断られるので、ゆっくり取ります）。
 
 ```bash
 python main.py --channel japan        # 1本作る（output/<日付>_japan.mp4）

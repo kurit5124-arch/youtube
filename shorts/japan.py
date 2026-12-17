@@ -122,9 +122,12 @@ def hook_img(hook: str) -> Image.Image:
 
 def label_img(text: str) -> Image.Image:
     """「#3 NO TIPPING」の赤い札。#3 の部分は黄色。"""
-    f = font("Black", 68)
     m = re.match(r"(#\d+)\s+(.*)", text)
     parts = [(m.group(1) + "  ", YELLOW), (m.group(2), WHITE)] if m else [(text, WHITE)]
+    size = 68
+    while size > 36 and sum(font("Black", size).getlength(t) for t, _ in parts) > W - 160:  # 画面からはみ出さない
+        size -= 2
+    f = font("Black", size)
     tw = sum(f.getlength(t) for t, _ in parts)
     pw, ph = int(tw + 90), 120
     img = Image.new("RGBA", (pw + 20, ph + 20), (0, 0, 0, 0))
@@ -255,6 +258,14 @@ def _chunks(text: str, marks: list, speech: float, t0: float) -> list[tuple[floa
             cur = ""
     if cur:
         parts.append(cur)
+    # 1〜2語だけ残った字幕（"early." など）は前とくっつける
+    merged: list[str] = []
+    for x in parts:
+        if merged and len(x) < 10 and merged[-1][-1] not in ".!?":
+            merged[-1] = f"{merged[-1]} {x}"
+        else:
+            merged.append(x)
+    parts = merged
     # 句読点のあとは少し間があるので、その分も足して割る
     weights = [len(p) + (6 if p[-1] in ".,!?" else 0) for p in parts]
     total = sum(weights) or 1
