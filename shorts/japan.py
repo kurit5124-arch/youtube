@@ -46,10 +46,12 @@ def plan(date: dt.date, cfg: dict, stories_path: Path, index: int | None = None)
     tag = cfg.get("hashtag", "#JapanIn60")
     cat = photos.catalog() if photos.CATALOG.exists() else {}
     scenes, label = [], ""
-    for vis, lab, say in s["lines"]:
+    for k, (vis, lab, say) in enumerate(s["lines"]):
         label = lab or label
+        # open_hook があれば、最初の open_lines 文のあいだだけ上の一言をそれにする（つかみ用）
+        hook = s["open_hook"] if s.get("open_hook") and k < int(s.get("open_lines", 1)) else s["hook"]
         is_photo = vis in cat  # 写真の名前なら写真、そうでなければ絵文字
-        scenes.append(Scene(kind="item", text=s["hook"], narration=say, label=label,
+        scenes.append(Scene(kind="item", text=hook, narration=say, label=label,
                             emoji="" if is_photo else vis, images=[vis] if is_photo else []))
     emo = s.get("emoji", "🇯🇵")
     used = [x.images[0] for x in scenes if x.images]
@@ -249,11 +251,11 @@ def _ease_back(x: float) -> float:
 def _chunks(text: str, marks: list, speech: float, t0: float) -> list[tuple[float, float, str]]:
     if marks:
         return animate.caption_chunks(text, marks, speech, t0, max_chars=26)
-    # タイミングが無いとき（piper）は、文字数で割り振る。句読点や約26文字で区切る
+    # タイミングが無いとき（piper）は、文字数で割り振る。句読点か約40文字で区切る
     parts, cur = [], ""
     for w in text.split():
         cur = f"{cur} {w}".strip()
-        if len(cur) >= 26 or cur[-1] in ".,!?":
+        if len(cur) >= 40 or cur[-1] in ".,!?":  # なるべく句読点で区切る（2行まで）
             parts.append(cur)
             cur = ""
     if cur:
@@ -318,7 +320,7 @@ def build(p: VideoPlan, cfg: dict, work: Path, out: Path, allow_silent: bool = F
 
     # 2) 部品の絵
     bg = background(p.header)
-    hook = hook_img(p.scenes[0].text)
+    hooks = {sc.text: hook_img(sc.text) for sc in p.scenes}
     petals = Petals(p.seed)
     labels = {s.label: label_img(s.label) for s in p.scenes if s.label}
     cap_imgs = [caption_img(x) for _, _, x in caps]
@@ -404,7 +406,12 @@ def build(p: VideoPlan, cfg: dict, work: Path, out: Path, allow_silent: bool = F
             im = lab if k >= 1.0 else lab.resize((max(1, int(lab.width * k)), max(1, int(lab.height * k))))
             ly = BOX_Y + 10 if s.images else LABEL_Y
             frame.paste(im, (W // 2 - im.width // 2, ly - im.height // 2), im)
-        frame.paste(hook, (0, HOOK_Y - 210), hook)
+        hk = hooks[s.text]
+        first_h = next(j for j, x in enumerate(p.scenes) if x.text == s.text)
+        k = _ease_back((t - starts[first_h]) / 0.35)  # 一言が変わるときはポンと出す
+        if k < 1.0:
+            hk = hk.resize((max(1, int(W * k)), max(1, int(hk.height * k))))
+        frame.paste(hk, ((W - hk.width) // 2, HOOK_Y - hk.height // 2), hk)
         if caps and caps[ci][0] <= t <= caps[ci][1] + 0.05:
             ca = cap_imgs[ci]
             frame.paste(ca, (0, CAP_Y - 150), ca)

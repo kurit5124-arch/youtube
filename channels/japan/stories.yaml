@@ -2,21 +2,24 @@
 # 外国人向けショートの型：「第3位→第1位」のランキング、上に一言（ずっと表示）、下に字幕、約45〜55秒。
 # title : YouTube のタイトル（言い切り。「？」は付けない）
 # hook  : 画面の上にずっと出す一言（\n で改行、{ } で囲んだところは黄色、それ以外は白）
+# open_hook / open_lines : 最初の open_lines 文のあいだだけ上に出す、つかみの一言（省略可）
 # lines : - [写真の名前（assets/photos.yaml）か絵文字, 画面の見出し（空なら前と同じ）, 読み上げる英文]
 # ※事実は必ず確認してから書くこと。確認した出典は sources: に残す。
 
-- title: 3 Things in Japan Visitors Can't Believe Are Real
+- title: A Train in Japan Left 20 Seconds Early. Then It Got Weirder
   emoji: 🇯🇵
-  hook: "JAPAN DOES THINGS\n{NO OTHER COUNTRY} DOES"
+  open_hook: "{20 SECONDS} EARLY\nTHEY SAID {SORRY}"   # 最初の2文のあいだだけ出す一言（つかみ）
+  open_lines: 2
+  hook: "{3 THINGS} THAT ONLY\nHAPPEN IN JAPAN"
   sources:
     - https://www.npr.org/sections/thetwo-way/2017/11/16/564558279/after-tokyo-commuter-train-leaves-20-seconds-early-company-apologizes
     - https://www.nippon.com/en/japan-data/h01962/   # 2023年 東京の拾得物：現金約44億円、うち約32億円が持ち主へ
   lines:
-    - [shibuya, "", "Three things in Japan that most visitors can't believe are real."]
+    - [tx, "", "A train in Japan left twenty seconds early, and the company publicly apologized."]
+    - [shibuya, "", "And that's only number two on this list."]
     - [randoseru, "#3  KIDS RIDE ALONE", "Number three. Six-year-olds ride the train alone."]
-    - [platform, "", "In Tokyo, it's normal to see tiny kids with huge school backpacks, taking the subway to school all by themselves."]
-    - [school, "", "Many of them start commuting on their own in the first grade."]
-    - [tx, "#2  SORRY FOR 20 SECONDS", "Number two. A train company apologized for leaving twenty seconds early."]
+    - [school, "", "In Tokyo, it's normal to see tiny kids with huge school backpacks, taking the train to school all by themselves."]
+    - [platform, "#2  SORRY FOR 20 SECONDS", "Number two. That train."]
     - [platform, "", "In 2017, a Tsukuba Express train left Minami-Nagareyama Station twenty seconds before its scheduled time."]
     - [tx, "", "Nobody complained. But the company still sincerely apologized for the inconvenience."]
     - [wallet, "#1  LOST CASH COMES BACK", "And number one. Lost money comes back."]
