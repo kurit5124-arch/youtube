@@ -223,3 +223,21 @@ python main.py --channel japan        # 1本作る（output/<日付>_japan.mp4�
 - 声は Edge TTS の英語（`en-US-AndrewNeural`）。Edge TTS につながらない環境では、
   `pip install piper-tts` して英語の声のモデル（例: `en_US-ryan-high.onnx`）を `PIPER_MODEL` に指定すると代わりに使えます
 - まだ試作なので、毎日の自動投稿（GitHub Actions）は設定していません。投稿は `upload.privacy: private` から
+
+### 外国人に一番見られているジャンル（2026年12月）
+Actions の「人気の雑学ショートを分析」を `kind: japan` で実行（`scripts/analyze_japan.py`）。
+英語・米国向け・ここ1年の「日本」ショートを13ジャンルで比べた、再生数の中央値：
+
+| 順位 | ジャンル | 再生数の中央値 |
+|---|---|---|
+| 1 | 食べ物・屋台 | 約522万回 |
+| 2 | コンビニ | 約253万回 |
+| 3 | カルチャーショック・日本だけ | 約228万回 |
+| 4 | 日本の雑学・歴史 | 約113万回 |
+| 5 | マナー | 約80万回 |
+| … | 電車、アニメの場所、商品、トイレ・自販機 | 28万〜66万回 |
+| 下位 | 日本語のフレーズ、ホテル、物価、旅行のコツ | 3万〜6万回 |
+
+- 食べ物の上位は顔出しで食べるクリエイター（Nick DiGiovanni など）が多いが、
+  顔を出さない「食べ物の驚く話」（Zack D. Films「How Nestle Got Japan To Drink Coffee」2,884万回）も伸びている
+- そこで「食べ物の驚く話3選」（写真＋読み上げ）を作る。長さは中央値46秒

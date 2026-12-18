@@ -208,7 +208,7 @@ class PhotoShot:
 
     ZOOM = 1.10
 
-    def __init__(self, path: Path, focus: float = 0.5):
+    def __init__(self, path: Path, focus: float = 0.5, focus_y: float = 0.5):
         from PIL import ImageFilter, ImageEnhance
         src = Image.open(path).convert("RGB")
         # 背景：画面全体を覆うように拡大してぼかす
@@ -222,7 +222,8 @@ class PhotoShot:
         k = max(bw / src.width, bh / src.height)
         big = src.resize((int(src.width * k) + 1, int(src.height * k) + 1), Image.LANCZOS)
         x0 = int((big.width - bw) * min(1.0, max(0.0, focus)))  # focus: 横のどこを見せるか（0=左, 0.5=まん中, 1=右）
-        self.big = big.crop((x0, (big.height - bh) // 2, x0 + bw, (big.height - bh) // 2 + bh))
+        y0 = int((big.height - bh) * min(1.0, max(0.0, focus_y)))  # focus_y: 縦のどこを見せるか（0=上, 1=下）
+        self.big = big.crop((x0, y0, x0 + bw, y0 + bh))
 
     def frame(self, x: float, zoom_in: bool = True) -> Image.Image:
         x = min(1.0, max(0.0, x))
@@ -343,7 +344,8 @@ def build(p: VideoPlan, cfg: dict, work: Path, out: Path, allow_silent: bool = F
         else:
             runs.append((name, starts[i], end))
     cat = photos.catalog()
-    shots = {n: PhotoShot(photos.fetch(n, cache), float(cat[n].get("focus", 0.5))) for n, _, _ in runs if n}
+    shots = {n: PhotoShot(photos.fetch(n, cache), float(cat[n].get("focus", 0.5)),
+                                  float(cat[n].get("focus_y", 0.5))) for n, _, _ in runs if n}
     last_layer: dict[int, Image.Image] = {}
 
     def photo_layer(ri: int, t: float) -> Image.Image | None:

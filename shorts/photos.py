@@ -25,9 +25,12 @@ def catalog() -> dict:
 
 
 def url(file: str, width: int = WIDTH) -> str:
+    """画像のURL。width=0 なら元の大きさ（元が1280pxより小さい写真は orig: true にする）。"""
     n = file.replace(" ", "_")
     h = hashlib.md5(n.encode()).hexdigest()
     q = urllib.parse.quote(n)
+    if not width:
+        return f"https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{q}"
     return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{width}px-{q}"
 
 
@@ -43,7 +46,8 @@ def fetch(name: str, cache: Path) -> Path:
         gap = time.time() - _last[0]
         if gap < 3.0:
             time.sleep(3.0 - gap)
-        r = requests.get(url(info["file"]), headers={"User-Agent": UA}, timeout=60)
+        u = url(info["file"], 0) if info.get("orig") else url(info["file"])
+        r = requests.get(u, headers={"User-Agent": UA}, timeout=60)
         _last[0] = time.time()
         if r.status_code == 200 and r.content[:2] == b"\xff\xd8":
             out.write_bytes(r.content)

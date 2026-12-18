@@ -8,3 +8,10 @@ platform:  {file: "Tsukuba-express-TX10-Minami-nagareyama-station-platform-20210
 tx:        {file: "Tsukuba Express 10.jpg", author: Syced, license: CC0}
 wallet:    {file: "Wallet on ground.jpg", author: Santeri Viinamäki, license: CC BY-SA 4.0, focus: 0.4}
 yen:       {file: "一万円札 (1711957514).jpg", author: ketou-daisuki, license: CC BY-SA 2.0}
+# ---- 食べ物の回 ----（focus_y: 縦のどこを見せるか 0=上〜1=下 / orig: 元が1280pxより小さい写真）
+watermelon: {file: "Japanese Cubic Watermelon.jpg", author: Jazreel Chan, license: CC BY 2.0, orig: true, focus: 0.35}
+kitkat:    {file: "Japanese kit Kat varieties.jpg", author: Haha169, license: CC BY-SA 4.0, focus_y: 0.4}
+colonel:   {file: "Colonel Sanders with Santa Claus costumes and UN WFP sash.jpg", author: Robert Sanzalone, license: CC BY 2.0, orig: true, focus_y: 0.0}
+chicken:   {file: "Fried Chicken (53556741388).jpg", author: Choo Yut Shing, license: CC BY 2.0}
+xmas:      {file: "Keyakizaka illuminations 2023 year end.jpg", author: Syced, license: CC0}
+exam:      {file: "Ema at Suga Shrine in Shinjuku, Tokyo, 9 December 2024.jpg", author: Yuet Man Lee, license: CC BY-SA 4.0, focus: 0.55}

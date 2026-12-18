@@ -26,3 +26,28 @@
     - [yen, "", "In 2023, people in Tokyo handed in about 4.4 billion yen in lost cash to the police."]
     - [yen, "", "And about 3.2 billion yen of it was returned to its owners."]
     - [shibuya, "YOUR COUNTRY TOO?", "Would that happen where you live? Tell me in the comments!"]
+
+# ----- 食べ物（外国人向け日本ショートで一番見られているジャンル：scripts/analyze_japan.py の結果） -----
+- title: Japan Eats KFC for Christmas. And That's Not Even the Weirdest Food Fact
+  emoji: 🍗
+  open_hook: "CHRISTMAS DINNER\nIN JAPAN = {KFC}"
+  open_lines: 2
+  hook: "{3 FOOD FACTS} THAT ONLY\nMAKE SENSE IN JAPAN"
+  sources:
+    - https://www.smithsonianmag.com/arts-culture/why-japan-is-obsessed-with-kentucky-fried-chicken-on-christmas-1-161666960   # 1974年「クリスマスにはケンタッキー」、何週間も前から予約
+    - https://en.wikipedia.org/wiki/Kit_Kats_in_Japan   # きっと勝つ、2000年以降300種類以上
+    - https://en.wikipedia.org/wiki/Square_watermelon   # 香川県善通寺市、箱で育てる、主に飾り用、高価
+  lines:
+    - [colonel, "", "In Japan, millions of people eat KFC for Christmas dinner."]
+    - [chicken, "", "That's number one on this list. But first, number three."]
+    - [watermelon, "#3  SQUARE WATERMELONS", "Square watermelons."]
+    - [watermelon, "", "Farmers in Zentsuji grow them inside clear boxes, so they come out shaped like a cube."]
+    - [watermelon, "", "They're mostly sold as decorations, not for eating, and one can cost hundreds of dollars."]
+    - [kitkat, "#2  KIT KAT = GOOD LUCK", "Number two. Kit Kat is a good luck charm."]
+    - [exam, "", "In Japanese, Kit Kat sounds like kitto katsu, which means you'll surely win."]
+    - [kitkat, "", "So students get them before big exams. And Japan has made over 300 flavors since 2000."]
+    - [colonel, "#1  KFC FOR CHRISTMAS", "And number one. KFC for Christmas."]
+    - [xmas, "", "It all started with an ad campaign in 1974."]
+    - [xmas, "", "The slogan was: Kentucky for Christmas!"]
+    - [chicken, "", "Now, families reserve their Christmas chicken weeks in advance."]
+    - [colonel, "WHAT'S YOUR CHRISTMAS FOOD?", "What do you eat for Christmas? Tell me in the comments!"]
