@@ -56,6 +56,49 @@ def _street(rng) -> tuple[Image.Image, Image.Image | None]:
     return img, None
 
 
+def _village(rng) -> tuple[Image.Image, Image.Image | None]:
+    """昔話の村：山、川、かやぶき屋根の家。"""
+    img = _grad((160, 210, 245), (250, 240, 215))
+    d = ImageDraw.Draw(img)
+    d.ellipse([780, 240, 940, 400], fill=(255, 230, 140), outline=(240, 200, 90), width=6)  # お日さま
+    for cx, cy, r in ((220, 330, 70), (520, 250, 60)):
+        for k in range(3):
+            d.ellipse([cx - r + k * r * 0.6, cy - r * 0.6, cx + r * 0.4 + k * r * 0.6, cy + r * 0.5], fill=(255, 255, 255, 235))
+    for x0, top, col in ((-200, 620, (120, 170, 120)), (300, 560, (100, 155, 105)), (650, 650, (130, 180, 125))):
+        d.polygon([(x0, 1150), (x0 + 330, top), (x0 + 660, 1150)], fill=col, outline=INK, width=5)  # 山
+    d.rectangle([0, 1100, W, H], fill=(150, 200, 110))  # 野原
+    d.polygon([(0, 1230), (W, 1180), (W, 1330), (0, 1400)], fill=(110, 175, 230), outline=INK, width=5)  # 川
+    for i in range(7):
+        x = rng.randint(40, W - 120)
+        y = 1250 + rng.randint(0, 80)
+        d.line([(x, y), (x + 70, y - 4)], fill=(230, 245, 255), width=5)
+    hx = 120  # かやぶき屋根の家
+    d.rectangle([hx, 900, hx + 300, 1100], fill=(225, 200, 160), outline=INK, width=6)
+    d.polygon([(hx - 50, 910), (hx + 150, 740), (hx + 350, 910)], fill=(190, 160, 90), outline=INK, width=6)
+    d.rectangle([hx + 110, 980, hx + 190, 1100], fill=(120, 85, 55), outline=INK, width=5)
+    for x in range(780, 1000, 90):  # 木
+        d.rectangle([x + 22, 960, x + 38, 1100], fill=(120, 85, 55), outline=INK, width=4)
+        d.ellipse([x - 20, 860, x + 80, 990], fill=(90, 160, 90), outline=INK, width=5)
+    return img, None
+
+
+def _onigashima(rng) -> tuple[Image.Image, Image.Image | None]:
+    """鬼ヶ島：夕焼けの海に浮かぶ岩の島。"""
+    img = _grad((120, 50, 70), (250, 150, 90))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 1150, W, H], fill=(60, 80, 130))  # 海
+    for i in range(10):
+        x = rng.randint(0, W - 100)
+        y = 1180 + rng.randint(0, 120)
+        d.arc([x, y, x + 100, y + 40], 200, 340, fill=(200, 220, 255), width=5)
+    d.polygon([(80, 1160), (240, 640), (420, 760), (560, 520), (760, 720), (1000, 1160)], fill=(90, 70, 70), outline=INK, width=7)
+    d.ellipse([480, 760, 640, 900], fill=(30, 20, 25), outline=INK, width=6)  # ほら穴
+    for x, y in ((300, 900), (720, 940)):  # 宝の光
+        d.ellipse([x - 30, y - 30, x + 30, y + 30], fill=(255, 215, 80), outline=INK, width=4)
+    d.rectangle([0, 1380, W, H], fill=(190, 170, 130))  # 砂浜
+    return img, None
+
+
 def _courtroom(rng) -> tuple[Image.Image, Image.Image | None]:
     img = _grad((236, 222, 196), (210, 190, 160))
     d = ImageDraw.Draw(img)
@@ -178,7 +221,7 @@ def _railway(rng) -> tuple[Image.Image, Image.Image | None]:
     return img, None
 
 
-BACKGROUNDS = {"railway": _railway, "school": _school, "street": _street, "courtroom": _courtroom, "hospital": _hospital, "net": _net, "home": _home}
+BACKGROUNDS = {"village": _village, "onigashima": _onigashima, "railway": _railway, "school": _school, "street": _street, "courtroom": _courtroom, "hospital": _hospital, "net": _net, "home": _home}
 
 
 @lru_cache(maxsize=16)

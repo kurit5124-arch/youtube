@@ -1,0 +1,1532 @@
+# ツッコミ法廷：昔話や珍判決に、法律でツッコむ笑えるシリーズ
+#   python main.py --story-file comedy.yaml --story-index 0
+#   法律の数字は2026年時点（懲役・禁錮は拘禁刑に一本化済み）
+- title: 桃太郎のおばあさん、桃を拾ったらアウト？
+  header: ツッコミ法廷
+  subheader: '昔話裁判 #1'
+  youtube_title: '【結論：アウト!?】桃太郎のおばあさん、法律的にアウトかも #shorts'
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 24
+  early_cta_text: 毎日ひとつ、法律でツッコむのだ。チャンネル登録してね！
+  catchphrase: 判決は、キミに任せたのだ！
+  next_teaser: 桃太郎、鬼の宝を持ち帰ったらアウト？
+  description: '📌 毎日ひとつ、昔話や珍判決に法律でツッコんでいます。チャンネル登録で、次のツッコミが届きます。
+
+
+    川を流れてきた大きな桃。持ち帰って食べようとしたおばあさんは、法律ではどうなる？
+
+
+    ■ ポイント
+
+    ・人の落とし物を自分のものにすると、遺失物等横領罪（刑法254条）になることがあります（1年以下の拘禁刑、または10万円以下の罰金・科料）
+
+    ・川を流れてきた桃も、上流の誰かの桃かもしれません
+
+    ・拾ってから7日以内に警察に届ければ、持ち主からお礼（5〜20%）をもらえる権利があります
+
+
+    ※昔話や判例を題材にした、法律の笑い話です。実際にどうなるかは、事情によって変わります。
+
+    ※イラストはイメージです。
+
+
+    #ツッコミ法廷 #法律 #雑学 #昔話 #桃太郎 #遺失物 #落とし物
+
+    '
+  tags:
+  - ツッコミ法廷
+  - 法律
+  - 雑学
+  - 昔話
+  - 桃太郎
+  - 遺失物
+  - 落とし物
+  - shorts
+  scenes:
+  - label: ツッコミ法廷
+    narration: 結論、桃太郎のおばあさん、法律的にはアウトかもしれないのだ。
+    art:
+      bg: village
+      big: 結論：アウト!?
+      big_color: &id001
+      - 255
+      - 80
+      - 80
+      big_y: 1010
+      cast:
+      - who: elder_woman
+        expr: shock
+        fx: 🍑
+        x: 0.3
+        y: 1830
+        scale: 0.9
+      - who: judge
+        expr: serious
+        fx: ⚖️
+        x: 0.72
+        flip: true
+        y: 1830
+        scale: 0.9
+  - label: むかしむかし
+    narration: おばあさんが川で洗濯をしていると、どんぶらこ、どんぶらこと、大きな桃が流れてきました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_woman
+        expr: happy
+        fx: 🍑
+        x: 0.5
+  - label: 持ち帰る
+    narration: おばあさんは、これはおいしそう、と桃を家に持ち帰りました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_woman
+        expr: happy
+        fx: 🍑
+        x: 0.5
+  - label: ツッコミ
+    narration: いや待つのだ！その桃、誰かが落とした桃かもしれないのだ！
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_woman
+        expr: shock
+        fx: ❗
+        x: 0.5
+      big: それ落とし物！
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: 法律では
+    narration: 人の落とし物を自分のものにすると、遺失物等横領罪。1年以下の拘禁刑か、10万円以下の罰金なのだ。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 刑法254条
+      doc_sub: 条　文
+      stamp: アウト
+      big: 遺失物等横領
+      cast: []
+  - label: 正解は
+    narration: 正解は、7日以内に交番に届けること。持ち主が見つかれば、お礼に5%から20%もらえるのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_woman
+        expr: happy
+        fx: 👮
+        x: 0.5
+      big: お礼5〜20%
+      big_y: 1580
+      big_color: &id002
+      - 80
+      - 200
+      - 255
+  - label: オチ
+    narration: でも桃の5%って、ひとくちなのだ。しかも中から赤ちゃん。交番も、さすがにびっくりなのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_woman
+        expr: shock
+        fx: 👶
+        x: 0.3
+      - who: elder_man
+        expr: shock
+        fx: ❗
+        x: 0.72
+        flip: true
+      big: 交番もびっくり
+      big_y: 1580
+      big_color: *id001
+  - label: 判決は？
+    text: アウト？セーフ？
+    choices:
+    - アウト
+    - セーフ
+    narration: おばあさんは、アウトだと思う？Aならアウト、Bならセーフ。
+- title: 桃太郎、鬼の宝を持ち帰ったらアウト？
+  header: ツッコミ法廷
+  subheader: '昔話裁判 #2'
+  youtube_title: '【結論：アウト!?】桃太郎の鬼退治、法律的には強盗かも #shorts'
+  bgm: assets/bgm/01_bright_pop.mp3
+  category_id: 24
+  early_cta_text: 毎日ひとつ、法律でツッコむのだ。チャンネル登録してね！
+  catchphrase: 判決は、キミに任せたのだ！
+  next_teaser: ポチを殺した、いじわるじいさんの罪は？
+  description: '📌 毎日ひとつ、昔話や珍判決に法律でツッコんでいます。チャンネル登録で、次のツッコミが届きます。
+
+
+    鬼ヶ島に乗り込んで、鬼をこらしめ、宝を持ち帰った桃太郎。法律で見ると？
+
+
+    ■ ポイント
+
+    ・暴力やおどしで物をうばうと強盗罪（刑法236条、5年以上の有期拘禁刑）
+
+    ・他人の家などに勝手に入ると住居侵入罪（刑法130条）
+
+    ・取られた物でも、自分で力ずくで取り返すこと（自力救済）は、原則として認められていません
+
+    ・犬・猿・キジは労働基準法の「労働者」ではありません
+
+
+    ※昔話や判例を題材にした、法律の笑い話です。実際にどうなるかは、事情によって変わります。
+
+    ※イラストはイメージです。
+
+
+    #ツッコミ法廷 #法律 #雑学 #昔話 #桃太郎 #強盗罪 #自力救済
+
+    '
+  tags:
+  - ツッコミ法廷
+  - 法律
+  - 雑学
+  - 昔話
+  - 桃太郎
+  - 強盗罪
+  - 自力救済
+  - shorts
+  scenes:
+  - label: ツッコミ法廷
+    narration: 結論、桃太郎の鬼退治、法律的には強盗かもしれないのだ。
+    art:
+      bg: onigashima
+      big: 結論：アウト!?
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: child
+        expr: angry
+        fx: 🍑
+        x: 0.3
+        y: 1830
+        scale: 0.9
+      - who: man
+        expr: shock
+        fx: 👹
+        x: 0.72
+        flip: true
+        y: 1830
+        scale: 0.9
+  - label: 鬼ヶ島へ
+    narration: 桃太郎は、犬、猿、キジを連れて、鬼ヶ島に乗り込みました。
+    art:
+      bg: onigashima
+      speaker: 0
+      cast:
+      - who: child
+        expr: angry
+        fx: 🐕
+        x: 0.3
+      - who: man
+        expr: shock
+        fx: 👹
+        x: 0.72
+        flip: true
+  - label: 宝をゲット
+    narration: 鬼をこらしめて、宝物をどっさり持って帰りました。めでたし、めでたし。
+    art:
+      bg: onigashima
+      speaker: 0
+      cast:
+      - who: child
+        expr: happy
+        fx: 💰
+        x: 0.5
+  - label: ツッコミ
+    narration: めでたくないのだ！暴力で物をうばったら、それは強盗なのだ！
+    art:
+      bg: onigashima
+      speaker: 0
+      cast:
+      - who: child
+        expr: shock
+        fx: ❗
+        x: 0.5
+      big: それ強盗！
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: 法律では
+    narration: 強盗罪は、5年以上の有期拘禁刑。勝手に島に入れば、住居侵入罪もつくかもしれないのだ。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 刑法236条
+      doc_sub: 条　文
+      stamp: アウト
+      big: 5年以上の拘禁刑
+      cast: []
+  - label: でも
+    narration: でも、宝はもともと村から盗まれた物。それでも、自分で力ずくで取り返すのは、原則ダメなのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: child
+        expr: worried
+        fx: 💭
+        x: 0.5
+      big: 自力救済の禁止
+      big_y: 1580
+      big_color: *id002
+  - label: オチ
+    narration: ちなみに、きびだんご1個で命がけの仕事。人間ならブラックすぎるけど、犬猿キジには労働基準法がないのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man2
+        expr: shock
+        fx: 🐒
+        x: 0.3
+      - who: woman
+        expr: worried
+        fx: 🍡
+        x: 0.72
+        flip: true
+      big: 報酬：だんご1個
+      big_y: 1580
+      big_color: *id001
+  - label: 判決は？
+    text: アウト？セーフ？
+    choices:
+    - アウト
+    - セーフ
+    narration: 桃太郎は、アウトだと思う？Aならアウト、Bならセーフ。
+- title: 花さかじいさん、ポチを殺した罪は？
+  header: ツッコミ法廷
+  subheader: '昔話裁判 #3'
+  youtube_title: '【結論：アウト】ポチは法律上「物」？花さかじいさんを裁いたら #shorts'
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 24
+  early_cta_text: 毎日ひとつ、法律でツッコむのだ。チャンネル登録してね！
+  catchphrase: 判決は、キミに任せたのだ！
+  next_teaser: いいおじいさんも、実はアウト？
+  description: '📌 毎日ひとつ、昔話や珍判決に法律でツッコんでいます。チャンネル登録で、次のツッコミが届きます。
+
+
+    いじわるじいさんが、となりのポチを死なせてしまった。法律ではどうなる？
+
+
+    ■ ポイント
+
+    ・犬や猫などをみだりに殺したり傷つけたりすると、動物愛護管理法違反（5年以下の拘禁刑、または500万円以下の罰金）
+
+    ・法律上、ペットは「物」として扱われるため、他人のペットを死なせると器物損壊罪（刑法261条）にもなりえます
+
+    ・借りた臼を燃やすのも、器物損壊です
+
+
+    ※昔話や判例を題材にした、法律の笑い話です。実際にどうなるかは、事情によって変わります。
+
+    ※イラストはイメージです。
+
+
+    #ツッコミ法廷 #法律 #雑学 #昔話 #花さかじいさん #動物愛護 #器物損壊
+
+    '
+  tags:
+  - ツッコミ法廷
+  - 法律
+  - 雑学
+  - 昔話
+  - 花さかじいさん
+  - 動物愛護
+  - 器物損壊
+  - shorts
+  scenes:
+  - label: ツッコミ法廷
+    narration: 結論、花さかじいさんの、いじわるじいさんは、完全にアウトなのだ。
+    art:
+      bg: village
+      big: 結論：アウト
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: elder_man
+        expr: angry
+        fx: 💢
+        x: 0.3
+        y: 1830
+        scale: 0.9
+      - who: judge
+        expr: serious
+        fx: ⚖️
+        x: 0.72
+        flip: true
+        y: 1830
+        scale: 0.9
+  - label: ここほれワンワン
+    narration: ポチが、ここほれワンワンと鳴いた所を掘ると、小判がざくざく出てきました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: happy
+        fx: 🐕
+        x: 0.5
+  - label: いじわるじいさん
+    narration: それを見た、となりのいじわるじいさん。ポチを無理やり連れて行き、死なせてしまいました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: angry
+        fx: 💢
+        x: 0.5
+  - label: ツッコミ
+    narration: ひどすぎるのだ！それは動物愛護管理法違反なのだ！
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: shock
+        fx: ❗
+        x: 0.5
+      big: 動物虐待！
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: 法律では
+    narration: 犬をみだりに殺すと、5年以下の拘禁刑、または500万円以下の罰金なのだ。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 動物愛護管理法
+      doc_sub: 条　文
+      stamp: アウト
+      big: 5年以下の拘禁刑
+      cast: []
+  - label: さらに
+    narration: しかも法律では、ペットは物あつかい。他人のポチを死なせると、器物損壊罪にもなるのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: woman
+        expr: shock
+        fx: ❓
+        x: 0.5
+      big: ペットは「物」
+      big_y: 1580
+      big_color: *id002
+  - label: ツッコミ
+    narration: いや、ポチは家族なのだ！…でも法律上は、物なのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: sad
+        fx: 💧
+        x: 0.5
+      big: ポチは家族！
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: オチ
+    narration: ちなみに、借りた臼を燃やしたのも器物損壊。いじわるじいさん、罪が増えていくばかりなのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: worried
+        fx: 🔥
+        x: 0.5
+      big: 罪がどんどん増える
+      big_y: 1580
+      big_color: *id001
+  - label: 判決は？
+    text: アウト？セーフ？
+    choices:
+    - アウト
+    - セーフ
+    narration: いじわるじいさんは、アウトだと思う？Aならアウト、Bならセーフ。
+- title: 舌切り雀、いいおじいさんもアウト？
+  header: ツッコミ法廷
+  subheader: '昔話裁判 #4'
+  youtube_title: '【結論：2人ともアウト!?】舌切り雀を法律で裁いたら #shorts'
+  bgm: assets/bgm/01_bright_pop.mp3
+  category_id: 24
+  early_cta_text: 毎日ひとつ、法律でツッコむのだ。チャンネル登録してね！
+  catchphrase: 判決は、キミに任せたのだ！
+  next_teaser: サルにカニの子どもが仕返し。これは正当防衛？
+  description: '📌 毎日ひとつ、昔話や珍判決に法律でツッコんでいます。チャンネル登録で、次のツッコミが届きます。
+
+
+    スズメの舌を切ったおばあさん。でも法律で見ると、スズメを飼っていた、いいおじいさんも…？
+
+
+    ■ ポイント
+
+    ・人が飼っている鳥を、みだりに傷つけると動物愛護管理法違反
+
+    ・スズメなどの野鳥は鳥獣保護管理法で守られていて、許可なくつかまえたり飼ったりすることは原則できません
+
+    ・ケガをした野鳥を見つけたら、自治体などに相談しましょう
+
+
+    ※昔話や判例を題材にした、法律の笑い話です。実際にどうなるかは、事情によって変わります。
+
+    ※イラストはイメージです。
+
+
+    #ツッコミ法廷 #法律 #雑学 #昔話 #舌切り雀 #鳥獣保護管理法 #野鳥
+
+    '
+  tags:
+  - ツッコミ法廷
+  - 法律
+  - 雑学
+  - 昔話
+  - 舌切り雀
+  - 鳥獣保護管理法
+  - 野鳥
+  - shorts
+  scenes:
+  - label: ツッコミ法廷
+    narration: 結論、舌切り雀は、いじわるばあさんだけじゃなく、いいおじいさんもアウトかもしれないのだ。
+    art:
+      bg: village
+      big: 結論：2人ともアウト!?
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: elder_woman
+        expr: angry
+        fx: ✂️
+        x: 0.3
+        y: 1830
+        scale: 0.9
+      - who: elder_man
+        expr: shock
+        fx: 🐦
+        x: 0.72
+        flip: true
+        y: 1830
+        scale: 0.9
+  - label: むかしむかし
+    narration: おじいさんは、ケガをしたスズメを助けて、家で大切に飼っていました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: happy
+        fx: 🐦
+        x: 0.5
+  - label: 事件
+    narration: ところが、のりをなめたスズメに怒ったおばあさん。スズメの舌を、ハサミで切ってしまいました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_woman
+        expr: angry
+        fx: ✂️
+        x: 0.5
+  - label: ツッコミ
+    narration: こわすぎるのだ！飼っている鳥を傷つけたら、動物愛護管理法違反なのだ！
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_woman
+        expr: shock
+        fx: ❗
+        x: 0.5
+      big: 動物虐待！
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: 法律では
+    narration: 飼っている鳥を、みだりに傷つけると、動物愛護管理法違反。重い罰があるのだ。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 動物愛護管理法
+      doc_sub: 条　文
+      stamp: アウト
+      big: アウト
+      cast: []
+  - label: でも実は
+    narration: でも実は、スズメは野鳥。法律では、許可なくつかまえたり、飼ったりするのは、原則ダメなのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: shock
+        fx: 🐦
+        x: 0.5
+      big: 野鳥は飼えない
+      big_y: 1580
+      big_color: *id002
+  - label: ツッコミ
+    narration: いいおじいさんまで、アウトの可能性なのだ！まさかの共犯なのだ！
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: shock
+        fx: ❗
+        x: 0.3
+      - who: elder_woman
+        expr: shock
+        fx: ❗
+        x: 0.72
+        flip: true
+      big: まさかの共犯！
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: オチ
+    narration: ケガした野鳥を見つけたら、自分で飼わずに、役所に相談。大きいつづらより、こっちが正解なのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: happy
+        fx: 📞
+        x: 0.5
+      big: 役所に相談
+      big_y: 1580
+      big_color: *id002
+  - label: 判決は？
+    text: アウト？セーフ？
+    choices:
+    - アウト
+    - セーフ
+    narration: いいおじいさんは、アウトだと思う？Aならアウト、Bならセーフ。
+- title: さるかに合戦、仕返しは正当防衛？
+  header: ツッコミ法廷
+  subheader: '昔話裁判 #5'
+  youtube_title: '【結論：アウト】さるかに合戦の仕返し、正当防衛にならない #shorts'
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 24
+  early_cta_text: 毎日ひとつ、法律でツッコむのだ。チャンネル登録してね！
+  catchphrase: 判決は、キミに任せたのだ！
+  next_teaser: こぶを取った鬼は、医者じゃないのにアウト？
+  description: '📌 毎日ひとつ、昔話や珍判決に法律でツッコんでいます。チャンネル登録で、次のツッコミが届きます。
+
+
+    母ガニのかたきを討った子ガニたち。法律で見ると、これは正当防衛？
+
+
+    ■ ポイント
+
+    ・青い柿をぶつけて死なせたサルは、殺人罪や傷害致死罪の可能性
+
+    ・正当防衛は、今まさに受けている攻撃から身を守るためのもの。あとからの仕返しは当てはまりません
+
+    ・日本では、かたき討ちは明治6年（1873年）に禁止されました
+
+
+    ※昔話や判例を題材にした、法律の笑い話です。実際にどうなるかは、事情によって変わります。
+
+    ※イラストはイメージです。
+
+
+    #ツッコミ法廷 #法律 #雑学 #昔話 #さるかに合戦 #正当防衛 #かたき討ち
+
+    '
+  tags:
+  - ツッコミ法廷
+  - 法律
+  - 雑学
+  - 昔話
+  - さるかに合戦
+  - 正当防衛
+  - かたき討ち
+  - shorts
+  scenes:
+  - label: ツッコミ法廷
+    narration: 結論、さるかに合戦の仕返しは、正当防衛にならないのだ。
+    art:
+      bg: village
+      big: 結論：アウト
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man
+        expr: angry
+        fx: 🐒
+        x: 0.3
+        y: 1830
+        scale: 0.9
+      - who: child
+        expr: angry
+        fx: 🦀
+        x: 0.72
+        flip: true
+        y: 1830
+        scale: 0.9
+  - label: 事件
+    narration: サルは、母ガニに青くてかたい柿を投げつけ、母ガニは死んでしまいました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man
+        expr: angry
+        fx: 🐒
+        x: 0.5
+  - label: ツッコミ
+    narration: いきなり重いのだ！それは殺人罪か、傷害致死罪なのだ！
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man
+        expr: shock
+        fx: ❗
+        x: 0.5
+      big: サル、重罪！
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: 仕返し
+    narration: 子ガニたちは、栗、ハチ、臼と協力して、サルに仕返しをしました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: child
+        expr: angry
+        fx: 🦀
+        x: 0.3
+      - who: woman
+        expr: angry
+        fx: 🐝
+        x: 0.72
+        flip: true
+  - label: でも法律では
+    narration: 正当防衛は、今まさに攻撃されている時だけ。あとからの仕返しは、ただの犯罪なのだ。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 刑法36条
+      doc_sub: 条　文
+      stamp: アウト
+      big: 正当防衛ではない
+      cast: []
+  - label: かたき討ち
+    narration: しかも、かたき討ちは、明治6年に禁止されているのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: serious
+        fx: 📜
+        x: 0.5
+      big: 明治6年に禁止
+      big_y: 1580
+      big_color: *id002
+  - label: オチ
+    narration: 上から臼が落ちてくるのは、殺人未遂レベル。臼、いちばん重い役なのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man
+        expr: shock
+        fx: 💥
+        x: 0.5
+      big: 臼がいちばん重い
+      big_y: 1580
+      big_color: *id001
+  - label: 判決は？
+    text: アウト？セーフ？
+    choices:
+    - アウト
+    - セーフ
+    narration: 子ガニたちは、アウトだと思う？Aならアウト、Bならセーフ。
+- title: こぶとりじいさん、鬼が手術したらアウト？
+  header: ツッコミ法廷
+  subheader: '昔話裁判 #6'
+  youtube_title: '【結論：アウト!?】こぶを取った鬼、医師法違反かも #shorts'
+  bgm: assets/bgm/01_bright_pop.mp3
+  category_id: 24
+  early_cta_text: 毎日ひとつ、法律でツッコむのだ。チャンネル登録してね！
+  catchphrase: 判決は、キミに任せたのだ！
+  next_teaser: かぐや姫のおじいさん、竹を切ったらアウト？
+  description: '📌 毎日ひとつ、昔話や珍判決に法律でツッコんでいます。チャンネル登録で、次のツッコミが届きます。
+
+
+    おじいさんのこぶを取ってあげた鬼。でも鬼は、医者の免許を持っていません。
+
+
+    ■ ポイント
+
+    ・医師の免許なしに、医業（手術など）をすると医師法違反（3年以下の拘禁刑、または100万円以下の罰金）
+
+    ・人の体を傷つけると傷害罪（刑法204条）
+
+    ・となりのおじいさんに、こぶをくっつけたのは傷害罪の可能性
+
+
+    ※昔話や判例を題材にした、法律の笑い話です。実際にどうなるかは、事情によって変わります。
+
+    ※イラストはイメージです。
+
+
+    #ツッコミ法廷 #法律 #雑学 #昔話 #こぶとりじいさん #医師法 #無免許
+
+    '
+  tags:
+  - ツッコミ法廷
+  - 法律
+  - 雑学
+  - 昔話
+  - こぶとりじいさん
+  - 医師法
+  - 無免許
+  - shorts
+  scenes:
+  - label: ツッコミ法廷
+    narration: 結論、こぶを取ってあげた鬼、医師法違反かもしれないのだ。
+    art:
+      bg: village
+      big: 結論：アウト!?
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: man
+        expr: happy
+        fx: 👹
+        x: 0.3
+        y: 1830
+        scale: 0.9
+      - who: elder_man
+        expr: happy
+        fx: ✨
+        x: 0.72
+        flip: true
+        y: 1830
+        scale: 0.9
+  - label: むかしむかし
+    narration: ほっぺたに大きなこぶのある、おじいさん。鬼たちの前で、上手におどりました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: happy
+        fx: 💃
+        x: 0.5
+  - label: こぶが取れた
+    narration: 気に入った鬼は、おじいさんのこぶを、すぽんと取ってくれました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man
+        expr: happy
+        fx: 👹
+        x: 0.3
+      - who: elder_man
+        expr: shock
+        fx: ✨
+        x: 0.72
+        flip: true
+  - label: ツッコミ
+    narration: ちょっと待つのだ！免許なしの手術は、医師法違反なのだ！
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man
+        expr: shock
+        fx: ❗
+        x: 0.5
+      big: 無免許手術！
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: 法律では
+    narration: 医者の免許なしに手術をすると、3年以下の拘禁刑、または100万円以下の罰金なのだ。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 医師法
+      doc_sub: 条　文
+      stamp: アウト
+      big: 無免許医業
+      cast: []
+  - label: さらに
+    narration: 次に来た、となりのおじいさんには、こぶをもう1つ、くっつけてしまいました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: sad
+        fx: 😭
+        x: 0.5
+      big: こぶが2つに
+      big_y: 1580
+      big_color: *id001
+  - label: ツッコミ
+    narration: それはもう傷害罪なのだ！
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man
+        expr: shock
+        fx: ❗
+        x: 0.5
+      big: 傷害罪！
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: オチ
+    narration: でも、痛みもなく一瞬でこぶを取る腕前。鬼、本気で医学部に行くべきなのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man
+        expr: happy
+        fx: 🎓
+        x: 0.5
+      big: 医学部に行くべき
+      big_y: 1580
+      big_color: *id002
+  - label: 判決は？
+    text: アウト？セーフ？
+    choices:
+    - アウト
+    - セーフ
+    narration: 鬼は、アウトだと思う？Aならアウト、Bならセーフ。
+- title: かぐや姫のおじいさん、竹を切ったらアウト？
+  header: ツッコミ法廷
+  subheader: '昔話裁判 #7'
+  youtube_title: '【結論：アウト!?】竹取の翁、森林窃盗かも #shorts'
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 24
+  early_cta_text: 毎日ひとつ、法律でツッコむのだ。チャンネル登録してね！
+  catchphrase: 判決は、キミに任せたのだ！
+  next_teaser: 浦島太郎、カメをいじめた子どもはセーフ？
+  description: '📌 毎日ひとつ、昔話や珍判決に法律でツッコんでいます。チャンネル登録で、次のツッコミが届きます。
+
+
+    竹を切って暮らしていた、竹取のおじいさん。その竹、誰の竹林？
+
+
+    ■ ポイント
+
+    ・他人の森林の木や竹を勝手に切って持ち帰ると、森林窃盗（森林法197条、3年以下の拘禁刑、または30万円以下の罰金）になることがあります
+
+    ・竹から出てきた金は、竹林の持ち主のものになる可能性もあります
+
+
+    ※昔話や判例を題材にした、法律の笑い話です。実際にどうなるかは、事情によって変わります。
+
+    ※イラストはイメージです。
+
+
+    #ツッコミ法廷 #法律 #雑学 #昔話 #かぐや姫 #竹取物語 #森林法
+
+    '
+  tags:
+  - ツッコミ法廷
+  - 法律
+  - 雑学
+  - 昔話
+  - かぐや姫
+  - 竹取物語
+  - 森林法
+  - shorts
+  scenes:
+  - label: ツッコミ法廷
+    narration: 結論、かぐや姫のおじいさん、森林窃盗かもしれないのだ。
+    art:
+      bg: village
+      big: 結論：アウト!?
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: elder_man
+        expr: happy
+        fx: 🎋
+        x: 0.3
+        y: 1830
+        scale: 0.9
+      - who: judge
+        expr: serious
+        fx: ⚖️
+        x: 0.72
+        flip: true
+        y: 1830
+        scale: 0.9
+  - label: むかしむかし
+    narration: 竹取のおじいさんは、山で竹を切って、かごなどを作って暮らしていました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: neutral
+        fx: 🎋
+        x: 0.5
+  - label: 光る竹
+    narration: ある日、光る竹を切ると、中から小さな女の子が出てきました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: shock
+        fx: ✨
+        x: 0.5
+  - label: ツッコミ
+    narration: 待つのだ！その竹林、おじいさんの土地なのだ？
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: shock
+        fx: ❓
+        x: 0.5
+      big: 誰の竹林？
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: 法律では
+    narration: 他人の山の竹を、勝手に切って持ち帰ると、森林窃盗。3年以下の拘禁刑か、30万円以下の罰金なのだ。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 森林法
+      doc_sub: 条　文
+      stamp: アウト
+      big: 森林窃盗
+      cast: []
+  - label: さらに
+    narration: そのあと竹から出てきた金も、竹林の持ち主のものになる可能性があるのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: worried
+        fx: 💰
+        x: 0.5
+      big: 金も返す!?
+      big_y: 1580
+      big_color: *id002
+  - label: オチ
+    narration: 大金持ちになったおじいさん。でも最後は、かぐや姫が月に帰ってしまう。月は、日本の法律が届かないのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: woman
+        expr: happy
+        fx: 🌕
+        x: 0.3
+      - who: elder_man
+        expr: sad
+        fx: 💧
+        x: 0.72
+        flip: true
+      big: 月は治外法権
+      big_y: 1580
+      big_color: *id001
+  - label: 判決は？
+    text: アウト？セーフ？
+    choices:
+    - アウト
+    - セーフ
+    narration: おじいさんは、アウトだと思う？Aならアウト、Bならセーフ。
+- title: 浦島太郎、カメをいじめた子どもはセーフ？
+  header: ツッコミ法廷
+  subheader: '昔話裁判 #8'
+  youtube_title: '【結論：セーフ!?】浦島太郎のカメいじめ、法律の意外な答え #shorts'
+  bgm: assets/bgm/01_bright_pop.mp3
+  category_id: 24
+  early_cta_text: 毎日ひとつ、法律でツッコむのだ。チャンネル登録してね！
+  catchphrase: 判決は、キミに任せたのだ！
+  next_teaser: うさぎの仕返し、どこまでがアウト？
+  description: '📌 毎日ひとつ、昔話や珍判決に法律でツッコんでいます。チャンネル登録で、次のツッコミが届きます。
+
+
+    浜辺でカメをいじめていた子どもたち。法律で見ると、まさかの…？
+
+
+    ■ ポイント
+
+    ・動物愛護管理法の「愛護動物」は、犬・猫などのほか、人が飼っている哺乳類・鳥類・爬虫類です
+
+    ・野生のカメは、この法律の罰の対象にならない可能性があります（地域の規則でウミガメをつかまえることが禁止されている場合はあります）
+
+    ・人を老けさせる玉手箱は、傷害罪の可能性
+
+
+    ※昔話や判例を題材にした、法律の笑い話です。実際にどうなるかは、事情によって変わります。
+
+    ※イラストはイメージです。
+
+
+    #ツッコミ法廷 #法律 #雑学 #昔話 #浦島太郎 #動物愛護 #玉手箱
+
+    '
+  tags:
+  - ツッコミ法廷
+  - 法律
+  - 雑学
+  - 昔話
+  - 浦島太郎
+  - 動物愛護
+  - 玉手箱
+  - shorts
+  scenes:
+  - label: ツッコミ法廷
+    narration: 結論、浦島太郎でカメをいじめた子どもたち、法律ではまさかのセーフかもしれないのだ。
+    art:
+      bg: village
+      big: 結論：セーフ!?
+      big_color: *id002
+      big_y: 1010
+      cast:
+      - who: child
+        expr: angry
+        fx: 🐢
+        x: 0.3
+        y: 1830
+        scale: 0.9
+      - who: man2
+        expr: shock
+        fx: ❗
+        x: 0.72
+        flip: true
+        y: 1830
+        scale: 0.9
+  - label: むかしむかし
+    narration: 浜辺で、子どもたちがカメをいじめていました。そこへ浦島太郎が通りかかります。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: child
+        expr: angry
+        fx: 🐢
+        x: 0.3
+      - who: man2
+        expr: worried
+        fx: ❗
+        x: 0.72
+        flip: true
+  - label: 法律では
+    narration: 動物を守る法律の対象は、犬や猫、そして人が飼っている動物。野生のカメは、入らない可能性があるのだ。
+    art:
+      bg: courtroom
+      speaker: 0
+      cast:
+      - who: judge
+        expr: serious
+        fx: ⚖️
+        x: 0.5
+  - label: ツッコミ
+    narration: いや、そこはアウトにしてほしいのだ！
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man2
+        expr: shock
+        fx: ❗
+        x: 0.5
+      big: まさかのセーフ!?
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: ただし
+    narration: ただし、地域によっては、ウミガメをつかまえるのは、規則で禁止されているのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man2
+        expr: serious
+        fx: 🐢
+        x: 0.5
+      big: 地域の規則に注意
+      big_y: 1580
+      big_color: *id002
+  - label: 竜宮城
+    narration: 助けたお礼に竜宮城へ。帰りにもらった玉手箱を開けると、太郎はおじいさんに。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: elder_man
+        expr: shock
+        fx: 💨
+        x: 0.5
+  - label: こっちは
+    narration: 人を一瞬で老けさせる。体に害をあたえるなら、傷害罪の可能性なのだ。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 刑法204条
+      doc_sub: 条　文
+      stamp: アウト
+      big: 傷害罪!?
+      cast: []
+  - label: オチ
+    narration: いちばん罪が重いのは、まさかの乙姫さま。お礼の品は、よく確認してから開けるのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: woman
+        expr: happy
+        fx: 🎁
+        x: 0.5
+      big: 乙姫がいちばん重い
+      big_y: 1580
+      big_color: *id001
+  - label: 判決は？
+    text: アウト？セーフ？
+    choices:
+    - アウト
+    - セーフ
+    narration: 子どもたちは、アウトだと思う？Aならアウト、Bならセーフ。
+- title: かちかち山、うさぎの仕返しはアウト？
+  header: ツッコミ法廷
+  subheader: '昔話裁判 #9'
+  youtube_title: '【結論：アウト】かちかち山のうさぎ、やりすぎで重罪 #shorts'
+  bgm: assets/bgm/03_light_step.mp3
+  category_id: 24
+  early_cta_text: 毎日ひとつ、法律でツッコむのだ。チャンネル登録してね！
+  catchphrase: 判決は、キミに任せたのだ！
+  next_teaser: たぬきとむじなは別の動物？本当にあった珍判決
+  description: '📌 毎日ひとつ、昔話や珍判決に法律でツッコんでいます。チャンネル登録で、次のツッコミが届きます。
+
+
+    おばあさんのかたきを討つため、たぬきをこらしめたうさぎ。法律で見ると？
+
+
+    ■ ポイント
+
+    ・背負った柴に火をつけてやけどさせると、傷害罪（15年以下の拘禁刑、または50万円以下の罰金）
+
+    ・やけどにからしをぬるのも、傷害罪の可能性
+
+    ・泥の船で沈めるのは、殺人罪
+
+    ・どんな理由があっても、自分で仕返しをすること（私刑）は許されません
+
+
+    ※昔話や判例を題材にした、法律の笑い話です。実際にどうなるかは、事情によって変わります。
+
+    ※イラストはイメージです。
+
+
+    #ツッコミ法廷 #法律 #雑学 #昔話 #かちかち山 #傷害罪 #私刑
+
+    '
+  tags:
+  - ツッコミ法廷
+  - 法律
+  - 雑学
+  - 昔話
+  - かちかち山
+  - 傷害罪
+  - 私刑
+  - shorts
+  scenes:
+  - label: ツッコミ法廷
+    narration: 結論、かちかち山のうさぎは、やりすぎで重罪なのだ。
+    art:
+      bg: village
+      big: 結論：アウト
+      big_color: *id001
+      big_y: 1010
+      cast:
+      - who: woman
+        expr: angry
+        fx: 🐰
+        x: 0.3
+        y: 1830
+        scale: 0.9
+      - who: man
+        expr: shock
+        fx: 🦝
+        x: 0.72
+        flip: true
+        y: 1830
+        scale: 0.9
+  - label: かたき討ち
+    narration: おばあさんのかたきを討つため、うさぎは、たぬきに近づきました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: woman
+        expr: angry
+        fx: 🐰
+        x: 0.5
+  - label: その1
+    narration: たぬきの背負った柴に、かちかちと火をつけて、大やけど。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man
+        expr: shock
+        fx: 🔥
+        x: 0.5
+  - label: ツッコミ
+    narration: いきなり放火なのだ！それは傷害罪なのだ！
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: woman
+        expr: shock
+        fx: ❗
+        x: 0.5
+      big: それ傷害！
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: その2
+    narration: さらに、やけどに、からしをぬりました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man
+        expr: sad
+        fx: 🌶️
+        x: 0.5
+      big: からし追加
+      big_y: 1580
+      big_color: *id001
+  - label: ツッコミ
+    narration: 容赦なさすぎるのだ！
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man
+        expr: shock
+        fx: 😱
+        x: 0.5
+      big: 容赦ゼロ！
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: そして
+    narration: 最後は泥の船に乗せて、沈めました。これは殺人罪。死刑、または無期、または5年以上の拘禁刑なのだ。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 刑法199条
+      doc_sub: 条　文
+      stamp: アウト
+      big: 殺人罪
+      cast: []
+  - label: オチ
+    narration: 理由があっても、仕返しは自分でしちゃダメ。警察に言うのだ。うさぎ、行動力の使い方をまちがえたのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: woman
+        expr: worried
+        fx: 🐰
+        x: 0.5
+      big: まず警察
+      big_y: 1580
+      big_color: *id002
+  - label: 判決は？
+    text: アウト？セーフ？
+    choices:
+    - アウト
+    - セーフ
+    narration: うさぎは、アウトだと思う？Aならアウト、Bならセーフ。
+- title: たぬきとむじなは別の動物？本当にあった珍判決
+  header: ツッコミ法廷
+  subheader: '珍判決 #10'
+  youtube_title: '【結論：無罪】たぬき・むじな事件、本当にあった珍判決 #shorts'
+  bgm: assets/bgm/01_bright_pop.mp3
+  category_id: 24
+  early_cta_text: 毎日ひとつ、法律でツッコむのだ。チャンネル登録してね！
+  catchphrase: 判決は、キミに任せたのだ！
+  next_teaser: まだまだある、法律のツッコミどころ
+  description: '📌 毎日ひとつ、昔話や珍判決に法律でツッコんでいます。チャンネル登録で、次のツッコミが届きます。
+
+
+    禁止された時期に、たぬきをつかまえた男性。でも本人は、むじなだと思っていた。1925年、大審院（今の最高裁）の判決は？
+
+
+    ■ ポイント
+
+    ・たぬきは、当時の狩猟法で、その時期につかまえることが禁止されていました
+
+    ・男性は「たぬき」と「むじな」は別の動物だと思っていました
+
+    ・大審院は、当時は別の動物だと考える人が多かったことなどから、罪にはならないとして無罪にしました（たぬき・むじな事件、1925年）
+
+    ・一方、「むささび」を「もま」という別の動物だと思ってつかまえた事件（むささび・もま事件）は、有罪でした
+
+
+    ※昔話や判例を題材にした、法律の笑い話です。実際にどうなるかは、事情によって変わります。
+
+    ※イラストはイメージです。
+
+
+    #ツッコミ法廷 #法律 #雑学 #昔話 #珍判決 #たぬき #大審院 #判例
+
+    '
+  tags:
+  - ツッコミ法廷
+  - 法律
+  - 雑学
+  - 昔話
+  - 珍判決
+  - たぬき
+  - 大審院
+  - 判例
+  - shorts
+  scenes:
+  - label: ツッコミ法廷
+    narration: 結論、たぬきをつかまえたのに、無罪。本当にあった珍判決なのだ。
+    art:
+      bg: village
+      big: 結論：無罪
+      big_color: *id002
+      big_y: 1010
+      cast:
+      - who: man2
+        expr: happy
+        fx: 🦝
+        x: 0.3
+        y: 1830
+        scale: 0.9
+      - who: judge
+        expr: serious
+        fx: ⚖️
+        x: 0.72
+        flip: true
+        y: 1830
+        scale: 0.9
+  - label: 1924年
+    narration: ある男性が、禁止された時期に、たぬきをつかまえてしまいました。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man2
+        expr: neutral
+        fx: 🦝
+        x: 0.5
+  - label: 言い分
+    narration: ところが男性の言い分は、これは、たぬきじゃない、むじなだ、というもの。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man2
+        expr: serious
+        fx: ❗
+        x: 0.5
+      big: たぬきじゃない、むじなだ
+      big_y: 1580
+      big_color: *id001
+  - label: ツッコミ
+    narration: いや、同じ動物なのだ！
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: judge
+        expr: shock
+        fx: ❗
+        x: 0.5
+      big: 同じ動物なのだ！
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: 1925年 大審院
+    narration: でも大審院は、当時は別の動物だと思う人が多かった、として、まさかの無罪にしたのだ。
+    art:
+      bg: courtroom
+      shot: document
+      doc_title: 判　決
+      doc_sub: 条　文
+      stamp: 無罪
+      big: 無罪
+      cast: []
+  - label: でも
+    narration: ところが、むささびを、もまという別の動物だと思ってつかまえた事件は、有罪でした。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man
+        expr: sad
+        fx: 🐿️
+        x: 0.5
+      big: むささびは有罪
+      big_y: 1580
+      big_color: *id001
+  - label: ツッコミ
+    narration: 差がわからないのだ！
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: man2
+        expr: shock
+        fx: ❓
+        x: 0.3
+      - who: man
+        expr: shock
+        fx: ❓
+        x: 0.72
+        flip: true
+      big: 基準どこ!?
+      big_y: 1580
+      big_color: *id001
+      shake: true
+  - label: オチ
+    narration: この裁判、今でも法律の授業に出てくる有名な判例。たぬき、法学部の人気者なのだ。
+    art:
+      bg: village
+      speaker: 0
+      cast:
+      - who: child
+        expr: happy
+        fx: 🎓
+        x: 0.5
+      big: 法学部の人気者
+      big_y: 1580
+      big_color: *id002
+  - label: 判決は？
+    text: アウト？セーフ？
+    choices:
+    - アウト
+    - セーフ
+    narration: この男性は、アウトだと思う？Aならアウト、Bならセーフ。
