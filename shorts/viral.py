@@ -644,16 +644,52 @@ def _clip_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir
     return seg
 
 
+EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+
+
+def _boing(path: Path) -> None:
+    """ツッコミの瞬間に鳴らす「ボヨン」（自分で合成するので著作権の心配なし）。"""
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                    "aevalsrc='0.55*sin(2*PI*(170+520*exp(-9*t))*t)*exp(-5*t)':s=44100:d=0.42",
+                    "-ac", "2", str(path)], check=True)
+
+
+def _emoji_img(ch: str, size: int) -> Image.Image | None:
+    """カラー絵文字を size ピクセル角で（少し傾けて）。フォントがなければ None。"""
+    try:
+        f = ImageFont.truetype(EMOJI_FONT, 109)
+    except OSError:
+        return None
+    im = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((80, 80), ch, font=f, embedded_color=True, anchor="mm")
+    bb = im.getbbox()
+    if not bb:
+        return None
+    im = im.crop(bb).resize((size, size), Image.LANCZOS).rotate(-12, expand=True, resample=Image.BICUBIC)
+    return im
+
+
+def _quip_frame(img: Image.Image, react: str) -> None:
+    """ツッコミの字幕の上に、リアクション絵文字をポンと置く（動画の右上）。"""
+    if not react:
+        return
+    em = _emoji_img(react, 210)
+    if em is not None:
+        img.alpha_composite(em, (W - em.width - 40, FULL_Y + 70))
+
+
 def _full_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead) -> Path:
-    """viral_full: 大きな動画＋ぼかし背景＋1〜3語ずつの字幕（読んでいる単語に色）。"""
+    """viral_full: 大きな動画＋ぼかし背景＋1〜3語ずつの字幕（読んでいる単語に色）。
+    ツッコミの瞬間は「グッと寄る＋画面が揺れる＋ボヨン音＋リアクション絵文字」で笑いどころを強調する。"""
     video = _clip_video(s, seg_dur, workdir, i, CLIP_SHOT_LOOP if plan.loop else FULL_SHOT, FULL_H)
     if video is None:
         return _band_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir, lead)
     lp = workdir / f"cliplayer_{i:02d}.png"
     _clip_layer(plan, s, th, font_path).save(lp)
     frames = []
+    q_at = None  # ツッコミが始まる時刻（シーンの頭から）
     if plan.lang != "en":
-        # 日本語: 短いまとまり（12文字まで）ずつ大きく。ツッコミは黄色
+        # 日本語: 短いまとまり（12文字まで）ずつ大きく。ツッコミは黄色で大きめ
         full = s.narration + s.quip
         caps = _chunks(full, words, dur, max_chars=11)
         plain = lambda x: re.sub(r"[\s、。！？!?…「」『』（）()・〜ー]", "", x)
@@ -662,15 +698,18 @@ def _full_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir
             quip = bool(s.quip) and pos >= quip_from
             pos += len(plain(ctext))
             img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            start = 0.0 if k == 0 else lead + t0
             if quip:
+                if q_at is None:
+                    q_at = start
                 _draw_rich(img, [(ctext.replace("「", "").replace("」", ""), False)], font_path, FULL_CAP_Y,
-                           W - 80, 118, th["hi"], 0.14, min_size=76, max_lines=2, fill=th["hi"])
+                           W - 70, 132, th["hi"], 0.15, min_size=80, max_lines=2, fill=th["hi"])
+                _quip_frame(img, s.react)
             else:
                 _draw_rich(img, _runs(ctext, "「", "」"), font_path, FULL_CAP_Y, W - 80, 118, th["hi"], 0.14,
                            min_size=76, max_lines=2)
             p = workdir / f"scene_{i:02d}_{k:03d}.png"
             img.save(p)
-            start = 0.0 if k == 0 else lead + t0
             end = lead + caps[k + 1][0] if k + 1 < len(caps) else seg_dur
             frames.append((p, max(0.1, end - start)))
     else:
@@ -685,28 +724,50 @@ def _full_segment(plan, s, i, audio, seg_dur, dur, words, th, font_path, workdir
             quip = bool(s.quip) and k0 >= n_narr
             for j in range(k0, k1):
                 img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                _draw_words(img, chunk, j - k0, font_path, FULL_CAP_Y, 112,
+                start = 0.0 if j == 0 else lead + max(0.0, times[j] - 0.05)
+                if quip and q_at is None:
+                    q_at = start
+                _draw_words(img, chunk, j - k0, font_path, FULL_CAP_Y, 126 if quip else 112,
                             th["hi"] if quip else (255, 255, 255), th["act_quip"] if quip else th["act"])
+                if quip:
+                    _quip_frame(img, s.react)
                 p = workdir / f"scene_{i:02d}_{j:03d}.png"
                 img.save(p)
-                start = 0.0 if j == 0 else lead + max(0.0, times[j] - 0.05)
                 nxt = lead + max(0.0, times[j + 1] - 0.05) if j + 1 < len(toks) else seg_dur
                 frames.append((p, max(0.04, nxt - start)))
     lst = workdir / f"frames_{i:02d}.txt"
     lst.write_text("".join(f"file '{p.resolve()}'\nduration {d:.3f}\n" for p, d in frames)
                    + f"file '{frames[-1][0].resolve()}'\n", encoding="utf-8")
     seg = workdir / f"seg_{i:02d}.mp4"
+    # ツッコミの瞬間: 0.12秒でグッと寄って（1.18倍）、0.3秒だけ画面を揺らす
+    if q_at is not None and plan.funny:
+        q = f"{q_at:.3f}"
+        z = f"(1+0.18*min(1,max(0,(t-{q})/0.12)))"
+        zoom = (f"scale=w='trunc({W}*{z}/2)*2':h=-2:eval=frame,"
+                f"crop={W}:{FULL_H}:x='(iw-{W})/2+14*sin(t*95)*between(t,{q},{q}+0.3)':"
+                f"y='(ih-{FULL_H})/2+10*cos(t*80)*between(t,{q},{q}+0.3)'")
+        boing = workdir / "boing.wav"
+        if not boing.exists():
+            _boing(boing)
+        sfx_in = ["-i", str(boing)]
+        afilt = f";[4:a]adelay={int(q_at * 1000)}|{int(q_at * 1000)},volume=0.9[bo];[1:a][bo]amix=inputs=2:normalize=0:duration=first[aout]"
+        amap = "[aout]"
+    else:
+        zoom, sfx_in, afilt, amap = "null", [], "", "1:a"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-i", str(audio), "-i", str(video), "-loop", "1", "-framerate", str(FPS), "-i", str(lp),
+                    *sfx_in,
                     "-filter_complex",
-                    f"[2:v]setpts=PTS-STARTPTS,split[c1][c2];"
+                    f"[2:v]setpts=PTS-STARTPTS,split[c1][c2r];[c2r]{zoom}[c2];"
                     f"[c1]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},"
                     f"boxblur=12:2,eq=brightness=-0.22:saturation=1.1,scale={W}:{H}[bk];"
                     f"[bk][c2]overlay=0:{FULL_Y}:eof_action=repeat[a];[3:v]format=rgba[ly];[a][ly]overlay=0:0[b];"
-                    f"[0:v]fps={FPS},format=rgba[cap];[b][cap]overlay=0:0:eof_action=repeat,format=yuv420p[v]",
-                    "-map", "[v]", "-map", "1:a", "-t", f"{seg_dur:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+                    f"[0:v]fps={FPS},format=rgba[cap];[b][cap]overlay=0:0:eof_action=repeat,format=yuv420p[v]"
+                    + afilt,
+                    "-map", "[v]", "-map", amap, "-t", f"{seg_dur:.3f}", "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(seg)], check=True)
-    print(f"[time]   {seg_dur:5.1f}秒  [{s.label}] 字幕{len(caps)}組  映像{len(s.clips)}本")
+    print(f"[time]   {seg_dur:5.1f}秒  [{s.label}] 字幕{len(caps)}組  映像{len(s.clips)}本"
+          + (f"  ツッコミ{q_at:.1f}秒" if q_at is not None else ""))
     return seg
 
 

@@ -1499,3 +1499,102 @@
   outro_clips: *horse_out
   youtube_title: ウマが一生吐けない本当の理由 #shorts #馬 #雑学
   tags: [馬, ウマ, 動物, 雑学, 豆知識, shorts]
+
+# ウシ（英語・viral_full・面白く: funny でツッコミの瞬間に寄り＋揺れ＋ボヨン音＋リアクション絵文字）
+- title: Cows Have Best Friends (English)
+  lang: en
+  funny: true
+  series: DAILY ANIMAL SECRETS
+  header: Animal facts
+  headline: "Cows have\n{best friends}"
+  label: COW
+  emoji: 🐮
+  style: viral_full
+  voice: {name: en-US-EmmaNeural, rate: "+15%", pitch: "+12Hz"}
+  bgm: assets/bgm_special/fluffing_a_duck.mp3
+  bgm_volume: 0.26
+  bgm_credit: "\"Fluffing a Duck\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits: &cow_credits
+    - "Mixkit (Mixkit Stock Video Free License)"
+  hook: Cows have best friends. Like, actual besties.
+  hook_quip: Subscribe for a new animal secret every day. The proof is at the end!
+  hook_react: 👀
+  hook_clips: &cow_hook [assets/clips/cow/stare_cow.mp4@0-6, assets/clips/cow/pals.mp4@0-17, assets/clips/cow/chew_face.mp4@0-6.3]
+  points:
+    - text: Chewing twice
+      label: "#1"
+      narration: First, cows chew their food twice. They swallow it, burp it back up, and chew it again, for up to eight hours a day.
+      quip: Breakfast, the sequel!
+      react: 🤢
+      clips: &cow_p1 [assets/clips/cow/chew_face.mp4@0-6.3, assets/clips/cow/barn_eat.mp4@0-28, assets/clips/cow/bull_graze.mp4@0-12]
+    - text: Almost 360 vision
+      label: "#2"
+      narration: Second, cows can see almost all the way around, without even turning their heads.
+      quip: You cannot sneak up on a cow.
+      react: 😳
+      clips: &cow_p2 [assets/clips/cow/stare_cow.mp4@0-13, assets/clips/cow/tree_cow.mp4@0-21, assets/clips/cow/field_graze.mp4@0-35]
+    - text: Cow besties
+      label: "#3"
+      narration: And the best friend thing? Scientists found that cows get less stressed when they're with their favorite buddy.
+      quip: Cow BFFs are real!
+      react: 🥹
+      clips: &cow_p3 [assets/clips/cow/two_graze.mp4@0-16, assets/clips/cow/pals.mp4@0-17, assets/clips/cow/trio.mp4@0-11]
+  outro: So yes, cows have besties.
+  outro_quip: Who's yours? Tell me in the comments!
+  outro_react: 😂
+  outro_label: SEE YOU
+  outro_clips: &cow_out [assets/clips/cow/trio.mp4@0-11, assets/clips/cow/herd.mp4@0-12]
+  youtube_title: Cows Have Best Friends?! #shorts #cows #facts
+  description: |
+    Cows have best friends, and science backs it up. Plus two more cow secrets.
+
+    Footage: Mixkit (Mixkit Stock Video Free License)
+    Music: "Fluffing a Duck" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
+
+    #cows #animals #facts #funny #shorts
+  tags: [cow, cows, animals, facts, funny animals, shorts]
+
+# ウシ（日本語・viral_full・面白く）
+- title: ウシに親友がいる本当の理由
+  funny: true
+  series: 毎日ひとつ 動物のヤバい秘密
+  header: 動物の雑学
+  headline: "ウシには\n{親友}がおる"
+  label: ウシ
+  emoji: 🐮
+  style: viral_full
+  voice: {name: ja-JP-KeitaNeural, rate: "+24%", pitch: "+0Hz"}
+  bgm: assets/bgm_special/fluffing_a_duck.mp3
+  bgm_volume: 0.26
+  bgm_credit: "\"Fluffing a Duck\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  credits: *cow_credits
+  hook: ウシには、親友がおる。ガチの親友や。
+  hook_quip: その証拠は、最後。毎日出すから「チャンネル登録」しといてな。
+  hook_react: 👀
+  hook_clips: *cow_hook
+  points:
+    - text: ごはんを2回かむ
+      label: "#1"
+      narration: まず、ウシは、ごはんを2回かむ。一回飲みこんで、口に戻して、また、かむ。一日8時間もや。
+      quip: おかわりが、自分の胃から来るんかい。
+      react: 🤢
+      clips: *cow_p1
+    - text: ほぼぐるっと見える
+      label: "#2"
+      narration: 次に、ウシは、首を動かさんでも、まわりが、ほぼぐるっと見えとる。
+      quip: ウシにドッキリは、無理やな。
+      react: 😳
+      clips: *cow_p2
+    - text: 親友がいると落ち着く
+      label: "#3"
+      narration: そして、親友の話。ウシは、仲良しと一緒におると、ストレスが下がることが、研究でわかっとる。
+      quip: ウシの友情、尊すぎるやろ。
+      react: 🥹
+      clips: *cow_p3
+  outro: あんたの親友は、誰や。
+  outro_quip: コメントで教えてな。
+  outro_react: 😂
+  outro_label: またね
+  outro_clips: *cow_out
+  youtube_title: ウシに親友がいる本当の理由 #shorts #牛 #雑学
+  tags: [牛, ウシ, 動物, 雑学, 豆知識, おもしろ動物, shorts]

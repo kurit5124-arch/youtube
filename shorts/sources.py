@@ -286,7 +286,7 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
     scenes = [Scene(kind="hook", label=t.get("label", "雑学"), text=t.get("hook_text", title), emoji=main_em,
                     narration=_sentence(hook, t.get("lang", "ja")), anim=t.get("hook_anim", "intro"),
                     top=t.get("hook_top", ""), photo=t.get("hook_photo", ""), credit=t.get("hook_credit", ""),
-                    clips=list(t.get("hook_clips") or []), quip=t.get("hook_quip", ""),
+                    clips=list(t.get("hook_clips") or []), quip=t.get("hook_quip", ""), react=t.get("hook_react", ""),
                     sfx=list(t.get("hook_sfx") or []))]
     point_ems = []
     for n, p in enumerate(t["points"], 1):
@@ -300,7 +300,7 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
         lab = p.get("label") if isinstance(p, dict) and p.get("label") else f"{t.get('point_label', 'その')}{n}"
         scenes.append(Scene(kind="item", label=lab, text=text, emoji=em, narration=_sentence(narr, t.get("lang", "ja")),
                             anim=(p.get("anim") if isinstance(p, dict) else None) or "talk",
-                            **({k: p.get(k, "") for k in ("top", "photo", "credit", "quip")} if isinstance(p, dict) else {}),
+                            **({k: p.get(k, "") for k in ("top", "photo", "credit", "quip", "react")} if isinstance(p, dict) else {}),
                             clips=list(p.get("clips") or []) if isinstance(p, dict) else [],
                             sfx=list(p.get("sfx") or []) if isinstance(p, dict) else []))
     if not t.get("loop"):  # loop: true のときは「チャンネル登録してね」で終わらない（そこで離脱されるため）
@@ -309,6 +309,7 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
                             anim=t.get("outro_anim", "outro"),
                             top=t.get("outro_top", ""), photo=t.get("outro_photo", ""), credit=t.get("outro_credit", ""),
                             clips=list(t.get("outro_clips") or []), sfx=list(t.get("outro_sfx") or []),
+                            quip=t.get("outro_quip", ""), react=t.get("outro_react", ""),
                             narration=t.get("outro", cfg.get("outro_narration", "明日もお楽しみに！チャンネル登録よろしくお願いします。"))))
 
     tags = t.get("tags", ["雑学", "shorts"])
@@ -328,7 +329,7 @@ def plan_topic(date: dt.date, cfg: dict, topics_path: Path, index: int | None = 
                      voice=dict(t.get("voice") or {}), style=t.get("style", ""), bgm=t.get("bgm", ""),
                      bgm_volume=t.get("bgm_volume"), headline=t.get("headline", ""),
                      model3d=t.get("model3d", ""), model3d_full=bool(t.get("model3d_full", False)),
-                     loop=bool(t.get("loop", False)), series=t.get("series", ""), lang=t.get("lang", "ja"))
+                     loop=bool(t.get("loop", False)), series=t.get("series", ""), funny=bool(t.get("funny", False)), lang=t.get("lang", "ja"))
 
 
 def make_plan(source: str, date: dt.date, cfg: dict, root: Path, topic_index: int | None = None,

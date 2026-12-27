@@ -23,7 +23,9 @@ async def _edge(text: str, out: Path, voice: str, rate: str, pitch: str) -> None
         import ssl
 
         import edge_tts.communicate as comm
-        comm._SSL_CTX = ssl.create_default_context(cafile=ca)
+        ctx = ssl.create_default_context(cafile=ca)
+        comm._SSL_CTX = ctx      # 古い edge-tts
+        comm.SSL_CTX = ctx       # edge-tts 7 以降
     await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(out))
 
 
@@ -72,7 +74,9 @@ async def _edge_words(text: str, out: Path, voice: str, rate: str, pitch: str) -
         import ssl
 
         import edge_tts.communicate as comm
-        comm._SSL_CTX = ssl.create_default_context(cafile=ca)
+        ctx = ssl.create_default_context(cafile=ca)
+        comm._SSL_CTX = ctx      # 古い edge-tts
+        comm.SSL_CTX = ctx       # edge-tts 7 以降
     words = []
     com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
     with open(out, "wb") as f:

@@ -25,6 +25,7 @@ class Scene:
     credit: str = ""             # 写真の作者・ライセンス（画面の下に小さく出す）
     clips: list[str] = field(default_factory=list)  # style: viral_clip で流す動画（"ファイル@開始-終了" 秒）
     quip: str = ""               # style: viral_clip でナレーションのあとに言うツッコミ（字幕は黄色）
+    react: str = ""              # style: viral_full でツッコミの瞬間にポンと出すリアクション絵文字（😂 など）
     sfx: list[str] = field(default_factory=list)  # style: viral_story で出す擬音（"ゴシゴシ@0.1" = シーンの10%の時点）
 
 
@@ -50,5 +51,6 @@ class VideoPlan:
     model3d: str = ""            # 3Dモデルのアニメーションを入れる（model3d/<名前>.html。例: cat）
     model3d_full: bool = False   # True なら背景ごと3Dで画面いっぱいに描く（例: fox）
     lang: str = "ja"             # "en" なら英語版（英語の声・単語ごとの字幕・スペースでだけ改行）
+    funny: bool = False          # style: viral_full でツッコミの瞬間に「寄り＋揺れ＋ボヨン音」を入れる
     series: str = ""             # style: viral_full で一番上に毎回同じ名前で出すシリーズ名（覚えてもらう・登録の理由になる）
     loop: bool = False           # 視聴維持率モード: 締めのあいさつなし・最後の一言が最初につながる・テンポ速め

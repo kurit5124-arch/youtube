@@ -1,0 +1,12 @@
+tree_cow … Mixkit 15344「Cow grazing near a barn」
+stare_cow … Mixkit 25114「Portrait of a cow on a grass field」
+pals … Mixkit 31433「Herd of cows in the countryside」
+bull_graze … Mixkit 34651「Small bull grazing in the meadow」
+two_graze … Mixkit 44923「Cows grazing slowly on a grassy paddock」
+field_graze … Mixkit 44958「Cows grazing in a paddock on a windy day」
+trio … Mixkit 45318「Three cows grazing in a paddock」
+barn_eat … Mixkit 47117「Dairy cows eating at a farm」
+chew_face … Mixkit 4721「Cow in a stable chewing its food」
+herd … Mixkit 9912「A herd of cows grazing in the grassland」
+（すべて Mixkit Stock Video Free License。商用利用可・クレジット表記は任意。https://mixkit.co/license/#videoFree）
+（縦長に使うため 604x720 に切り抜き済み）
